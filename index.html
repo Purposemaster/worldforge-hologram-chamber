@@ -116,6 +116,17 @@
   #immerseBar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));display:none;gap:8px;align-items:center;z-index:6;background:rgba(5,15,28,.8);backdrop-filter:blur(6px);border:1px solid rgba(103,232,249,.35);border-radius:999px;padding:8px}
   #immerseBar button{min-width:48px;height:48px;border-radius:50%;border:1px solid rgba(103,232,249,.45);background:rgba(6,20,36,.9);color:#e0f7ff;font-size:19px;font-weight:700;line-height:1;padding:0 10px}
   #immerseBar button.exit{border-radius:999px;font-size:13.5px;width:auto;padding:0 16px}
+  #viewpointBar{position:absolute;top:62px;left:50%;transform:translateX(-50%);z-index:8;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;background:rgba(5,15,28,.88);backdrop-filter:blur(6px);border:1px solid rgba(103,232,249,.4);border-radius:999px;padding:6px 8px;max-width:calc(100% - 20px);width:max-content}
+  #viewpointBar .vp-label{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#9be8ff;padding:0 4px;white-space:nowrap}
+  #viewpointBar button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(103,232,249,.5);background:rgba(18,42,71,.92);color:#e0f7ff;font-weight:700;font-size:13.5px;line-height:1}
+  #viewpointBar button[aria-pressed="true"]{background:var(--cyan);color:#04202b;border-color:var(--cyan)}
+  #turnBar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(74px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));z-index:8;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;background:rgba(5,15,28,.9);backdrop-filter:blur(6px);border:1.5px solid rgba(103,232,249,.45);border-radius:18px;padding:8px;max-width:calc(100% - 20px)}
+  #turnBar button{min-height:52px;padding:0 16px;border-radius:999px;border:1px solid rgba(103,232,249,.5);background:rgba(18,42,71,.95);color:#e0f7ff;font-weight:800;font-size:14.5px;line-height:1.15}
+  #turnBar button.turn-btn{min-width:118px;font-size:15px}
+  #turnBar button[aria-pressed="true"]{background:var(--cyan);color:#04202b;border-color:var(--cyan)}
+  #turnBar button.return-btn{background:var(--amber);color:#231a00;border-color:var(--amber)}
+  #viewpointBar button:focus-visible,#turnBar button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+  @media (max-width:760px){ #viewpointBar{top:58px;border-radius:16px} #turnBar{bottom:calc(70px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))} .stage.immersive #turnBar{bottom:calc(78px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))} }
   .stage.immersive .hint{display:none}
   #xrToast{position:absolute;left:50%;transform:translateX(-50%);top:64px;z-index:7;max-width:min(92%,520px);
     background:rgba(4,18,32,.94);color:#eaf7ff;border:1.5px solid var(--amber);border-radius:14px;
@@ -147,7 +158,7 @@
   <div class="top">
     <div>
       <h1>WorldForge <span>Hologram Chamber</span></h1>
-      <p>Eight holograms are loaded on the pedestal — including Lucerne Dry Lake, your home ground in Lucerne Valley, ready for the headset. Pick one, drag to walk your view around it, and zoom in close. On a VR headset, use the Enter VR button below for the immersive view.</p>
+      <p>Eight holograms are loaded on the pedestal — including Lucerne Dry Lake, your home ground in Lucerne Valley, ready for the headset. Pick one, then use the Front / Back / Left / Right / Above chips, the big Turn buttons, or Circle the Hologram to get around it — from the pedestal or from inside. Return to Pedestal is always on the scene. On a VR headset, use the Enter VR button below for the immersive view.</p>
     </div>
     <div class="live-badge"><i></i>Chamber live · 8 holograms</div>
   </div>
@@ -179,7 +190,21 @@
       <div class="hud-chip">NOW PROJECTING<b id="hudName">The Guitar</b></div>
       <div class="hud-chip" style="text-align:right">VIEW<b id="hudView">Drag to orbit · Scroll to zoom</b></div>
     </div>
-    <div class="hint">Drag to orbit · pinch or scroll to zoom · use the round buttons to turn and zoom without dragging</div>
+    <div class="hint">Drag to orbit · pinch or scroll to zoom · Turn buttons snap 40° · viewpoint chips jump you to a side · Return to Pedestal always brings you home</div>
+    <div id="viewpointBar" role="group" aria-label="Jump to a viewpoint">
+      <span class="vp-label">Go to</span>
+      <button type="button" data-view="front" aria-pressed="false">Front</button>
+      <button type="button" data-view="back" aria-pressed="false">Back</button>
+      <button type="button" data-view="left" aria-pressed="false">Left</button>
+      <button type="button" data-view="right" aria-pressed="false">Right</button>
+      <button type="button" data-view="above" aria-pressed="false">Above</button>
+    </div>
+    <div id="turnBar" role="group" aria-label="Turn, circle and return controls — always visible">
+      <button type="button" id="turnLeftBtn" class="turn-btn" aria-label="Turn left 40 degrees">⟲ Turn Left</button>
+      <button type="button" id="circleBtn" aria-pressed="false">↻ Circle the Hologram</button>
+      <button type="button" id="turnRightBtn" class="turn-btn" aria-label="Turn right 40 degrees">Turn Right ⟳</button>
+      <button type="button" id="returnPedestalBtn" class="return-btn">⌂ Return to Pedestal</button>
+    </div>
     <div class="stage-controls" aria-label="Camera controls">
       <button id="rotL" type="button" aria-label="Turn view left">←</button>
       <button id="rotR" type="button" aria-label="Turn view right">→</button>
@@ -191,7 +216,7 @@
       <button type="button" data-move="forward" aria-label="Step forward">▲</button>
       <button type="button" data-move="back" aria-label="Step back">▼</button>
       <button type="button" data-move="right" aria-label="Step right">▶</button>
-      <button type="button" class="exit" id="exitImmerseBtn">Exit immersion</button>
+      <button type="button" class="exit" id="exitImmerseBtn">⌂ Return to Pedestal</button>
     </div>
     <div id="xrToast" role="status" aria-live="polite"></div>
     <div id="err" role="alert"></div>
@@ -254,6 +279,7 @@
       <ol class="steps">
         <li><span><b>Open this page</b> in your headset’s browser — the chamber loads as a full 3D scene, no install.</span></li>
         <li><span><b>Tap Enter VR</b> above. If this device has no headset, the button will say so — on the headset itself it starts the immersive WebXR view: you’re surrounded by the scene, and you look around by turning your head.</span></li>
+        <li><span><b>Get around it — in any mode:</b> the controls on the scene itself never disappear. <b>Turn Left / Right</b> snap 40° around the hologram, <b>Circle the Hologram</b> orbits for you until you stop it, and <b>Front / Back / Left / Right / Above</b> jump you to that side in one tap. You can never be lost: <b>Return to Pedestal</b> is always showing and restores the home view in one tap.</span></li>
         <li><span><b>Do things inside:</b> look at a glowing marker and press the trigger to hear/see what it is and its honesty label. Look at the floating cyan diamond and press to step to the next scene.</span></li>
         <li><span><b>If a press seems to do nothing,</b> check the banner that appears on the scene and the chamber log below the buttons — every press is recorded there with what the chamber did back, so you can read it to Amazing and the agents can see exactly what worked.</span></li>
       </ol>
@@ -316,6 +342,8 @@
   // viewpoint inside it: not a camera, not his room, not him.
   var agentViewTargetText='Centering your view…';
   var agentViewPositionText='At the pedestal — measuring your position…';
+  var lastViewpointLabel=''; // set by viewpoint chips / snap turns / circling — read by the Agent Report View section
+  var circlingHologram=false; // Circle the Hologram auto-orbit state — read by the render loop
   var viewCandidate='', viewCandidateCount=0, lastLoggedView='', lastViewLogTime=0, lastViewCheckMs=0;
   var activeVoices=0; // live guitar plucks sounding right now — declared here so the report can read it before audio ever starts
   function logEvent(kind, msg){
@@ -1035,6 +1063,7 @@
   function nextScene(){ var i=ORDER.indexOf(current); select(ORDER[(i+1)%ORDER.length]); }
   function select(key){
     if(key!==current) logEvent('ok','Scene changed to '+((INFO[key]||{}).name||key)+' — hologram on the pedestal updated.');
+    if(circlingHologram){ circlingHologram=false; var cbS=document.getElementById('circleBtn'); if(cbS){ cbS.setAttribute('aria-pressed','false'); cbS.textContent='↻ Circle the Hologram'; } lastViewpointLabel=''; Array.prototype.forEach.call(document.querySelectorAll('#viewpointBar [data-view]'), function(b){ b.setAttribute('aria-pressed','false'); }); }
     if(immersiveMode) exitWalkMode();
     if(showVideo && current==='lucerne' && key!=='lucerne'){ try{ showVideo.pause(); }catch(e){} }
     stopAmbient();
@@ -1061,6 +1090,9 @@
   spinBtn.addEventListener('click', function(){ spinning=!spinning; paintSpin(); logEvent('tap',(spinning?'Resume spin':'Pause spin')+' pressed — turntable is now '+(spinning?'turning':'still')+'.'); });
 
   document.getElementById('resetBtn').addEventListener('click', function(){
+    // The tools-area Reset is the same Return to Pedestal action as the
+    // always-visible stage button: it also exits walk-inside if needed.
+    if(typeof returnToPedestal==='function'){ returnToPedestal('tools Reset view'); return; }
     camera.position.copy(CAM_HOME); controls.target.set(0,1.9,0);
     logEvent('tap','Reset view pressed — camera returned to the home framing.');
   });
@@ -1304,19 +1336,20 @@
     controls.minDistance=0.4; controls.maxDistance=9;
     immerseBar.style.display='flex';
     stage.classList.add('immersive');
-    hudViewEl.textContent='Inside the scene · drag to look · walk buttons or W A S D to move';
+    hudViewEl.textContent='Inside · Turn snaps 40° · chips jump to a side · Circle orbits for you';
     immerseBtn.textContent='⛶ Exit immersion';
     try{ if(stage.requestFullscreen){ var fp=stage.requestFullscreen(); if(fp&&fp.catch) fp.catch(function(){ logEvent('bad','Full screen was declined by this browser — immersion still works in the panel.'); }); } }
     catch(e){ logEvent('bad','Full screen is not available here — immersion still works in the panel.'); }
     if(AMBIENT_KIND[current] && !ambNodes) toggleAmbient();
     hotTitle.textContent='You are inside: '+INFO[current].name;
-    hotBody.textContent='The hologram is at life size around you. Drag to look around, use the round walk buttons (or W A S D / arrow keys) to move, and Exit immersion to step back out to the pedestal view.';
-    if(!toastSticky) showToast('You are inside '+INFO[current].name,'Life size around you. Drag to look, use the round walk buttons at the bottom of the scene to move, and Exit immersion to step back out.', true);
-    logEvent('ok','Walk-inside immersion is ON — hologram at life size, walk buttons showing.');
+    hotBody.textContent='The hologram is at life size around you. The Turn Left / Turn Right buttons on the scene snap your view 40° around it, Circle the Hologram orbits for you, the Front / Back / Left / Right / Above chips jump you to that side in one tap, and Return to Pedestal — always on the scene — steps you back out. The round walk buttons (or W A S D / arrow keys) still step you around inside.';
+    if(!toastSticky) showToast('You are inside '+INFO[current].name,'Use Turn Left / Right on the scene to snap around it, Circle to orbit, or a viewpoint chip to jump to a side. Return to Pedestal is always showing.', true);
+    logEvent('ok','Walk-inside immersion is ON — hologram at life size, walk buttons showing, and the always-visible Turn / Circle / viewpoint / Return controls are on the scene.');
   }
   function exitWalkMode(){
     if(!immersiveMode) return;
     logEvent('tap','Exit immersion pressed — stepping back out to the pedestal view.');
+    if(circlingHologram){ circlingHologram=false; var cb0=document.getElementById('circleBtn'); if(cb0){ cb0.setAttribute('aria-pressed','false'); cb0.textContent='↻ Circle the Hologram'; } }
     immersiveMode=false; moveHeld={};
     var g=holograms[current];
     if(savedView){ g.scale.setScalar(savedView.scale); camera.position.copy(savedView.pos); controls.target.copy(savedView.tgt);
@@ -1338,7 +1371,7 @@
     if(immersiveMode){ exitWalkMode(); return; }
     enterWalkMode();
   });
-  document.getElementById('exitImmerseBtn').addEventListener('click', exitWalkMode);
+  document.getElementById('exitImmerseBtn').addEventListener('click', function(){ returnToPedestal('walk bar Return to Pedestal'); });
   Array.prototype.forEach.call(document.querySelectorAll('[data-move]'), function(b){
     var kind=b.getAttribute('data-move');
     b.addEventListener('pointerdown', function(e){ e.preventDefault(); moveHeld[kind]=true; stepMove(kind,0.3); logEvent('tap','Walk step: '+kind+'.'); });
@@ -1449,6 +1482,23 @@
         var moved = Math.hypot(camera.position.x-px, camera.position.z-pz)>0.2;
         if(immersiveMode) immerseBtn.click(); await delay(80);
         result('Step Inside — Full Immersion', (inOk && moved && !immersiveMode)?'pass':'fail', 'the real button entered life-size walk mode, a step moved the camera, and the same button stepped back out');
+        // 11b — MOVEMENT FIX: snap turns, viewpoint chips, circling, return
+        select(savedScene); await delay(90);
+        var az0=azimuth(); document.getElementById('turnLeftBtn').click(); await delay(60);
+        var az1=azimuth(); document.getElementById('turnRightBtn').click(); await delay(60);
+        var az2=azimuth();
+        result('Turn Left / Turn Right — snap 40° (movement fix)', (Math.abs(az1-az0)>0.5 && Math.abs(az2-az0)<0.12)?'pass':'fail', 'snapped left 40°, then snapped back');
+        var frontBtn=document.querySelector('#viewpointBar [data-view="front"]');
+        var backBtn=document.querySelector('#viewpointBar [data-view="back"]');
+        frontBtn.click(); await delay(60); var fz=camera.position.z;
+        backBtn.click(); await delay(60); var bz=camera.position.z;
+        result('Viewpoint chips Front / Back (movement fix)', (fz>3 && bz<-3)?'pass':'fail', 'Front put the camera at z +'+fz.toFixed(1)+', Back at z '+bz.toFixed(1));
+        document.getElementById('circleBtn').click(); await delay(60);
+        var circOn=circlingHologram===true;
+        if(circOn) document.getElementById('circleBtn').click(); await delay(40);
+        result('Circle the Hologram — start / stop (movement fix)', (circOn && !circlingHologram)?'pass':'fail', 'auto-orbit started on tap and stopped on the second tap');
+        document.getElementById('returnPedestalBtn').click(); await delay(60);
+        result('Return to Pedestal — always-visible stage button', camera.position.distanceTo(CAM_HOME)<0.01?'pass':'fail', 'one tap restored the home framing from the Back viewpoint');
         // 12 — canvas tap picking does not error
         var pickOk=true; try{ pickAt(0,0); }catch(e){ pickOk=false; }
         result('Tap a marker in the 3D view', pickOk?'pass':'fail', 'the tap / gaze picker answers without errors');
@@ -1667,7 +1717,7 @@
     if(holograms[current]) holograms[current].getWorldPosition(holoPos);
     var dist=camPos.distanceTo(holoPos);
     var closeness = dist<2.5? 'very close to it, within arm’s reach' : dist<4.5? 'close to it' : dist<7.5? 'a few steps back from it' : 'across the chamber from it';
-    return mode+' · '+sceneName+' on the pedestal · about '+dist.toFixed(1)+' away — '+closeness+'.';
+    return mode+' · '+sceneName+' on the pedestal · about '+dist.toFixed(1)+' away — '+closeness+(lastViewpointLabel? ' · last viewpoint move: '+lastViewpointLabel : '')+(circlingHologram? ' · circling the hologram now' : '')+'.';
   }
   // Called from the render loop, throttled. The View cells update on every
   // pass; a change is written to the chamber log (and so into the Agent
@@ -1705,6 +1755,82 @@
   document.getElementById('zoomOut').addEventListener('click', function(){ dolly(-0.9); logEvent('tap','Zoom out pressed — camera moved back.'); });
   document.getElementById('rotL').addEventListener('click', function(){ orbitStep(0.42); logEvent('tap','Turn view left pressed — view swung left.'); });
   document.getElementById('rotR').addEventListener('click', function(){ orbitStep(-0.42); logEvent('tap','Turn view right pressed — view swung right.'); });
+
+  // ---------- MOVEMENT FIX: snap turns, circling, viewpoint chips, return ----------
+  // Godfrey's live evidence: inside walk-inside he ended up behind the
+  // guitar with NO controls in view and no way to circle it. This package
+  // is the fix the two-lane assessment named — a viewpoint problem, not a
+  // free-walking problem. No free-walk locomotion, thumbstick, or drift
+  // is added here. All controls live INSIDE the stage, so they are visible
+  // in the flat panel AND in fullscreen walk-inside. Every use is logged
+  // and reflected in the Agent Report View section via lastViewpointLabel.
+  var SNAP_TURN = Math.PI * 40 / 180; // 40° per tap — inside the 30–45° comfort band, a snap, never a smooth sweep
+  var circleBtnEl=document.getElementById('circleBtn');
+  function paintCircle(){
+    if(!circleBtnEl) return;
+    circleBtnEl.setAttribute('aria-pressed', circlingHologram?'true':'false');
+    circleBtnEl.textContent = circlingHologram? '■ Stop Circling' : '↻ Circle the Hologram';
+  }
+  function setCircling(on, source){
+    circlingHologram=!!on; paintCircle();
+    lastViewpointLabel = circlingHologram? 'circling the hologram (auto-orbit)' : 'circling stopped';
+    logEvent(circlingHologram?'ok':'tap','Circle the Hologram '+(circlingHologram?'started':'stopped')+(source? ' ('+source+')':'')+' — '+(circlingHologram?'the camera is now orbiting '+INFO[current].name+' on its own; tap Stop Circling, a Turn button, a viewpoint chip, or Return to Pedestal to stop it.':'auto-orbit is off; you are holding still at '+INFO[current].name+'.'));
+    updateAgentReport();
+  }
+  function snapTurn(dir, source){
+    if(circlingHologram) setCircling(false,'snap turn took over');
+    orbitStep(dir * SNAP_TURN);
+    lastViewpointLabel = (dir>0? 'Turn Left':'Turn Right')+' — snapped 40° around '+INFO[current].name;
+    // Agent eyes: force an immediate View refresh so the report names the new side without waiting for the throttle
+    lastViewCheckMs=0;
+    logEvent('ok',(dir>0?'Turn Left':'Turn Right')+' pressed'+(source? ' ('+source+')':'')+' — camera snapped 40° '+(dir>0?'left':'right')+' around '+INFO[current].name+(immersiveMode?' (walk-inside mode)':' (pedestal mode)')+'. You are now on a new side of it; the View section above names what is centred.');
+    updateAgentReport();
+  }
+  document.getElementById('turnLeftBtn').addEventListener('click', function(){ snapTurn(1,'always-visible Turn bar'); });
+  document.getElementById('turnRightBtn').addEventListener('click', function(){ snapTurn(-1,'always-visible Turn bar'); });
+  if(circleBtnEl) circleBtnEl.addEventListener('click', function(){ setCircling(!circlingHologram,'always-visible Turn bar'); });
+
+  function goToViewpoint(side){
+    if(circlingHologram) setCircling(false,'viewpoint chip took over');
+    var center=new THREE.Vector3(0, immersiveMode? 1.25 : 1.9, 0);
+    var dist = immersiveMode? 5.2 : 8.6;
+    var yOff = immersiveMode? 0.4 : 1.3;
+    var pos;
+    if(side==='front') pos=new THREE.Vector3(center.x, center.y+yOff, center.z+dist);
+    else if(side==='back') pos=new THREE.Vector3(center.x, center.y+yOff, center.z-dist);
+    else if(side==='left') pos=new THREE.Vector3(center.x-dist, center.y+yOff, center.z);
+    else if(side==='right') pos=new THREE.Vector3(center.x+dist, center.y+yOff, center.z);
+    else if(side==='above') pos=new THREE.Vector3(center.x+0.01, center.y+dist, center.z+0.9);
+    else return;
+    camera.position.copy(pos); controls.target.copy(center);
+    var label = side.charAt(0).toUpperCase()+side.slice(1);
+    lastViewpointLabel = label+' viewpoint of '+INFO[current].name;
+    Array.prototype.forEach.call(document.querySelectorAll('#viewpointBar [data-view]'), function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-view')===side?'true':'false'); });
+    lastViewCheckMs=0;
+    logEvent('ok','Viewpoint chip pressed: '+label+' — camera jumped in one tap to the '+side+' of '+INFO[current].name+(immersiveMode?' (walk-inside mode, still inside at life size)':' (pedestal mode)')+'. Fixed destination — the View section above now reports this side.');
+    showToast(label+' — '+INFO[current].name, 'You are now looking at the '+side+' of the hologram'+(immersiveMode?', still inside at life size':'')+'. Turn, Circle, another chip, or Return to Pedestal are all still on the scene.', true);
+    updateAgentReport();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#viewpointBar [data-view]'), function(b){
+    b.addEventListener('click', function(){ goToViewpoint(b.getAttribute('data-view')); });
+  });
+
+  function returnToPedestal(source){
+    var wasInside=immersiveMode;
+    if(circlingHologram) setCircling(false,'Return to Pedestal');
+    if(immersiveMode) exitWalkMode();
+    // exitWalkMode restores the pre-immersion framing; Return then pins the
+    // known-good pedestal framing exactly, in every mode, in one tap.
+    camera.position.copy(CAM_HOME); controls.target.set(0,1.9,0);
+    controls.minDistance=3.2; controls.maxDistance=16;
+    lastViewpointLabel='Return to Pedestal — home framing';
+    Array.prototype.forEach.call(document.querySelectorAll('#viewpointBar [data-view]'), function(b){ b.setAttribute('aria-pressed','false'); });
+    lastViewCheckMs=0;
+    logEvent('ok','Return to Pedestal pressed'+(source? ' ('+source+')':'')+' — '+(wasInside?'exited walk-inside and ':'')+'restored the known-good pedestal view of '+INFO[current].name+' in one tap. The turntable spin at the pedestal is as it was.');
+    showToast('Back at the pedestal','The known-good pedestal view of '+INFO[current].name+' is restored. Pick a viewpoint chip or Turn to go around it again.', true);
+    updateAgentReport();
+  }
+  document.getElementById('returnPedestalBtn').addEventListener('click', function(){ returnToPedestal('always-visible stage button'); });
 
   function resize(){
     var w=stage.clientWidth, h=stage.clientHeight;
@@ -1764,6 +1890,7 @@
       dust.rotation.y += dt*0.012;
       pedRing.material.color.setHSL(0.52, 0.85, 0.55 + Math.sin(t*2)*0.1);
       if(immersiveMode){ for(var mk in moveHeld){ if(moveHeld[mk]) stepMove(mk, dt*1.7); } }
+      if(circlingHologram && !renderer.xr.isPresenting){ orbitStep(dt*0.55); } // ~31°/sec — a full circle in about 11 seconds, stoppable any time
       if(!renderer.xr.isPresenting) controls.update();
       updateViewSense(now);
       renderer.render(scene,camera);
