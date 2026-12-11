@@ -193,7 +193,7 @@
   <div class="top">
     <div>
       <h1>WorldForge <span>Hologram Chamber</span></h1>
-      <p>Eight holograms are loaded on the pedestal — including Lucerne Dry Lake, your home ground in Lucerne Valley, ready for the headset. Pick one, then get around it two ways: the page buttons (Front / Back / Left / Right / Above chips, big Turn buttons, Circle the Hologram), and — new — <b>controls that live inside the scene itself</b>: turn arrows, viewpoint orbs, a ring of floor stepping-stones, and an amber HOME beacon floating around the pedestal. At the pedestal, looking alone never fires anything — tap or click an in-scene control to fire that control, and a missed tap fires nothing. Inside walk-inside mode only, the chamber is a life-size window you can also operate by gaze dwell: rest the centre dot on an in-scene control and hold it there about 2 seconds to fire it (look away and the hold cancels), or tap directly on a control to fire that control. True VR through Enter VR is a separate door. Your music is on the shelf below, too — your own recordings, not just the placeholder guitar. Return to Pedestal is always on the scene.</p>
+      <p>Eight holograms are loaded on the pedestal — including Lucerne Dry Lake, your home ground in Lucerne Valley, ready for the headset. Pick one, then get around it two ways: the page buttons (Front / Back / Left / Right / Above chips, big Turn buttons, Circle the Hologram), and — new — <b>controls that live inside the scene itself</b>: turn arrows, viewpoint orbs, a ring of floor stepping-stones, and an amber HOME beacon floating around the pedestal. At the pedestal, looking alone never fires anything — tap or click an in-scene control to fire that control, and a missed tap fires nothing. Inside walk-inside mode only, the chamber is a life-size window you can also operate by gaze dwell: rest the centre dot on an in-scene control and hold it there about 2 seconds to fire it (look away and the hold cancels), or tap directly on a control to fire that control. True VR through Enter VR is a separate door. Your music is on the shelf below, too — your own recordings, not just the placeholder guitar — and that same shelf now floats inside the scene itself, at the front of the pedestal: pick a song on it, then press its Play (controller trigger in VR, gaze dwell or tap in walk-inside, tap at the pedestal). Return to Pedestal is always on the scene.</p>
     </div>
     <div class="live-badge"><i></i>Chamber live · 8 holograms</div>
   </div>
@@ -203,7 +203,7 @@
       <h2>Agent Report <span>— the chamber’s own senses</span></h2>
       <span id="agentClock">Waiting for the first event…</span> <button type="button" id="agentToggle" aria-expanded="false">Show report ▾</button>
     </div>
-    <p class="agent-note">This panel is written for the agents working on your behalf: one screenshot of it carries the whole state of the chamber — what is on the pedestal, <b>what you are looking at right now and where you are standing inside it (the View section below)</b>, exactly what sound is doing — the actual music source by name when one of your recordings is playing, and the guitar-voice count only when the synthesized guitar is the source — and the measured verdict on why VR did or didn’t start. In-scene control activations (gaze dwell — walk-inside mode only — tap, controller) are logged with their source tagged, and the View section reflects where you land after them. The honest boundary: the chamber can sense and report <i>itself</i> exactly, the moment anything happens — but a browser still requires <b>your own tap</b> for VR and full screen (agents cannot press those for you), and the page cannot hear your headset’s speakers. What it hears is its own audio engine, counted voice by voice below. <b>About these eyes:</b> they see the world the chamber renders and where you are looking inside it — they are <b>not</b> a camera view of your room, and they do not see you.</p>
+    <p class="agent-note">This panel is written for the agents working on your behalf: one screenshot of it carries the whole state of the chamber — what is on the pedestal, <b>what you are looking at right now and where you are standing inside it (the View section below)</b>, exactly what sound is doing — the actual music source by name when one of your recordings is playing, and the guitar-voice count only when the synthesized guitar is the source — and the measured verdict on why VR did or didn’t start. In-scene control activations (gaze dwell — walk-inside mode only — tap, controller) are logged with their source tagged, and the View section reflects where you land after them. The in-scene music shelf is one of those controls: a track started from inside the scene logs its cause as in-scene VR Play, and the Sound state above names the track. The honest boundary: the chamber can sense and report <i>itself</i> exactly, the moment anything happens — but a browser still requires <b>your own tap</b> for VR and full screen (agents cannot press those for you), and the page cannot hear your headset’s speakers. What it hears is its own audio engine, counted voice by voice below. <b>About these eyes:</b> they see the world the chamber renders and where you are looking inside it — they are <b>not</b> a camera view of your room, and they do not see you.</p>
     <dl class="agent-grid">
       <div class="cell"><dt>Current scene</dt><dd id="agentScene">The Guitar</dd></div>
       <div class="cell"><dt>View — now looking at</dt><dd id="agentViewTarget">Centering your view…</dd></div>
@@ -225,7 +225,7 @@
       <div class="hud-chip">NOW PROJECTING<b id="hudName">The Guitar</b></div>
       <div class="hud-chip" style="text-align:right">VIEW<b id="hudView">Drag to orbit · Scroll to zoom</b></div>
     </div>
-    <div class="hint">Drag to orbit · pinch or scroll to zoom · Turn buttons snap 40° · viewpoint chips jump you to a side · tap or click the arrows, orbs, stepping-stones &amp; amber HOME beacon inside the scene to fire one — at the pedestal, looking alone never fires anything; gaze dwell (rest the centre dot on one and hold about 2 seconds, look-away cancels) applies only inside walk-inside mode · Return to Pedestal always brings you home</div>
+    <div class="hint">Drag to orbit · pinch or scroll to zoom · Turn buttons snap 40° · viewpoint chips jump you to a side · tap or click the arrows, orbs, stepping-stones &amp; amber HOME beacon inside the scene to fire one — at the pedestal, looking alone never fires anything; gaze dwell (rest the centre dot on one and hold about 2 seconds, look-away cancels) applies only inside walk-inside mode · the amber ♪ MUSIC SHELF at the front of the pedestal is worked the same way — pick a song, then Play; looking alone never starts music · Return to Pedestal always brings you home</div>
     <div id="fadeVeil" aria-hidden="true"></div>
     <div id="reticle" aria-hidden="true">
       <svg width="54" height="54" viewBox="0 0 54 54"><circle cx="27" cy="27" r="24" fill="none" stroke="rgba(155,232,255,.35)" stroke-width="2.5"/><circle id="reticleProg" cx="27" cy="27" r="24" fill="none" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="150.8" transform="rotate(-90 27 27)"/></svg>
@@ -308,7 +308,7 @@
       </div>
       <div id="musicShelf" aria-label="Your music — choose what plays in the chamber">
         <h3>🎵 Your music — the shelf</h3>
-        <p>Your choice, in the room with you. The guitar was only ever a placeholder — your own recordings live here now. Pick a source, then press Play. <b>Nothing here ever starts by itself</b> — not on a scene change, not on a stepping-stone, not on a trigger; a recording plays only when you press Play, and if you move while it plays, it simply keeps playing. <b>One source sounds at a time</b>: starting music stops the scene sound, and starting scene sound stops the music — never both, never a chorus of engines.</p>
+        <p>Your choice, in the room with you. The guitar was only ever a placeholder — your own recordings live here now. Pick a source, then press Play. <b>Nothing here ever starts by itself</b> — not on a scene change, not on a stepping-stone, not on a trigger; a recording plays only when you press Play, and if you move while it plays, it simply keeps playing. <b>One source sounds at a time</b>: starting music stops the scene sound, and starting scene sound stops the music — never both, never a chorus of engines. The same shelf floats inside the scene at the front of the pedestal — both recordings, the labeled placeholder, Play/Pause and Stop — so the music can be worked without leaving the room; it answers the controller trigger in VR, gaze dwell or tap in walk-inside, and a tap at the pedestal, under this same master volume.</p>
         <div class="music-srcs" role="group" aria-label="Music source">
           <button class="music-src" type="button" data-music="getting-older" aria-pressed="true"><b>“Getting Older” — your recording</b><small>Your full Suno recording (Suno title: “Lawd, Look Yah Now”) — soul dancehall, 2:08. Your song, your voice.</small></button>
           <button class="music-src" type="button" data-music="on-vacation" aria-pressed="false"><b>“On Vacation Man” — your recording</b><small>The version with your spoken intro, the one you sent Andrew — 2:09. Your song, your voice.</small></button>
@@ -343,8 +343,8 @@
         <li><span><b>Open this page</b> in your headset’s browser — the chamber loads as a full 3D scene, no install.</span></li>
         <li><span><b>Tap Enter VR</b> above. If this device has no headset, the button will say so — on the headset itself it starts the immersive WebXR view: you’re surrounded by the scene, and you look around by turning your head.</span></li>
         <li><span><b>Get around it — in any mode:</b> the controls on the scene itself never disappear. <b>Turn Left / Right</b> snap 40° around the hologram, <b>Circle the Hologram</b> orbits for you until you stop it, and <b>Front / Back / Left / Right / Above</b> jump you to that side in one tap. You can never be lost: <b>Return to Pedestal</b> is always showing and restores the home view in one tap.</span></li>
-        <li><span><b>Or use the controls inside the scene itself</b> — they float around the pedestal in every scene: two big <b>turn arrows</b>, five <b>viewpoint orbs</b> (Front / Back / Left / Right / Above — Above is a fixed perch, never free flight), a ring of <b>floor stepping-stones</b> that step you to that side of the hologram, and one amber <b>⌂ HOME beacon</b>. In walk-inside, rest the centre dot on one and hold your gaze about two seconds — the amber ring fills, then it fires; look away and the hold cancels. At the pedestal, looking alone never fires anything. A tap fires only the control the tap itself lands on — a missed tap does nothing. In true VR the same objects answer the controller trigger, a thumbstick flick snaps your turn, and a squeeze takes you home.</span></li>
-        <li><span><b>Put your music on:</b> the shelf under the scene holds your own recordings — “Getting Older” and “On Vacation Man” — beside the synthesized guitar placeholder. One source at a time; the Agent Report names exactly which one is playing.</span></li>
+        <li><span><b>Or use the controls inside the scene itself</b> — they float around the pedestal in every scene: two big <b>turn arrows</b>, five <b>viewpoint orbs</b> (Front / Back / Left / Right / Above — Above is a fixed perch, never free flight), a ring of <b>floor stepping-stones</b> that step you to that side of the hologram, and one amber <b>⌂ HOME beacon</b>. The amber <b>♪ MUSIC SHELF</b> at the front of the pedestal — song picks, Play/Pause, Stop — answers the same way. In walk-inside, rest the centre dot on one and hold your gaze about two seconds — the amber ring fills, then it fires; look away and the hold cancels. At the pedestal, looking alone never fires anything. A tap fires only the control the tap itself lands on — a missed tap does nothing. In true VR the same objects answer the controller trigger, a thumbstick flick snaps your turn, and a squeeze takes you home.</span></li>
+        <li><span><b>Put your music on:</b> the shelf under the scene holds your own recordings — “Getting Older” and “On Vacation Man” — beside the synthesized guitar placeholder. One source at a time; the Agent Report names exactly which one is playing. The same shelf floats inside the scene at the front of the pedestal, so you can pick a song and press Play without leaving the room.</span></li>
         <li><span><b>Do things inside:</b> look at a glowing marker and press the trigger to hear/see what it is and its honesty label. Look at the floating cyan diamond and press to step to the next scene.</span></li>
         <li><span><b>If a press seems to do nothing,</b> check the banner that appears on the scene and the chamber log below the buttons — every press is recorded there with what the chamber did back, so you can read it to Amazing and the agents can see exactly what worked.</span></li>
       </ol>
@@ -1243,6 +1243,115 @@
     teleportLabels.forEach(function(tl){ tl.obj.setText(tl.sideName+' of '+short); });
   }
   updateTeleportLabels();
+  // (v) THE IN-SCENE MUSIC SHELF — the page shelf below, rebuilt as real
+  // WebGL controls floating at the front of the pedestal, so the music can
+  // be worked without ever leaving the room. Five controls: the three
+  // sources (both of Godfrey's recordings, honestly labeled, and the
+  // synthesized guitar clearly labeled PLACEHOLDER), Play/Pause, and Stop.
+  // They are registered in the SAME controlHitList as every other in-scene
+  // control, so they answer the controller trigger in true VR
+  // (controllerSelect), a tap at the pedestal (pickAt), and — in
+  // walk-inside mode ONLY — gaze dwell (updateInSceneDwell). They call the
+  // SAME music functions as the page shelf (selectMusicSource,
+  // playSelectedMusic, stopMusicFromShelf): picking a source never starts
+  // it, Play starts only under the explicit 'vr-play' cause, Pause holds
+  // the place, Stop returns to the top, one source sounds at a time, and
+  // the master volume / mute caps everything. Labels use the same
+  // auto-fit treatment as the turn arrows (shrink until the whole string
+  // fits) and ignore depth, so a label can never clip or be swallowed.
+  // PLACEMENT (visibility fix): the shelf first floated low at the front
+  // (z 3.3, rows at y 1.38 / 0.80), where in the default pedestal view it
+  // projected onto the bottom of the stage — the on-screen hint box buried
+  // its left side and the DOM Turn/Circle bar buried the rest, leaving
+  // only the header and fragments showing. A first move up to the
+  // front-left (z ≈ 1.8, y 2.14) cleared the DOM bars but left the three
+  // source labels staircased over each other, too small to read, with the
+  // right one nicked by the in-scene TURN RIGHT plate. The shelf now
+  // spreads wider and climbs with distance — Getting Older low-left
+  // (−1.95, 2.14, 1.55), On Vacation Man centre (0.05, 2.24, 1.80),
+  // Synth Guitar high and deep on the right (2.05, 2.94, 1.20 — raised
+  // and pulled back so its label clears the TURN RIGHT plate in the
+  // pedestal view and stays in frame in walk-inside), header above the centre
+  // (0.05, 2.74, 1.80) — with the source labels enlarged (1.28 × 0.36) so
+  // every label reads in full in the default view, clear of the hint
+  // box, the Turn/Circle bar and the turn plates; Play/Stop stay in the
+  // lower pocket that already worked (−0.76 / 0.26, y 1.64, z ≈ 1.8).
+  // In the walk-inside entry view the five controls land in frame,
+  // clear of the viewpoint chips and the bottom walk bars. Only
+  // positions and label sizes changed — the wiring, the 'vr-play'
+  // cause, the no-autoplay gate and the one-source rule are as built.
+  var musicShelfControls=[];
+  function makeMusicDynLabel(wdt, hgt){
+    var c=document.createElement('canvas'); c.width=512; c.height=Math.max(64, Math.round(512*hgt/wdt));
+    var tex=new THREE.CanvasTexture(c); tex.encoding=THREE.sRGBEncoding;
+    var mesh=new THREE.Mesh(new THREE.PlaneGeometry(wdt,hgt), new THREE.MeshBasicMaterial({map:tex, transparent:true, depthWrite:false, side:THREE.DoubleSide}));
+    mesh.renderOrder=6;
+    function setText(t){ var x=c.getContext('2d'); x.clearRect(0,0,c.width,c.height); x.fillStyle='rgba(40,26,2,0.92)'; roundRectPath(x,4,4,c.width-8,c.height-8,26); x.fill();
+      x.strokeStyle='rgba(251,191,36,0.65)'; x.lineWidth=3; roundRectPath(x,4,4,c.width-8,c.height-8,26); x.stroke();
+      x.fillStyle='#fde68a'; var fs=Math.round(c.height*0.4); x.font='bold '+fs+'px system-ui, sans-serif';
+      while(fs>10 && x.measureText(t).width > c.width-30){ fs-=4; x.font='bold '+fs+'px system-ui, sans-serif'; }
+      x.textAlign='center'; x.textBaseline='middle'; x.fillText(t, c.width/2, c.height/2+2); tex.needsUpdate=true; }
+    setText('▶ PLAY');
+    return {mesh:mesh, setText:setText};
+  }
+  function refreshMusicShelfVisuals(){
+    try{
+      if(!musicShelfControls) return;
+      var sel=(typeof musicSelected!=='undefined' && musicSelected)? musicSelected : 'getting-older';
+      var fileEl=(typeof musicFileEl!=='undefined')? musicFileEl : null;
+      var fileKey=(typeof musicFileKey!=='undefined')? musicFileKey : null;
+      var synthOn=(typeof shelfSynthActive!=='undefined' && shelfSynthActive && typeof ambNodes!=='undefined' && !!ambNodes);
+      musicShelfControls.forEach(function(mc){
+        var d=mc.data; if(!d) return;
+        if(d.musicKey){
+          var isSel=sel===d.musicKey;
+          var isPlaying=(!!fileEl && fileKey===d.musicKey) || (d.musicKey==='synth' && synthOn);
+          if(mc.disc && mc.disc.material) mc.disc.material.color.setHex(isPlaying? 0x34d399 : isSel? 0xfbbf24 : 0x155e75);
+        }
+        if(d.isPlay){
+          var playingSel=(!!fileEl && fileKey===sel) || (sel==='synth' && synthOn);
+          var resume=(typeof musicResumeKey!=='undefined' && !!musicResumeKey && musicResumeKey===sel);
+          var txt= playingSel? '⏸ PAUSE' : resume? '▶ RESUME' : '▶ PLAY';
+          if(mc.dyn && mc.lastTxt!==txt){ mc.lastTxt=txt; mc.dyn.setText(txt); }
+          if(mc.disc && mc.disc.material) mc.disc.material.color.setHex(playingSel? 0x34d399 : resume? 0xfbbf24 : 0x155e75);
+        }
+        if(d.isStop && mc.disc && mc.disc.material) mc.disc.material.color.setHex(0x7f1d1d);
+      });
+    }catch(e){}
+  }
+  function makeMusicControl(cfg){
+    var grp=new THREE.Group();
+    var disc=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.16,0.05,24), new THREE.MeshBasicMaterial({color:0x155e75}));
+    disc.rotation.x=Math.PI/2; disc.position.y=0.15; grp.add(disc);
+    var ringM=new THREE.Mesh(new THREE.TorusGeometry(0.215,0.022,10,40), new THREE.MeshBasicMaterial({color:0xfbbf24, transparent:true, opacity:0.95}));
+    ringM.position.y=0.15; grp.add(ringM);
+    var lab, dynObj=null;
+    if(cfg.dyn){ dynObj=makeMusicDynLabel(cfg.w, 0.36); lab=dynObj.mesh; }
+    else { lab=makeLabelPlane(cfg.text, cfg.w, 0.36, 'rgba(40,26,2,0.92)', '#fde68a'); }
+    lab.material.depthTest=false; lab.renderOrder=7; lab.position.y=-0.25; grp.add(lab);
+    grp.position.set(cfg.x, cfg.y, cfg.z);
+    var data={action:cfg.action, label:cfg.label, dwellMs:2000, glow:ringM};
+    if(cfg.musicKey) data.musicKey=cfg.musicKey;
+    if(cfg.dyn) data.isPlay=true;
+    if(cfg.isStop) data.isStop=true;
+    registerControl(grp, data, [disc, lab]);
+    musicShelfControls.push({data:data, disc:disc, dyn:dynObj, lastTxt:null});
+    billboards.push(grp);
+    return grp;
+  }
+  (function(){
+    var hg=new THREE.Group();
+    var hl=makeLabelPlane('♪ MUSIC SHELF', 1.35, 0.32, 'rgba(40,26,2,0.92)', '#fde68a');
+    hl.material.depthTest=false; hl.renderOrder=7; hg.add(hl);
+    hg.position.set(0.05, 2.74, 1.8);
+    controlGroup.add(hg); billboards.push(hg);
+  })();
+  makeMusicControl({action:'music-getting-older', musicKey:'getting-older', text:'GETTING OLDER — YOURS', label:'Music shelf — “Getting Older” source (your recording)', x:-1.95, y:2.14, z:1.55, w:1.28});
+  makeMusicControl({action:'music-on-vacation', musicKey:'on-vacation', text:'ON VACATION MAN — YOURS', label:'Music shelf — “On Vacation Man” source (your recording, with spoken intro)', x:0.05, y:2.24, z:1.80, w:1.28});
+  makeMusicControl({action:'music-synth', musicKey:'synth', text:'SYNTH GUITAR — PLACEHOLDER', label:'Music shelf — synthesized guitar source (placeholder — not a recording of you)', x:2.05, y:2.94, z:1.20, w:1.28});
+  makeMusicControl({action:'music-playpause', dyn:true, label:'Music shelf — Play / Pause', x:-0.76, y:1.64, z:1.73, w:0.92});
+  makeMusicControl({action:'music-stop', isStop:true, text:'■ STOP', label:'Music shelf — Stop', x:0.26, y:1.64, z:1.87, w:0.92});
+  refreshMusicShelfVisuals();
   // ---------- gaze dwell: the centre ray operates the in-scene controls ----------
   var reticleProgEl=document.getElementById('reticleProg'), reticleLabelEl=document.getElementById('reticleLabel');
   var RET_C=150.8;
@@ -1293,6 +1402,11 @@
     else if(a==='home') returnToPedestal(source);
     else if(a.indexOf('view-')===0) goToViewpoint(a.slice(5), source);
     else if(a.indexOf('teleport-')===0) teleportTo(data, source);
+    else if(a==='music-getting-older') selectMusicSource('getting-older', source);
+    else if(a==='music-on-vacation') selectMusicSource('on-vacation', source);
+    else if(a==='music-synth') selectMusicSource('synth', source);
+    else if(a==='music-playpause') playSelectedMusic('vr-play');
+    else if(a==='music-stop') stopMusicFromShelf(source);
     updateAgentReport();
   }
   var dwellGroup=null, dwellStartMs=0, dwellLockGroup=null;
@@ -1724,6 +1838,7 @@
       else if(ambNodes) nw.textContent='Scene sound is playing (the Sound button). The shelf is quiet — press Play and the music takes over, one source at a time.';
       else nw.textContent='Music shelf is quiet. '+musicLabelFor(musicSelected)+' is on the deck — press Play.';
     }
+    if(typeof refreshMusicShelfVisuals==='function') refreshMusicShelfVisuals();
   }
   function stopMusicFile(reason){
     var was=musicFileKey;
@@ -1745,7 +1860,7 @@
   // A recording may start ONLY from an explicit cause on this list.
   // startMusicFile refuses any other cause and logs the refusal, so an
   // auto-start can never slip in silently — the log would prove it.
-  var TRACK_CAUSES={ 'shelf-play':'via track play (the music shelf Play button)' };
+  var TRACK_CAUSES={ 'shelf-play':'via track play (the music shelf Play button)', 'vr-play':'in-scene VR Play' };
   function startMusicFile(key, cause){
     var info=MUSIC_INFO[key]; if(!info) return;
     if(!TRACK_CAUSES[cause]){ logEvent('bad','Music shelf — an automatic start of “'+info.title+'” was BLOCKED (cause given: '+(cause||'none')+'). A recording starts only when you press Play yourself.'); return; }
@@ -1772,42 +1887,50 @@
   function playSelectedMusic(cause){
     if(musicSelected==='synth'){
       if(shelfSynthActive && ambNodes){ stopAmbient(); logEvent('tap','Music shelf — the synthesized guitar placeholder stopped.'); updateMusicUI(); return; }
-      if(cause!=='shelf-play'){ logEvent('bad','Music shelf — an automatic start of the synthesized guitar placeholder was BLOCKED (cause given: '+(cause||'none')+'). It starts only when you press Play yourself.'); return; }
+      if(!TRACK_CAUSES[cause]){ logEvent('bad','Music shelf — an automatic start of the synthesized guitar placeholder was BLOCKED (cause given: '+(cause||'none')+'). It starts only when you press Play yourself.'); return; }
       startAmbient('pluck');
       if(!ambNodes){ shelfSynthActive=false; updateMusicUI(); return; }
       shelfSynthActive=true; lastAmbientKind='pluck';
       agentSoundText='Playing — Fingerpicked guitar (synthesized — background placeholder) · from the music shelf · single audio engine, generation '+engineGen+' · the live voice count lives only in the voices cell';
-      logEvent('ok','Track start — fingerpicked guitar (synthesized placeholder) is playing · cause: via track play (the music shelf Play button). One source at a time: any recording is off.');
+      logEvent('ok','Track start — fingerpicked guitar (synthesized placeholder) is playing · cause: '+TRACK_CAUSES[cause]+'. One source at a time: any recording is off.');
       updateMusicUI(); updateAgentReport(); return;
     }
     if(musicFileEl && musicFileKey===musicSelected){ pauseMusicFile(); return; }
     startMusicFile(musicSelected, cause);
   }
+  // ONE selection path for BOTH shelves — the page shelf below and the
+  // in-scene shelf floating at the front of the pedestal call this same
+  // function, so the rule is identical everywhere: choosing a source
+  // NEVER starts it (Godfrey's rule). The pick only loads the deck — if
+  // shelf music was playing it stops, and the new source waits silently
+  // until Play is pressed.
+  function selectMusicSource(key, via){
+    var wasShelfPlaying = !!musicFileEl || (shelfSynthActive && !!ambNodes);
+    musicSelected=key;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-music]'), function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-music')===key?'true':'false'); });
+    if(wasShelfPlaying){ if(musicFileEl) stopMusicFile('source changed — press Play for the new source'); if(shelfSynthActive && ambNodes) stopAmbient(); logEvent('tap','Music shelf — source chosen'+(via? ' ('+via+')':'')+': '+musicLabelFor(key)+'. The shelf sound that was playing stopped; the new source did NOT start — press Play when you want it.'); }
+    else logEvent('tap','Music shelf — source chosen'+(via? ' ('+via+')':'')+': '+musicLabelFor(key)+' — on the deck, not playing. Press Play when ready.');
+    updateMusicUI();
+  }
+  // ONE stop path for both shelves too: Stop clears any held pause place
+  // and returns the track to the top (stopMusicFile does that only for
+  // the 'music shelf Stop' reason), and kills the synth placeholder if
+  // that is what is sounding.
+  function stopMusicFromShelf(via){
+    var had = !!musicFileEl || (shelfSynthActive && !!ambNodes) || !!musicResumeKey;
+    stopMusicFile('music shelf Stop');
+    if(shelfSynthActive && ambNodes) stopAmbient();
+    if(had) logEvent('tap','Music shelf — Stop pressed'+(via? ' ('+via+')':'')+'. The chamber is quiet and the track is back at the top.');
+    else logEvent('tap','Music shelf — Stop pressed'+(via? ' ('+via+')':'')+' — the shelf was already quiet.');
+    updateMusicUI();
+  }
   Array.prototype.forEach.call(document.querySelectorAll('[data-music]'), function(b){
-    b.addEventListener('click', function(){
-      var key=b.getAttribute('data-music');
-      var wasShelfPlaying = !!musicFileEl || (shelfSynthActive && !!ambNodes);
-      musicSelected=key;
-      Array.prototype.forEach.call(document.querySelectorAll('[data-music]'), function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-music')===key?'true':'false'); });
-      // Choosing a source NEVER starts it (Godfrey's rule): picking a
-      // source used to auto-play it whenever anything was playing. Now
-      // the pick only loads the deck — if shelf music was playing it
-      // stops, and the new source waits silently until Play is pressed.
-      if(wasShelfPlaying){ if(musicFileEl) stopMusicFile('source changed — press Play for the new source'); if(shelfSynthActive && ambNodes) stopAmbient(); logEvent('tap','Music shelf — source chosen: '+musicLabelFor(key)+'. The shelf sound that was playing stopped; the new source did NOT start — press Play when you want it.'); }
-      else logEvent('tap','Music shelf — source chosen: '+musicLabelFor(key)+' — on the deck, not playing. Press Play when ready.');
-      updateMusicUI();
-    });
+    b.addEventListener('click', function(){ selectMusicSource(b.getAttribute('data-music'), 'page music shelf'); });
   });
   var musicPlayBtnEl=document.getElementById('musicPlayBtn');
   if(musicPlayBtnEl) musicPlayBtnEl.addEventListener('click', function(){ playSelectedMusic('shelf-play'); });
   var musicStopBtnEl=document.getElementById('musicStopBtn');
-  if(musicStopBtnEl) musicStopBtnEl.addEventListener('click', function(){
-    var had = !!musicFileEl || (shelfSynthActive && !!ambNodes);
-    stopMusicFile('music shelf Stop');
-    if(shelfSynthActive && ambNodes) stopAmbient();
-    if(had) logEvent('tap','Music shelf — Stop pressed. The chamber is quiet.');
-    updateMusicUI();
-  });
+  if(musicStopBtnEl) musicStopBtnEl.addEventListener('click', function(){ stopMusicFromShelf('page music shelf'); });
   ['audioGettingOlder','audioOnVacation'].forEach(function(id){
     var el=document.getElementById(id); if(!el) return;
     el.addEventListener('ended', function(){
@@ -1972,7 +2095,7 @@
           var vbW=document.getElementById('vrBtn');
           result('Enter VR button', (vbW && !vbW.disabled)?'pass':'fail','pressable and answers every tap — never a dead disabled button');
           var ccW=(typeof controlHitList!=='undefined')? controlHitList.length:0;
-          result('In-scene controls present', ccW>=15?'pass':'fail', ccW+' real hit targets registered around the pedestal (turn arrows, viewpoint orbs, stepping-stones, HOME beacon)');
+          result('In-scene controls present', ccW>=15?'pass':'fail', ccW+' real hit targets registered around the pedestal (turn arrows, viewpoint orbs, stepping-stones, HOME beacon, music shelf)');
           if(musicFileEl){
             result('Music shelf test','info','skipped — your recording is playing and the check will not touch it');
           } else {
@@ -1982,6 +2105,16 @@
             var wPlay=!!musicFileEl && goW && !goW.paused && goW.readyState>=2;
             if(musicFileEl) document.getElementById('musicStopBtn').click(); await delay(40);
             result('Music shelf — “Getting Older” (muted, from inside)', wPlay?'pass':'info', wPlay?'verified actually playing (not paused, decoded) while muted, then stopped cleanly — immersion untouched':'the browser held actual playback — state assignment alone was NOT counted as a pass');
+          }
+          if(!musicFileEl){
+            var ovW=document.getElementById('audioOnVacation');
+            var oBtnW=document.querySelector('[data-music="on-vacation"]'); if(oBtnW) oBtnW.click(); await delay(40);
+            document.getElementById('musicPlayBtn').click(); await delay(500);
+            var wPlayOv=!!musicFileEl && ovW && !ovW.paused && ovW.readyState>=2;
+            if(musicFileEl) document.getElementById('musicStopBtn').click(); await delay(40);
+            result('Music shelf — “On Vacation Man” (muted, from inside)', wPlayOv?'pass':'info', wPlayOv?'verified actually playing (not paused, decoded) while muted, then stopped cleanly — immersion untouched':'the browser held actual playback — state assignment alone was NOT counted as a pass');
+          } else {
+            result('Music shelf — “On Vacation Man” test','info','skipped — a recording is playing and the check will not touch it');
           }
         } else {
         // 1 — scene picker: all eight buttons
@@ -2095,6 +2228,32 @@
         if(mAssigned) document.getElementById('musicStopBtn').click(); await delay(60);
         var mStopped = !musicFileEl;
         result('Music shelf — “Getting Older”, your recording (muted check)', (mPlaying && mStopped)?'pass':(mAssigned?'info':'fail'), mPlaying? 'ran muted as required: the recording was verified ACTUALLY playing (not paused, decoded) into the silenced master, then stopped cleanly' : mAssigned? 'the shelf state was set but the browser held actual playback (paused or undecided) — NOT counted as a pass; a direct tap on Play is the honest test' : 'the Getting Older track did not start from the shelf');
+        // 11d2 — “On Vacation Man” itself, held to the same muted standard:
+        // Godfrey asked for this track by name, so it is verified directly,
+        // not only through its shelf-mate.
+        var ovEl2=document.getElementById('audioOnVacation');
+        var ovBtn=document.querySelector('[data-music="on-vacation"]'); if(ovBtn) ovBtn.click(); await delay(50);
+        document.getElementById('musicPlayBtn').click(); await delay(500);
+        var ovAssigned = !!musicFileEl;
+        var ovPlaying = ovAssigned && ovEl2 && !ovEl2.paused && ovEl2.readyState>=2;
+        if(ovAssigned) document.getElementById('musicStopBtn').click(); await delay(60);
+        var ovStopped = !musicFileEl;
+        result('Music shelf — “On Vacation Man”, your recording (muted check)', (ovPlaying && ovStopped)?'pass':(ovAssigned?'info':'fail'), ovPlaying? 'ran muted as required: “On Vacation Man” was verified ACTUALLY playing (not paused, decoded) into the silenced master, then stopped cleanly' : ovAssigned? 'the shelf state was set but the browser held actual playback (paused or undecided) — NOT counted as a pass; a direct tap on Play is the honest test' : 'the On Vacation Man track did not start from the shelf');
+        // 11d3 — IN-SCENE music shelf: the REAL registered WebGL controls
+        // fire through the REAL activation path — source select (which
+        // must NOT start anything), Play (cause: in-scene VR Play), Stop.
+        function realMusicCtrl(act){ for(var mi9=0;mi9<controlHitList.length;mi9++){ var gg11=controlHitList[mi9].userData.ctrlRef; if(gg11 && gg11.userData.ctrl && gg11.userData.ctrl.action===act) return gg11.userData.ctrl; } return null; }
+        var msGO=realMusicCtrl('music-getting-older'), msOV=realMusicCtrl('music-on-vacation'), msSynth=realMusicCtrl('music-synth'), msPlay=realMusicCtrl('music-playpause'), msStop=realMusicCtrl('music-stop');
+        var msAll = !!(msGO && msOV && msSynth && msPlay && msStop);
+        if(msOV) activateInSceneControl(msOV, 'control check (real in-scene “On Vacation Man” source)'); await delay(50);
+        var msSelOk = musicSelected==='on-vacation' && !musicFileEl;
+        if(msPlay) activateInSceneControl(msPlay, 'control check (real in-scene Play)'); await delay(500);
+        var ovEl3=document.getElementById('audioOnVacation');
+        var msAssigned = !!musicFileEl;
+        var msPlaying = msAssigned && ovEl3 && !ovEl3.paused && ovEl3.readyState>=2;
+        if(msStop) activateInSceneControl(msStop, 'control check (real in-scene Stop)'); await delay(60);
+        var msStopped = !musicFileEl;
+        result('In-scene music shelf — source, Play, Stop at the front of the pedestal (muted check)', (msAll && msSelOk && msPlaying && msStopped)?'pass':((msAll && msSelOk && msAssigned)?'info':'fail'), msAll? 'all five in-scene controls are registered (both recordings, the labeled synth placeholder, Play/Pause, Stop); selecting “On Vacation Man” inside the scene started nothing, the in-scene Play started it muted (verified playing and decoded), and the in-scene Stop stopped it cleanly' : 'one or more in-scene music controls are missing from the hit list');
         // 11e — NO-AUTO-START PROOF: with sound fully off, a scene change
         // and a stepping-stone landing must start nothing and log no
         // track start (and no blocked attempt either).
@@ -2541,6 +2700,7 @@
       dust.rotation.y += dt*0.012;
       // in-scene controls: billboard their labels toward the viewer (cylindrical — they stay upright), HOME beacon turns
       for(var bbI=0;bbI<billboards.length;bbI++){ billboards[bbI].lookAt(camera.position.x, billboards[bbI].position.y, camera.position.z); }
+      refreshMusicShelfVisuals();
       if(homeBeaconGrp && homeBeaconGrp.children[0]){ homeBeaconGrp.children[0].rotation.y += dt*1.3; var hp=1+Math.sin(t*2.6)*0.1; homeBeaconGrp.children[0].scale.setScalar(hp); }
       pedRing.material.color.setHSL(0.52, 0.85, 0.55 + Math.sin(t*2)*0.1);
       if(immersiveMode){ for(var mk in moveHeld){ if(moveHeld[mk]) stepMove(mk, dt*1.7); } }
