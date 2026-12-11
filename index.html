@@ -301,7 +301,7 @@
       </div>
       <div id="musicShelf" aria-label="Your music — choose what plays in the chamber">
         <h3>🎵 Your music — the shelf</h3>
-        <p>Your choice, in the room with you. The guitar was only ever a placeholder — your own recordings live here now. Pick a source, then press Play. <b>One source sounds at a time</b>: starting music stops the scene sound, and starting scene sound stops the music — never both, never a chorus of engines.</p>
+        <p>Your choice, in the room with you. The guitar was only ever a placeholder — your own recordings live here now. Pick a source, then press Play. <b>Nothing here ever starts by itself</b> — not on a scene change, not on a stepping-stone, not on a trigger; a recording plays only when you press Play, and if you move while it plays, it simply keeps playing. <b>One source sounds at a time</b>: starting music stops the scene sound, and starting scene sound stops the music — never both, never a chorus of engines.</p>
         <div class="music-srcs" role="group" aria-label="Music source">
           <button class="music-src" type="button" data-music="getting-older" aria-pressed="true"><b>“Getting Older” — your recording</b><small>Your full Suno recording (Suno title: “Lawd, Look Yah Now”) — soul dancehall, 2:08. Your song, your voice.</small></button>
           <button class="music-src" type="button" data-music="on-vacation" aria-pressed="false"><b>“On Vacation Man” — your recording</b><small>The version with your spoken intro, the one you sent Andrew — 2:09. Your song, your voice.</small></button>
@@ -1246,7 +1246,7 @@
     lastViewpointLabel=data.sideName+' stepping-stone — beside '+INFO[current].name;
     Array.prototype.forEach.call(document.querySelectorAll('#viewpointBar [data-view]'), function(b){ b.setAttribute('aria-pressed','false'); });
     lastViewCheckMs=0;
-    logEvent('ok','Teleport — '+(source||'in-scene stepping-stone')+': stepped to the '+data.sideName+' stone beside '+INFO[current].name+' — a fixed destination with a short fade, no free walking. The View section above names where you landed.');
+    logEvent('ok','Teleport — '+(source||'in-scene stepping-stone')+': stepped to the '+data.sideName+' stone beside '+INFO[current].name+' — a fixed destination with a short fade, no free walking. The View section above names where you landed. Sound untouched by the move: '+(musicFileEl? 'your recording keeps playing (you started it with Play)' : ambNodes? 'the scene sound keeps playing (you started it with Sound)' : 'off — the landing started nothing')+'.');
     showToast(data.sideName+' — '+INFO[current].name, 'You stepped to the '+data.sideName+' side. The in-scene arrows, orbs, stepping-stones and the amber HOME beacon are still around the pedestal.', true);
     updateAgentReport();
   }
@@ -1332,8 +1332,13 @@
     hotTitle.textContent=h.title; hotBody.textContent=h.label+" — "+h.body;
     if(h.obj){ h.obj.userData.pulse=1; }
     if(h.action==='guide') speakGuide();
-    if(h.action==='video') toggleVideo(true);
-    if(h.action==='sound') toggleAmbient();
+    // Markers NEVER start sound (Godfrey's rule, after a trigger made
+    // music come on by itself): the campfire marker used to toggle the
+    // fireside bed and the Lucerne show marker used to start the video
+    // with sound. Now a marker shows its story only — sound starts
+    // solely from the Sound button, Play the show, or the shelf's Play.
+    if(h.action==='sound') logEvent('tap','Marker “'+h.title+'” — story shown only. The fireside sound did NOT start: markers never start sound. Press Sound when you want it.');
+    if(h.action==='video') logEvent('tap','Marker “'+h.title+'” — story shown only. The show did NOT start with sound: markers never start sound. Press Play the show when you want it.');
   }
   function buildHotList(){
     hotList.innerHTML='';
@@ -1352,6 +1357,9 @@
     if(circlingHologram){ circlingHologram=false; var cbS=document.getElementById('circleBtn'); if(cbS){ cbS.setAttribute('aria-pressed','false'); cbS.textContent='↻ Circle the Hologram'; } lastViewpointLabel=''; Array.prototype.forEach.call(document.querySelectorAll('#viewpointBar [data-view]'), function(b){ b.setAttribute('aria-pressed','false'); }); }
     if(immersiveMode) exitWalkMode();
     if(showVideo && current==='lucerne' && key!=='lucerne'){ try{ showVideo.pause(); }catch(e){} }
+    // Sound state BEFORE this scene change — the resume decision at the
+    // end of select() is made from these two flags and nothing else.
+    var sndWasAmbient = !!ambNodes, sndWasTrack = !!musicFileEl;
     stopAmbient();
     holograms[current].visible=false; current=key; agentSceneKey=key; holograms[current].visible=true; updateAgentReport();
     picks.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-exp')===key ? 'true':'false'); });
@@ -1366,6 +1374,20 @@
     videoBtn.textContent='▶ Play the show — with sound';
     soundBtn.textContent = SOUND_LABEL[key] || '🔊 Quiet scene';
     if(key==='lucerne' && showVideo){ showVideo.muted=true; var pr=showVideo.play(); if(pr&&pr.catch) pr.catch(function(){}); }
+    // SOUND ACROSS A SCENE CHANGE (Godfrey's rule): moving NEVER starts
+    // music. A recording he started with Play keeps playing untouched.
+    // If the synthesized scene sound was ON, only the new scene's
+    // synthesized ambience resumes — never a recording. If sound was
+    // off, it stays off, and the log line below proves it.
+    if(sndWasTrack){
+      logEvent('tap','Scene change — your recording keeps playing across the move: you started it with Play, so it stays yours. Moving never starts a recording, and this move did not stop yours either.');
+    } else if(sndWasAmbient){
+      var nk=AMBIENT_KIND[key];
+      if(nk){ startAmbient(nk); if(ambNodes) logEvent('ok','Scene change — sound was already on (you pressed Sound), so only this scene’s synthesized ambience resumed: '+(SOUND_LABEL[key]||'scene sound').replace(/^[^\w]+/,'')+'. No recording was started.'); }
+      else logEvent('tap','Scene change — the scene sound that was on has stopped; this scene has no synthesized ambience to resume, and no recording was started.');
+    } else {
+      logEvent('tap','Scene change — sound was off and stays off: no recording and no ambience started. Moving never starts music.');
+    }
   }
   picks.forEach(function(b){ b.addEventListener('click', function(){ select(b.getAttribute('data-exp')); }); });
 
@@ -1630,8 +1652,13 @@
     if(was && MUSIC_INFO[was]) logEvent('tap','Music shelf — "'+MUSIC_INFO[was].title+'" stopped'+(reason? ' ('+reason+')':'')+'.');
     refreshSoundReport(); updateMusicUI(); updateAgentReport();
   }
-  function startMusicFile(key, source){
+  // A recording may start ONLY from an explicit cause on this list.
+  // startMusicFile refuses any other cause and logs the refusal, so an
+  // auto-start can never slip in silently — the log would prove it.
+  var TRACK_CAUSES={ 'shelf-play':'via track play (the music shelf Play button)' };
+  function startMusicFile(key, cause){
     var info=MUSIC_INFO[key]; if(!info) return;
+    if(!TRACK_CAUSES[cause]){ logEvent('bad','Music shelf — an automatic start of “'+info.title+'” was BLOCKED (cause given: '+(cause||'none')+'). A recording starts only when you press Play yourself.'); return; }
     stopAmbient(); // one source at a time: the synth engine dies first (and bumps the generation)
     var el=document.getElementById(info.el);
     if(!el){ logEvent('bad','Music shelf: the "'+info.title+'" audio file is missing from this page — the track did not ship in this build.'); return; }
@@ -1641,36 +1668,41 @@
     try{ el.currentTime=0; }catch(e){}
     var pr=el.play();
     if(pr && pr.catch) pr.catch(function(){ logEvent('bad','Music shelf: this browser held "'+info.title+'" until a direct tap on Play — the track is loaded and on the deck.'); });
-    agentSoundText='Playing — "'+info.title+'" (your recording) · from the music shelf · a file, so no synthesized voices are counted';
-    logEvent('ok','Music shelf — "'+info.title+'" (your recording) is playing'+(source? ' ('+source+')':'')+'. One source at a time: the scene sound is off.');
+    agentSoundText='Playing — "'+info.title+'" (your recording) · from the music shelf · started '+TRACK_CAUSES[cause]+' · a file, so no synthesized voices are counted';
+    logEvent('ok','Track start — "'+info.title+'" (your recording) is playing · cause: '+TRACK_CAUSES[cause]+'. One source at a time: the scene sound is off.');
     updateMusicUI(); updateAgentReport();
   }
-  function playSelectedMusic(source){
+  function playSelectedMusic(cause){
     if(musicSelected==='synth'){
       if(shelfSynthActive && ambNodes){ stopAmbient(); logEvent('tap','Music shelf — the synthesized guitar placeholder stopped.'); updateMusicUI(); return; }
+      if(cause!=='shelf-play'){ logEvent('bad','Music shelf — an automatic start of the synthesized guitar placeholder was BLOCKED (cause given: '+(cause||'none')+'). It starts only when you press Play yourself.'); return; }
       startAmbient('pluck');
       if(!ambNodes){ shelfSynthActive=false; updateMusicUI(); return; }
       shelfSynthActive=true; lastAmbientKind='pluck';
       agentSoundText='Playing — Fingerpicked guitar (synthesized — background placeholder) · from the music shelf · single audio engine, generation '+engineGen+' · active guitar voices: '+activeVoices;
-      logEvent('ok','Music shelf — fingerpicked guitar (synthesized placeholder) is playing'+(source? ' ('+source+')':'')+'. One source at a time: any recording is off.');
+      logEvent('ok','Track start — fingerpicked guitar (synthesized placeholder) is playing · cause: via track play (the music shelf Play button). One source at a time: any recording is off.');
       updateMusicUI(); updateAgentReport(); return;
     }
     if(musicFileEl && musicFileKey===musicSelected){ stopMusicFile('paused from the shelf'); return; }
-    startMusicFile(musicSelected, source||'music shelf Play');
+    startMusicFile(musicSelected, cause);
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-music]'), function(b){
     b.addEventListener('click', function(){
       var key=b.getAttribute('data-music');
-      var wasPlaying = !!musicFileEl || (shelfSynthActive && !!ambNodes);
+      var wasShelfPlaying = !!musicFileEl || (shelfSynthActive && !!ambNodes);
       musicSelected=key;
       Array.prototype.forEach.call(document.querySelectorAll('[data-music]'), function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-music')===key?'true':'false'); });
-      logEvent('tap','Music shelf — source chosen: '+musicLabelFor(key)+(wasPlaying?' — switching playback to it now.':' — press Play when ready.'));
-      if(wasPlaying){ if(musicFileEl) stopMusicFile('source switch'); if(shelfSynthActive && ambNodes) stopAmbient(); playSelectedMusic('music shelf source switch'); }
-      else updateMusicUI();
+      // Choosing a source NEVER starts it (Godfrey's rule): picking a
+      // source used to auto-play it whenever anything was playing. Now
+      // the pick only loads the deck — if shelf music was playing it
+      // stops, and the new source waits silently until Play is pressed.
+      if(wasShelfPlaying){ if(musicFileEl) stopMusicFile('source changed — press Play for the new source'); if(shelfSynthActive && ambNodes) stopAmbient(); logEvent('tap','Music shelf — source chosen: '+musicLabelFor(key)+'. The shelf sound that was playing stopped; the new source did NOT start — press Play when you want it.'); }
+      else logEvent('tap','Music shelf — source chosen: '+musicLabelFor(key)+' — on the deck, not playing. Press Play when ready.');
+      updateMusicUI();
     });
   });
   var musicPlayBtnEl=document.getElementById('musicPlayBtn');
-  if(musicPlayBtnEl) musicPlayBtnEl.addEventListener('click', function(){ playSelectedMusic('music shelf Play button'); });
+  if(musicPlayBtnEl) musicPlayBtnEl.addEventListener('click', function(){ playSelectedMusic('shelf-play'); });
   var musicStopBtnEl=document.getElementById('musicStopBtn');
   if(musicStopBtnEl) musicStopBtnEl.addEventListener('click', function(){
     var had = !!musicFileEl || (shelfSynthActive && !!ambNodes);
@@ -1726,7 +1758,13 @@
     immerseBtn.textContent='⛶ Exit immersion';
     try{ if(stage.requestFullscreen){ var fp=stage.requestFullscreen(); if(fp&&fp.catch) fp.catch(function(){ logEvent('bad','Full screen was declined by this browser — immersion still works in the panel.'); }); } }
     catch(e){ logEvent('bad','Full screen is not available here — immersion still works in the panel.'); }
-    if(AMBIENT_KIND[current] && !ambNodes && !musicFileEl) toggleAmbient();
+    // Step Inside NEVER starts sound (Godfrey's rule): whatever is
+    // playing keeps playing, and if sound was off it stays off in here.
+    // This entry point used to auto-start the scene ambience — on the
+    // Guitar scene that ambience IS the fingerpicked music, so stepping
+    // inside (or an Enter VR press falling back to walk mode) made the
+    // music come on by itself.
+    logEvent('tap','Step Inside — sound left exactly as you set it: '+(musicFileEl? 'your recording keeps playing (you started it with Play)' : ambNodes? 'the scene sound keeps playing (you started it with Sound)' : 'off — stepping inside started nothing')+'.');
     hotTitle.textContent='You are inside: '+INFO[current].name;
     hotBody.textContent='The hologram is at life size around you. The Turn Left / Turn Right buttons on the scene snap your view 40° around it, Circle the Hologram orbits for you, the Front / Back / Left / Right / Above chips jump you to that side in one tap, and Return to Pedestal — always on the scene — steps you back out. The round walk buttons (or W A S D / arrow keys) still step you around inside.';
     if(!toastSticky) showToast('You are inside '+INFO[current].name,'Use Turn Left / Right on the scene to snap around it, Circle to orbit, or a viewpoint chip to jump to a side. Return to Pedestal is always showing.', true);
@@ -1895,12 +1933,31 @@
         var homeOk2 = camera.position.distanceTo(CAM_HOME)<0.01;
         var dwellOk2 = !!centerControlHit || typeof updateInSceneDwell==='function';
         result('In-scene controls — turn arrows, viewpoint orbs, stepping-stones, HOME beacon (new)', (ctrlCount>=15 && Math.abs(azA2-azB2)>0.5 && teleOk2 && homeOk2 && dwellOk2)?'pass':'fail', ctrlCount+' in-scene hit targets live around the pedestal; simulated gaze fired Turn Right (40° snap), a Front stepping-stone jump, and the HOME beacon back to the pedestal framing');
-        // 11d — MUSIC SHELF: his own recording starts and stops cleanly, one source at a time
+        // 11d — MUSIC SHELF, RUN MUTED (Godfrey's rule): the check verifies
+        // the engine's state transitions only — it must never startle him
+        // with the song out loud. Both recordings are silenced for the
+        // duration of this test and un-silenced right after.
+        var goEl2=document.getElementById('audioGettingOlder'), ovEl2=document.getElementById('audioOnVacation');
+        if(goEl2) goEl2.muted=true; if(ovEl2) ovEl2.muted=true;
+        logEvent('tap','Control check — music shelf test running MUTED: state transitions are verified with the recordings silenced, so the check itself makes no sound.');
         var goBtn=document.querySelector('[data-music="getting-older"]'); if(goBtn) goBtn.click(); await delay(50);
         document.getElementById('musicPlayBtn').click(); await delay(400);
         var mOn2 = !!musicFileEl;
         if(mOn2) document.getElementById('musicStopBtn').click(); await delay(60);
-        result('Music shelf — “Getting Older”, your recording (new)', (mOn2 && !musicFileEl)?'pass':'fail', mOn2? 'your recording started from the shelf and stopped cleanly — the Agent Report named it as the source while it played':'the Getting Older track did not start from the shelf');
+        if(goEl2) goEl2.muted=false; if(ovEl2) ovEl2.muted=false;
+        result('Music shelf — “Getting Older”, your recording (muted check)', (mOn2 && !musicFileEl)?'pass':'fail', mOn2? 'ran muted as required: the recording started from the shelf and stopped cleanly, verified by engine state with no audible playback — the Agent Report named it as the source while it played':'the Getting Older track did not start from the shelf');
+        // 11e — NO-AUTO-START PROOF: with sound fully off, a scene change
+        // and a stepping-stone landing must start nothing and log no
+        // track start (and no blocked attempt either).
+        stopAmbient(); stopMusicFile('control check no-auto-start proof'); await delay(40);
+        var logMark=logHistory.length;
+        select('rain'); await delay(60);
+        activateInSceneControl({action:'teleport-90', label:'Right stepping-stone', sideName:'Right', angleRad:Math.PI/2}, 'control check (simulated stepping-stone landing)'); await delay(60);
+        var autoStarted = !!musicFileEl || !!ambNodes;
+        var startAttempted=false;
+        for(var li2=logMark; li2<logHistory.length; li2++){ var lm=logHistory[li2].msg; if(lm.indexOf('Track start')===0 || lm.indexOf('BLOCKED')>=0) startAttempted=true; }
+        result('No auto-start — scene change + stepping-stone with sound off', (!autoStarted && !startAttempted)?'pass':'fail', 'with sound off, a scene change and a stepping-stone landing started nothing and logged no track start — moving never starts music');
+        select(savedScene); await delay(60);
         // 12 — canvas tap picking does not error
         var pickOk=true; try{ pickAt(0,0); }catch(e){ pickOk=false; }
         result('Tap a marker in the 3D view', pickOk?'pass':'fail', 'the tap / gaze picker answers without errors');
