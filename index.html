@@ -157,9 +157,11 @@
       <h2>Agent Report <span>— the chamber’s own senses</span></h2>
       <span id="agentClock">Waiting for the first event…</span>
     </div>
-    <p class="agent-note">This panel is written for the agents working on your behalf: one screenshot of it carries the whole state of the chamber — what is on the pedestal, exactly what sound is doing, how many guitar voices are alive right now, and the measured verdict on why VR did or didn’t start. The honest boundary: the chamber can sense and report <i>itself</i> exactly, the moment anything happens — but a browser still requires <b>your own tap</b> for VR and full screen (agents cannot press those for you), and the page cannot hear your headset’s speakers. What it hears is its own audio engine, counted voice by voice below.</p>
+    <p class="agent-note">This panel is written for the agents working on your behalf: one screenshot of it carries the whole state of the chamber — what is on the pedestal, <b>what you are looking at right now and where you are standing inside it (the View section below)</b>, exactly what sound is doing, how many guitar voices are alive right now, and the measured verdict on why VR did or didn’t start. The honest boundary: the chamber can sense and report <i>itself</i> exactly, the moment anything happens — but a browser still requires <b>your own tap</b> for VR and full screen (agents cannot press those for you), and the page cannot hear your headset’s speakers. What it hears is its own audio engine, counted voice by voice below. <b>About these eyes:</b> they see the world the chamber renders and where you are looking inside it — they are <b>not</b> a camera view of your room, and they do not see you.</p>
     <dl class="agent-grid">
       <div class="cell"><dt>Current scene</dt><dd id="agentScene">The Guitar</dd></div>
+      <div class="cell"><dt>View — now looking at</dt><dd id="agentViewTarget">Centering your view…</dd></div>
+      <div class="cell"><dt>View — where you are</dt><dd class="plain" id="agentViewPosition">At the pedestal — measuring your position…</dd></div>
       <div class="cell"><dt>Sound state</dt><dd id="agentSound">Off — nothing is playing</dd></div>
       <div class="cell"><dt>Active guitar voices</dt><dd><span id="agentVoices">0</span> <span style="font-weight:400;font-size:13px;color:var(--muted)">— one pluck = one voice (its soft detuned companion rides under it and is not a second voice). More than one engine running at once is impossible by construction, and any overlap would show up here and in the log.</span></dd></div>
       <div class="cell"><dt>VR environment verdict</dt><dd class="plain" id="agentVR">Measuring this page’s WebXR environment…</dd></div>
@@ -285,6 +287,8 @@
   function updateAgentReport(){
     try{
       var sc=document.getElementById('agentScene'); if(sc && typeof INFO!=='undefined' && INFO[agentSceneKey]) sc.textContent=INFO[agentSceneKey].name+' — on the pedestal now';
+      var vt=document.getElementById('agentViewTarget'); if(vt) vt.textContent=agentViewTargetText;
+      var vp=document.getElementById('agentViewPosition'); if(vp) vp.textContent=agentViewPositionText;
       var so=document.getElementById('agentSound'); if(so) so.textContent=agentSoundText;
       var vo=document.getElementById('agentVoices'); if(vo) vo.textContent=String(typeof activeVoices==='number'? activeVoices:0);
       var vr=document.getElementById('agentVR'); if(vr) vr.textContent=xrEnvReport();
@@ -305,6 +309,14 @@
     }catch(e){}
   }
   var agentSceneKey='guitar';
+  // ---------- the agents' eyes: what Godfrey is looking at, and where he is ----------
+  // These eyes raycast from the centre of HIS view against the world the
+  // chamber itself renders — scene elements and markers — and name what is
+  // centred in plain words. They see only the rendered chamber and his
+  // viewpoint inside it: not a camera, not his room, not him.
+  var agentViewTargetText='Centering your view…';
+  var agentViewPositionText='At the pedestal — measuring your position…';
+  var viewCandidate='', viewCandidateCount=0, lastLoggedView='', lastViewLogTime=0, lastViewCheckMs=0;
   var activeVoices=0; // live guitar plucks sounding right now — declared here so the report can read it before audio ever starts
   function logEvent(kind, msg){
     try{ if(window.console && console.log) console.log('[chamber '+logStamp()+'] '+msg); }catch(e){}
@@ -1598,6 +1610,86 @@
     return false;
   }
   function gazeSelect(){ pickAt(0,0); }
+
+  // ---------- VIEW sensing: the agents' eyes, run a few times a second ----------
+  // Raycast from the exact centre of the camera's view — the same ray the
+  // gaze picker uses — and name what it lands on, in plain words. Priority:
+  // markers and the next-scene diamond first (small, deliberate targets),
+  // then the hologram body, then the pedestal and chamber, then open space.
+  function computeCenterTarget(){
+    raycaster.setFromCamera({x:0, y:0}, camera);
+    var sceneName=(typeof INFO!=='undefined' && INFO[current])? INFO[current].name : current;
+    // 1 — markers + beacon (they win only if they are the nearest hit —
+    // a marker hidden behind the hologram body must not be reported)
+    var targets=[beacon];
+    var hs=(holograms[current] && holograms[current].userData.hotspots)||[];
+    hs.forEach(function(m){ targets.push(m); });
+    var hits=raycaster.intersectObjects(targets, true);
+    var hh = holograms[current]? raycaster.intersectObject(holograms[current], true) : [];
+    if(hits.length && (!hh.length || hits[0].distance <= hh[0].distance + 0.05)){
+      var o=hits[0].object;
+      if(o.userData.isBeacon || (o.parent&&o.parent.userData.isBeacon)) return 'the next-scene diamond — the floating switch that steps to the next hologram';
+      var ref=o.userData.hotRef || (o.parent&&o.parent.userData.isHot? o.parent : null);
+      if(ref && ref.userData.hot) return sceneName+' — '+ref.userData.hot.title+' marker centered';
+    }
+    // 2 — the hologram itself (with one refinement: Lucerne's real-video screen)
+    if(holograms[current]){
+      if(hh.length){
+        var node=hh[0].object, vp=(holograms.lucerne && holograms.lucerne.userData)? holograms.lucerne.userData.videoPanel : null;
+        while(node){ if(vp && node===vp) return sceneName+' — the show video screen centered (real footage)'; node=node.parent; }
+        return sceneName+' hologram — its body centered in view';
+      }
+    }
+    // 3 — pedestal and chamber furniture
+    var furniture=[ped, pedRing, beam, floor, chamber];
+    var fh=raycaster.intersectObjects(furniture, true);
+    if(fh.length){
+      var n2=fh[0].object;
+      while(n2){
+        if(n2===ped || n2===pedRing) return 'the pedestal — the hologram table itself';
+        if(n2===beam) return 'the hologram light beam above the pedestal';
+        if(n2===floor) return 'the chamber floor and its glowing rings';
+        n2=n2.parent;
+      }
+      return 'the chamber itself — pillars, rings and drifting star dust';
+    }
+    // 4 — nothing centred
+    return 'open chamber space — no hologram element centered (the dark surround and star dust)';
+  }
+  function computePositionText(){
+    var sceneName=(typeof INFO!=='undefined' && INFO[current])? INFO[current].name : current;
+    var mode;
+    if(typeof renderer!=='undefined' && renderer.xr && renderer.xr.isPresenting) mode='Inside the scene — true VR headset view';
+    else if(typeof immersiveMode!=='undefined' && immersiveMode) mode='Inside the scene — walk-inside mode, life size';
+    else mode='At the pedestal — outside looking in';
+    var camPos=new THREE.Vector3(); camera.getWorldPosition(camPos);
+    var holoPos=new THREE.Vector3();
+    if(holograms[current]) holograms[current].getWorldPosition(holoPos);
+    var dist=camPos.distanceTo(holoPos);
+    var closeness = dist<2.5? 'very close to it, within arm’s reach' : dist<4.5? 'close to it' : dist<7.5? 'a few steps back from it' : 'across the chamber from it';
+    return mode+' · '+sceneName+' on the pedestal · about '+dist.toFixed(1)+' away — '+closeness+'.';
+  }
+  // Called from the render loop, throttled. The View cells update on every
+  // pass; a change is written to the chamber log (and so into the Agent
+  // Report tail) only once it holds steady for two passes and a short
+  // cooldown has passed — so the spinning turntable cannot spam the log
+  // with markers merely sweeping past the centre.
+  function updateViewSense(nowMs){
+    if(nowMs-lastViewCheckMs < 300) return;
+    lastViewCheckMs=nowMs;
+    try{
+      var label=computeCenterTarget();
+      agentViewTargetText=label.charAt(0).toUpperCase()+label.slice(1);
+      agentViewPositionText=computePositionText();
+      if(label===viewCandidate) viewCandidateCount++; else { viewCandidate=label; viewCandidateCount=1; }
+      if(viewCandidateCount>=2 && label!==lastLoggedView && (nowMs-lastViewLogTime>1600 || !lastLoggedView)){
+        lastLoggedView=label; lastViewLogTime=nowMs;
+        logEvent('tap','Now looking at: '+label+'.');
+        return; // logEvent already refreshed the report
+      }
+      updateAgentReport();
+    }catch(e){}
+  }
   var downX=0, downY=0;
   canvas.addEventListener('pointerdown', function(e){ downX=e.clientX; downY=e.clientY; });
   canvas.addEventListener('pointerup', function(e){
@@ -1673,6 +1765,7 @@
       pedRing.material.color.setHSL(0.52, 0.85, 0.55 + Math.sin(t*2)*0.1);
       if(immersiveMode){ for(var mk in moveHeld){ if(moveHeld[mk]) stepMove(mk, dt*1.7); } }
       if(!renderer.xr.isPresenting) controls.update();
+      updateViewSense(now);
       renderer.render(scene,camera);
     }catch(err){ showErr(err.message||String(err)); }
   }
