@@ -3153,7 +3153,19 @@
   // gentle rise above the start height; vrVel* is the eased velocity, so
   // the glide starts and stops softly — never a jump, never a spin.
   var vrPosX=0, vrPosZ=0, vrHover=0, vrVelX=0, vrVelZ=0, vrVelY=0, vrMoveActive=false;
-  function vrResetLocomotion(){ vrPosX=0; vrPosZ=0; vrHover=0; vrVelX=0; vrVelZ=0; vrVelY=0; vrMoveActive=false; }
+  // v36 Recognition Pack state: a locked glide heading (A4), the last
+  // live drive and its clock for dropout forgiveness (A1), and the
+  // edge-glow levels for fence / hover-band feedback (A5).
+  var vrGlideHeading=null, vrGlideSign=0, vrLastDrive=0, vrLastDriveAge=9, vrEdgeGlowFence=0, vrEdgeGlowHover=0, vrEdgeLogAge=9, vrFenceRing=null;
+  function vrResetLocomotion(){ vrPosX=0; vrPosZ=0; vrHover=0; vrVelX=0; vrVelZ=0; vrVelY=0; vrMoveActive=false; vrGlideHeading=null; vrGlideSign=0; vrLastDrive=0; vrLastDriveAge=9; vrEdgeGlowFence=0; vrEdgeGlowHover=0; vrEdgeLogAge=9; }
+  function vrEnsureFenceRing(){
+    if(vrFenceRing) return vrFenceRing;
+    try{
+      vrFenceRing=new THREE.Mesh(new THREE.TorusGeometry(VR_GLIDE_RADIUS,0.035,10,96), new THREE.MeshBasicMaterial({color:0x22d3ee, transparent:true, opacity:0}));
+      vrFenceRing.rotation.x=Math.PI/2; vrFenceRing.position.y=0.44; vrFenceRing.visible=false; scene.add(vrFenceRing);
+    }catch(e){ vrFenceRing=null; }
+    return vrFenceRing;
+  }
   function vrApplyOffset(){
     try{
       if(!vrBaseSpace) vrBaseSpace=renderer.xr.getReferenceSpace();
@@ -3175,12 +3187,17 @@
   // ---------- VR thumbstick locomotion: smooth glide + gentle hover ----------
   // Polled once per frame from the render loop, only while presenting.
   // Stick Y (axes[3], or axes[1] on two-axis pads) glides forward/back
-  // along the way the visitor is facing (head direction, flattened);
-  // stick X keeps its existing snap-turn job in the loop and is not read
-  // here. A/X (button 4) rises, B/Y (button 5) lowers, on either
-  // controller. Top glide speed is a gentle ~1.1 m/s with eased
-  // start/stop; the glide is clamped to a disc around home and the
-  // hover to a low band, so no push can lose the pedestal. Movement
+  // along the heading captured when the push began (v36 A4 heading
+  // lock — looking around mid-glide no longer bends the path); stick X
+  // keeps its snap-turn job in the loop (with the v36 A3 diagonal
+  // guard) and is not read here. A/X (button 4) rises, B/Y (button 5)
+  // lowers, on either controller — the stronger single input only,
+  // never the sum of both (v36 A8). Top glide speed is unchanged, a
+  // gentle ~1.1 m/s; the input curve and easing are intent-shaped
+  // (v36 A1+A2) so a gentle push answers promptly and a release stops
+  // short; the glide is clamped to a disc around home and the hover
+  // to a low band — and the clamps now glow and log instead of going
+  // silent (v36 A5) — so no push can lose the pedestal. Movement
   // rides the same offset reference space as every other VR move —
   // the tracked camera pose is never moved — and Return to Pedestal,
   // the viewpoint chips and a fresh session all reset it to home.
@@ -3195,31 +3212,87 @@
         var yv = ax.length>3? ax[3] : (ax.length>1? ax[1] : 0);
         if(Math.abs(yv)>Math.abs(fwdIn)) fwdIn=yv;
         if(gp.buttons){
-          if(gp.buttons.length>4 && gp.buttons[4] && gp.buttons[4].pressed) hoverIn+=1;
-          if(gp.buttons.length>5 && gp.buttons[5] && gp.buttons[5].pressed) hoverIn-=1;
+          // A8 — hover takes the MAX, never the sum: each controller
+          // offers -1, 0 or +1, and the strongest single offer wins,
+          // so pressing rise on both hands no longer doubles the rise.
+          var h=0;
+          if(gp.buttons.length>4 && gp.buttons[4] && gp.buttons[4].pressed) h+=1;
+          if(gp.buttons.length>5 && gp.buttons[5] && gp.buttons[5].pressed) h-=1;
+          if(Math.abs(h)>Math.abs(hoverIn)) hoverIn=h;
         }
       });
     }catch(e){}
-    // Deadzone 0.18, with the rest of the travel rescaled: the glide
-    // begins at a creep and reaches full speed only at a full push.
-    // Stick up reads negative on the axis, and up means forward.
-    var dz=0.18, mag=Math.abs(fwdIn);
-    var drive = mag>dz? ((mag-dz)/(1-dz)) * (fwdIn<0? 1 : -1) : 0;
+    // A1 — intent-shaped input (v36 Recognition Pack). The old 0.18
+    // deadzone + rescale left a "creep zone": a gentle push (mag ~0.3)
+    // targeted ~0.16 m/s and moved centimetres in the first half-second,
+    // so the chamber felt like it ignored a gentle hand. Now: deadzone
+    // 0.12, and the travel beyond it is shaped with a 0.7 power curve —
+    // no rescale penalty at low magnitude — so a 30% push answers at
+    // ~0.33 m/s almost at once, while a full push still caps at the
+    // same gentle top speed, 1.1 m/s. Stick up reads negative on the
+    // axis, and up means forward.
+    var dz=0.12, mag=Math.abs(fwdIn);
+    var drive = mag>dz? Math.pow(Math.min(1,(mag-dz)/(1-dz)), 0.7) * (fwdIn<0? 1 : -1) : 0;
+    // A1 — dropout forgiveness: a brief stick dropout (< 120 ms — a
+    // thumb re-grip, a polling gap) holds the last live drive instead
+    // of zeroing the target, so motion never stutters out mid-push.
+    if(drive!==0){ vrLastDrive=drive; vrLastDriveAge=0; }
+    else {
+      vrLastDriveAge+=dt;
+      if(vrLastDrive!==0 && vrLastDriveAge<0.12) drive=vrLastDrive;
+      else vrLastDrive=0;
+    }
     var targetVX=0, targetVZ=0, targetVY=0;
     if(drive!==0){
-      var fwd=new THREE.Vector3(); camera.getWorldDirection(fwd); fwd.y=0;
-      if(fwd.lengthSq()<0.001) fwd.set(0,0,-1); fwd.normalize();
-      targetVX=fwd.x*drive*VR_GLIDE_SPEED; targetVZ=fwd.z*drive*VR_GLIDE_SPEED;
-    }
+      // A4 — heading lock while gliding: the heading is captured from
+      // the visitor's facing at the moment a push begins and held for
+      // that whole push, so looking around mid-glide no longer bends
+      // the path. The heading re-aims only when the stick's own
+      // direction changes — a fresh push, or a flip from forward to
+      // back — never from a head turn alone.
+      var sgn = drive<0? -1 : 1;
+      if(!vrGlideHeading || sgn!==vrGlideSign){
+        var fwd=new THREE.Vector3(); camera.getWorldDirection(fwd); fwd.y=0;
+        if(fwd.lengthSq()<0.001) fwd.set(0,0,-1); fwd.normalize();
+        vrGlideHeading=fwd; vrGlideSign=sgn;
+      }
+      targetVX=vrGlideHeading.x*drive*VR_GLIDE_SPEED; targetVZ=vrGlideHeading.z*drive*VR_GLIDE_SPEED;
+    } else { vrGlideHeading=null; vrGlideSign=0; }
     if(hoverIn!==0) targetVY=hoverIn*VR_HOVER_SPEED;
-    var ease=Math.min(1, dt*5);
-    vrVelX+=(targetVX-vrVelX)*ease; vrVelZ+=(targetVZ-vrVelZ)*ease; vrVelY+=(targetVY-vrVelY)*ease;
+    // A2 — asymmetric easing: a fast attack (the glide reaches ~90% of
+    // target in ~0.25 s, so a push is answered promptly) and a release
+    // ease tuned so the glide-out after letting go stays short
+    // (~0.12 m from full speed) — start when I push, stop where I let
+    // go. Hover keeps its own gentle ease. No top speed changes.
+    var spdT=Math.hypot(targetVX,targetVZ), spdV=Math.hypot(vrVelX,vrVelZ);
+    var easeXZ=Math.min(1, dt*(spdT>spdV? 11 : 9));
+    var easeY=Math.min(1, dt*5);
+    vrVelX+=(targetVX-vrVelX)*easeXZ; vrVelZ+=(targetVZ-vrVelZ)*easeXZ; vrVelY+=(targetVY-vrVelY)*easeY;
     var moving = Math.abs(vrVelX)>0.01 || Math.abs(vrVelZ)>0.01 || Math.abs(vrVelY)>0.01;
-    if(!moving && !vrMoveActive) return;
+    if(!moving && !vrMoveActive){ vrEdgeGlowFence=Math.max(0,vrEdgeGlowFence-dt*1.6); vrEdgeGlowHover=Math.max(0,vrEdgeGlowHover-dt*1.6); vrEdgeLogAge+=dt; return; }
     vrPosX+=vrVelX*dt; vrPosZ+=vrVelZ*dt; vrHover+=vrVelY*dt;
+    // A5 — fence & ceiling feedback: when the glide fence or the hover
+    // band stops motion, the outward velocity bleeds off AND the room
+    // answers — the fence ring glows softly at the boundary (glide) or
+    // the pedestal ring pulses (hover), with one calm log line — so a
+    // full push against the edge reads as "edge reached," never as
+    // "ignored." No sound.
+    var hitEdge='';
     var rr=Math.hypot(vrPosX, vrPosZ);
-    if(rr>VR_GLIDE_RADIUS){ vrPosX*=VR_GLIDE_RADIUS/rr; vrPosZ*=VR_GLIDE_RADIUS/rr; }
-    if(vrHover>1.8) vrHover=1.8; if(vrHover<-0.5) vrHover=-0.5;
+    if(rr>VR_GLIDE_RADIUS){
+      vrPosX*=VR_GLIDE_RADIUS/rr; vrPosZ*=VR_GLIDE_RADIUS/rr;
+      var nx=vrPosX/VR_GLIDE_RADIUS, nz=vrPosZ/VR_GLIDE_RADIUS;
+      var vOut=vrVelX*nx+vrVelZ*nz;
+      if(vOut>0){ vrVelX-=vOut*nx; vrVelZ-=vOut*nz; }
+      if(drive!==0){ vrEdgeGlowFence=1; hitEdge='fence'; }
+    }
+    if(vrHover>1.8){ vrHover=1.8; if(vrVelY>0) vrVelY=0; if(hoverIn>0){ vrEdgeGlowHover=1; hitEdge='hover'; } }
+    if(vrHover<-0.5){ vrHover=-0.5; if(vrVelY<0) vrVelY=0; if(hoverIn<0){ vrEdgeGlowHover=1; hitEdge='hover'; } }
+    vrEdgeGlowFence=Math.max(0,vrEdgeGlowFence-dt*1.6); vrEdgeGlowHover=Math.max(0,vrEdgeGlowHover-dt*1.6); vrEdgeLogAge+=dt;
+    if(hitEdge && vrEdgeLogAge>3){
+      vrEdgeLogAge=0;
+      logEvent('tap', hitEdge==='fence'? 'Edge reached — the glide fence (about 6 m from home): the ring at the boundary is glowing to say so. Ease off or glide another way; Return to Pedestal brings you home.' : 'Edge reached — the top (or floor) of the gentle hover band: the pedestal ring is pulsing to say so. Ease off or glide another way; Return to Pedestal brings you home.');
+    }
     vrApplyOffset();
     if(moving && !vrMoveActive){
       vrMoveActive=true;
@@ -4926,14 +4999,21 @@
       refreshMusicShelfVisuals();
       refreshSceneControlLabels();
       if(homeBeaconGrp && homeBeaconGrp.children[0]){ homeBeaconGrp.children[0].rotation.y += dt*1.3; var hp=1+Math.sin(t*2.6)*0.1; homeBeaconGrp.children[0].scale.setScalar(hp); }
-      pedRing.material.color.setHSL(0.52, 0.85, 0.55 + Math.sin(t*2)*0.1);
+      pedRing.material.color.setHSL(0.52, 0.85, 0.55 + Math.sin(t*2)*0.1 + vrEdgeGlowHover*0.3);
+      pedRing.scale.setScalar(1 + vrEdgeGlowHover*0.12);
+      // A5 fence cue: the boundary ring at the glide fence fades in
+      // only while a push is being stopped there, then fades away.
+      if(vrEdgeGlowFence>0.01 || (vrFenceRing && vrFenceRing.visible)){
+        var fr5=vrEnsureFenceRing();
+        if(fr5){ fr5.visible = vrEdgeGlowFence>0.01; fr5.material.opacity = vrEdgeGlowFence*0.55; }
+      }
       if(immersiveMode){ for(var mk in moveHeld){ if(moveHeld[mk]) stepMove(mk, dt*1.7); } }
       if(circlingHologram && !renderer.xr.isPresenting){ orbitStep(dt*0.55); } // ~31°/sec — a full circle in about 11 seconds, stoppable any time
       else if(circlingHologram){ vrYaw += dt*0.55; vrApplyOffset(); } // in true VR the same circle turns you through the offset reference space (same rate, same direction convention as the snap turns) — Circle no longer goes silent while presenting
       if(!renderer.xr.isPresenting && !jobArrivalActive()) controls.update(); // during the glide arrival the path owns the camera — OrbitControls resumes at touchdown
       updateInSceneDwell(now);
       // dormant true-VR input polling — runs only while an immersive-vr session is presenting:
-      // capture the base reference space once, then thumbstick-X flicks (latch at ±0.7, re-arm below 0.3) fire the same 40° snap turn,
+      // capture the base reference space once, then thumbstick-X flicks (latch at ±0.7, re-arm below 0.3, and — v36 A3 diagonal guard — only on a near-pure lateral flick: |Y| must be under 0.45, so a firm forward-diagonal glide push is never answered with a snap turn) fire the same 40° snap turn,
       // and vrGlideStep reads the same sticks' Y axis for the smooth forward/back glide (plus A/X rise · B/Y lower hover)
       if(renderer.xr.isPresenting){
         if(!vrBaseSpace){ try{ vrBaseSpace=renderer.xr.getReferenceSpace(); }catch(e){} }
@@ -4943,7 +5023,7 @@
           // skips it instantly to Station 1, from the first moment.
           if(xrSession){ try{ xrSession.inputSources.forEach(function(src){ if(!src.gamepad || !src.gamepad.buttons) return; for(var bi=0;bi<src.gamepad.buttons.length;bi++){ if(src.gamepad.buttons[bi] && src.gamepad.buttons[bi].pressed){ skipJobArrival('a controller button'); break; } } }); }catch(e){} }
         } else {
-          if(xrSession){ try{ xrSession.inputSources.forEach(function(src){ if(!src.gamepad || !src.gamepad.axes) return; var xv=src.gamepad.axes.length>2? src.gamepad.axes[2]:0; var hk=src.handedness||'none'; if(Math.abs(xv)>0.7 && !vrStickLatch[hk]){ vrStickLatch[hk]=true; snapTurn(xv<0?1:-1,'controller thumbstick'); } else if(Math.abs(xv)<0.3){ vrStickLatch[hk]=false; } }); }catch(e){} }
+          if(xrSession){ try{ xrSession.inputSources.forEach(function(src){ if(!src.gamepad || !src.gamepad.axes) return; var xv=src.gamepad.axes.length>2? src.gamepad.axes[2]:0; var yv=src.gamepad.axes.length>3? src.gamepad.axes[3] : (src.gamepad.axes.length>1? src.gamepad.axes[1] : 0); var hk=src.handedness||'none'; if(Math.abs(xv)>0.7 && Math.abs(yv)<0.45 && !vrStickLatch[hk]){ vrStickLatch[hk]=true; snapTurn(xv<0?1:-1,'controller thumbstick'); } else if(Math.abs(xv)<0.3){ vrStickLatch[hk]=false; } }); }catch(e){} }
           vrGlideStep(dt); // stick forward/back: the smooth glide (and A/X · B/Y hover) — eased, clamped, same offset space
         }
       }
