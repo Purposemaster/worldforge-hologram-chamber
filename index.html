@@ -201,6 +201,36 @@
   .guide-dest[aria-pressed="true"]{border-color:#34d399;box-shadow:0 0 0 1px #34d399 inset}
   .guide-dest:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
   @media (max-width:760px){ .guide-dests{grid-template-columns:1fr 1fr} }
+  /* The Resident — Amazing's agent living in the room: conversation,
+     capture notebook and the debrief that travels back to Amazing. */
+  #residentBox{margin-top:12px;border:1.5px solid #7c3aed;border-radius:12px;background:var(--panel2);padding:12px 13px}
+  #residentBox h3{margin:0 0 4px;font-size:15.5px}
+  #residentBox h3 span{color:#a78bfa}
+  #residentBox p{font-size:13.5px;line-height:1.55;color:var(--muted);margin:0}
+  #residentBox p b{color:var(--ink)}
+  #residentTalkBtn[aria-pressed="true"]{background:#7c3aed;border-color:#7c3aed;color:#f5f3ff}
+  #residentNotes{list-style:none;margin:9px 0 0;padding:0;display:grid;gap:5px;font-size:13.5px;line-height:1.45;max-height:220px;overflow:auto}
+  #residentNotes li{display:flex;gap:8px;align-items:flex-start}
+  #residentNotes .lt{flex:none;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted);margin-top:1px}
+  #residentNotes .lk{flex:none;font-weight:800;width:16px;text-align:center}
+  .lk.heard{color:#a78bfa} .lk.visited{color:var(--green)} .lk.noted{color:var(--amber)} .lk.missed{color:#f87171}
+  #residentCopyStatus{font-size:13px;color:var(--muted);margin-top:8px;min-height:18px}
+  /* Ocean Deep — design sketch panel (candidate scene, not built) */
+  #oceanPanel{margin-top:12px;border:1.5px solid #0369a1;border-radius:16px;background:var(--panel);padding:18px}
+  #oceanPanel h2{margin:0 0 4px;font-size:22px;line-height:1.15}
+  #oceanPanel h2 span{color:#38bdf8}
+  #oceanPanel .ocean-label{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.04em;border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--ink);margin:0 0 10px}
+  #oceanPanel p{margin:0;color:var(--muted);line-height:1.6;font-size:15px}
+  #oceanPanel p + p{margin-top:9px}
+  #oceanSketch{width:100%;height:auto;display:block;border-radius:12px;border:1px solid #0c4a6e;margin:12px 0 4px;background:#04182e}
+  .ocean-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .ocean-cols h3{margin:0 0 6px;font-size:15.5px;color:var(--ink)}
+  .ocean-cols ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14.5px;line-height:1.5;color:var(--muted)}
+  @media (max-width:760px){ .ocean-cols{grid-template-columns:1fr} }
+  @media (prefers-color-scheme: light){
+    #residentBox h3 span{color:#6d28d9} .lk.heard{color:#6d28d9}
+    #oceanPanel h2 span{color:#0369a1}
+  }
   #agentPanel.collapsed .agent-note, #agentPanel.collapsed .agent-grid, #agentPanel.collapsed #agentTailWrap{display:none}
   #agentToggle{border:1px solid var(--line);background:var(--btn);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;min-height:44px;cursor:pointer}
   .vol-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel)}
@@ -336,7 +366,7 @@
   <div class="top">
     <div>
       <h1>WorldForge <span>Hologram Chamber</span></h1>
-      <p>Eleven holograms are loaded on the pedestal — including Lucerne Dry Lake, your home ground in Lucerne Valley, ready for the headset, and Beneath the Lake: the labeled descent diorama under that playa, built from published USGS / DWR science, with its own in-scene Descend and Return to Surface controls. The tenth, <b>Thought Vision — The Walk</b>, is a walkthrough you explore in stages — blueprint from above, a quiet threshold, an empty room, the same room filled, and a rooftop rebuild — one idea at a time, and nothing in it advances without your press. The eleventh, <b>The Job Walk — James Finish</b>, is the first Standing in Tomorrow room: your workshop and your bench, with the finish laid out station by station along one short route — arrive and walk the job, clean the panel, finish the last few things, the final check, and collecting the balance — an imagined rehearsal of a future day, honestly labeled, ready for your first glide. Pick one, then get around it two ways: the page buttons (Front / Back / Left / Right / Above chips, big Turn buttons, Circle the Hologram), and <b>controls that live inside the scene itself</b> — turn arrows, viewpoint orbs, a ring of floor stepping-stones, the music shelf and the sound controls — kept tucked away behind one small <b>Controls</b> beacon so the hologram stays front and centre; summon them when you want them and they fade away again. One amber HOME beacon floats by the pedestal at all times. At the pedestal, looking alone never fires anything — tap or click an in-scene control to fire that control, and a missed tap fires nothing. Inside walk-inside mode only, the chamber is a life-size window you can also operate by gaze dwell: rest the centre dot on an in-scene control and hold it there about 2 seconds to fire it (look away and the hold cancels), or tap directly on a control to fire that control. True VR through Enter VR is a separate door. Your music is on the shelf below, too — your own recordings, not just the placeholder guitar — and that same shelf floats inside the scene too: summon Controls and it is at the front of the pedestal — pick a song on it, then press its Play (controller trigger in VR, gaze dwell or tap in walk-inside, tap at the pedestal). Return to Pedestal is always on the scene. And now the room has a <b>guide living in it</b>: wake the Chamber Guide (the Guide panel above the scene, the 🧭 Guide pill on the scene, or the green GUIDE beacon floating in the room) and it speaks to you from inside the chamber, hears you when you press Listen, takes typed commands, and walks you straight to any hologram by name — its ring of labeled SCENES pedestals, one per hologram, stays up in the room until you put the guide to sleep; those pedestals change the scene itself, while the floor stepping-stones only move your viewpoint around the hologram already loaded — the two jobs are labeled as what they are. Once summoned, the room also carries the page’s working controls inside the scene — navigation, the music shelf, SCENE SOUND, VOL − / VOL + and MUTE, ◆ PREV SCENE beside the next-scene diamond, ↻ CIRCLE, ⏸ PAUSE SPIN, and ▶ PLAY THE SHOW inside Lucerne — so those same jobs can be worked from the laptop, the phone, or inside the headset, the same way on every device.</p>
+      <p>Eleven holograms are loaded on the pedestal — including Lucerne Dry Lake, your home ground in Lucerne Valley, ready for the headset, and Beneath the Lake: the labeled descent diorama under that playa, built from published USGS / DWR science, with its own in-scene Descend and Return to Surface controls. The tenth, <b>Thought Vision — The Walk</b>, is a walkthrough you explore in stages — blueprint from above, a quiet threshold, an empty room, the same room filled, and a rooftop rebuild — one idea at a time, and nothing in it advances without your press. The eleventh, <b>The Job Walk — James Finish</b>, is the first Standing in Tomorrow room: your workshop and your bench, with the finish laid out station by station along one short route — arrive and walk the job, clean the panel, finish the last few things, the final check, and collecting the balance — an imagined rehearsal of a future day, honestly labeled, ready for your first glide. Pick one, then get around it two ways: the page buttons (Front / Back / Left / Right / Above chips, big Turn buttons, Circle the Hologram), and <b>controls that live inside the scene itself</b> — turn arrows, viewpoint orbs, a ring of floor stepping-stones, the music shelf and the sound controls — kept tucked away behind one small <b>Controls</b> beacon so the hologram stays front and centre; summon them when you want them and they fade away again. One amber HOME beacon floats by the pedestal at all times. At the pedestal, looking alone never fires anything — tap or click an in-scene control to fire that control, and a missed tap fires nothing. Inside walk-inside mode only, the chamber is a life-size window you can also operate by gaze dwell: rest the centre dot on an in-scene control and hold it there about 2 seconds to fire it (look away and the hold cancels), or tap directly on a control to fire that control. True VR through Enter VR is a separate door. Your music is on the shelf below, too — your own recordings, not just the placeholder guitar — and that same shelf floats inside the scene too: summon Controls and it is at the front of the pedestal — pick a song on it, then press its Play (controller trigger in VR, gaze dwell or tap in walk-inside, tap at the pedestal). Return to Pedestal is always on the scene. And now the room has a <b>guide living in it</b>: wake the Chamber Guide (the Guide panel above the scene, the 🧭 Guide pill on the scene, or the green GUIDE beacon floating in the room) and it speaks to you from inside the chamber, hears you when you press Listen, takes typed commands, and walks you straight to any hologram by name — its ring of labeled SCENES pedestals, one per hologram, stays up in the room until you put the guide to sleep; those pedestals change the scene itself, while the floor stepping-stones only move your viewpoint around the hologram already loaded — the two jobs are labeled as what they are. Once summoned, the room also carries the page’s working controls inside the scene — navigation, the music shelf, SCENE SOUND, VOL − / VOL + and MUTE, ◆ PREV SCENE beside the next-scene diamond, ↻ CIRCLE, ⏸ PAUSE SPIN, and ▶ PLAY THE SHOW inside Lucerne — so those same jobs can be worked from the laptop, the phone, or inside the headset, the same way on every device. And that guide has now grown into a <b>Resident</b> — Amazing’s agent living in the room, because Amazing herself cannot be inside the headset: start a conversation with it and you simply talk — you speak, it answers back out loud, it listens again on its own, and it navigates you as you go; everything it hears and everywhere it takes you is captured in its notebook, ready to copy out as a debrief and bring back to Amazing. A twelfth room, <b>Ocean Deep</b> — Alexandria’s aquarium on the ocean floor — exists so far as a design sketch below the chamber, honestly labeled as a sketch, not yet built.</p>
     </div>
     <div class="live-badge"><i></i>Chamber live · 11 holograms</div>
   </div>
@@ -360,6 +390,7 @@
       <div class="cell"><dt>Which copy am I in?</dt><dd class="plain" id="agentCopy">Reading this page’s own address…</dd></div>
       <div class="cell"><dt>Current mode</dt><dd class="plain" id="agentMode">Pedestal view</dd></div>
       <div class="cell" style="grid-column:1/-1"><dt>Chamber Guide — the guide inside the room</dt><dd class="plain" id="agentGuide">The guide is asleep — wake it from the Guide panel, the Guide pill on the scene, or the green GUIDE beacon inside the room.</dd></div>
+      <div class="cell" style="grid-column:1/-1"><dt>The Resident — conversation &amp; what it captured to bring back</dt><dd class="plain" id="agentResident">The Resident is present (violet beacon in the room). No conversation yet, nothing captured yet this visit.</dd></div>
       <div class="cell" style="grid-column:1/-1"><dt>Media preflight — gentle check (silent)</dt><dd class="plain" id="agentMedia">Checking your media files — silently, at load…</dd></div>
     </dl>
     <div id="agentTailWrap">
@@ -368,18 +399,31 @@
     </div>
   </section>
 
-  <section id="guidePanel" aria-label="Chamber Guide — the guide inside the room">
+  <section id="guidePanel" aria-label="The Resident — Amazing’s agent inside the room">
     <div class="guide-head">
-      <h2>Chamber Guide <span>— inside the room with you</span></h2>
+      <h2>The Resident <span>— Amazing’s agent, inside the room with you</span></h2>
       <span id="guideState">Guide asleep · voice on</span>
     </div>
-    <p class="guide-note">The guide lives in this page, inside the chamber itself. Wake it and a ring of labeled <b>SCENES pedestals</b> appears in the room — one per hologram, tap one and you are there, no stepping through the line — and the pedestals stay up until you put the guide back to sleep; they never hide or fade on a timer. The guide knows which scene is on the pedestal, where you are standing and what you just pressed, because the chamber tells it. It can walk you to a scene by name, turn you, take you home, run the descent, the Walk’s steps and the Job Walk’s stations, or give you the whole tour. <b>Its honest boundary:</b> the guide sees the world the chamber renders — it is <b>not</b> a camera view of your real room, and it cannot see through your headset. It hears you only when you press <b>Listen</b> — and listening is a two-step door: the recognition itself is performed by <b>your browser maker’s own service</b> (Google’s in Chrome and Chromium browsers, Apple’s in Safari), not by this page, so spoken words leave this page for that service, whose handling of them this page cannot control or guarantee. The guide says exactly that and asks first, every time, before any microphone starts; the guide itself keeps and saves nothing of what it hears. If you’d rather nothing leave the page, the typed line below always works, and so do the pedestals.</p>
+    <p class="guide-note">Amazing cannot be inside the headset — so her agent is. <b>The Resident</b> lives in this page, inside the chamber itself: the violet <b>RESIDENT beacon</b> floating in the room is its presence, and it never hides. Wake it and a ring of labeled <b>SCENES pedestals</b> appears in the room — one per hologram, tap one and you are there, no stepping through the line — and the pedestals stay up until you put the Resident back to sleep; they never hide or fade on a timer. The Resident knows which scene is on the pedestal, where you are standing and what you just pressed, because the chamber tells it. It can walk you to a scene by name, turn you, take you home, run the descent, the Walk’s steps and the Job Walk’s stations, or give you the whole tour. <b>Talk with it, don’t just command it:</b> press <b>Start a conversation</b> below and it becomes a back-and-forth — you speak, it answers out loud, and when it finishes answering it listens again, hands-free, until you say “goodbye” or press Stop conversation. Everything it hears and everywhere it takes you is written in its <b>notebook</b> below — that notebook is the road back to Amazing: press <b>Copy the debrief</b> (or Download it) and carry it to her, and she reads exactly what happened in here. <b>Its honest boundaries, plainly:</b> the Resident is Amazing’s <i>scripted</i> agent — it carries her instructions and knows this chamber cold, but it is not Amazing thinking live, and it cannot reason past what it was built with. <b>Whose voice?</b> The browser’s own built-in system voice — the Quest/browser voice — <b>not</b> Amazing’s voice and <b>not</b> your clone; if that ever changes, this panel will say so first. The Resident sees the world the chamber renders — it is <b>not</b> a camera view of your real room, and it cannot see through your headset. It hears you only when you press <b>Listen</b> or start a conversation — and listening is a two-step door: the recognition itself is performed by <b>your browser maker’s own service</b> (Google’s in Chrome and Chromium browsers, Apple’s in Safari), not by this page, so spoken words leave this page for that service, whose handling of them this page cannot control or guarantee. The Resident says exactly that and asks first, every time, before any microphone starts. Its notebook lives in this page, in this visit only — nothing is saved or sent anywhere by itself; the debrief travels only when you carry it. If you’d rather nothing leave the page, the typed line below always works, and so do the pedestals.</p>
     <p id="guideSays" aria-live="polite"><b>Guide:</b> I’m asleep. Wake me — here, with the Guide pill on the scene, or with the green GUIDE beacon floating in the room — and tell me where you want to go.</p>
     <div class="guide-tools">
       <button class="tool" id="guideWakeBtn" type="button" aria-pressed="false">🧭 Wake the guide</button>
       <button class="tool" id="guideVoiceBtn" type="button" aria-pressed="true">🔊 Guide voice on</button>
       <button class="tool" id="guideListenBtn" type="button">🎤 Listen — tell the guide where to go</button>
       <button class="tool" id="guideStopBtn" type="button">⏹ Stop talking</button>
+    </div>
+    <div id="residentBox" aria-label="The Resident — conversation and capture notebook">
+      <h3>🗣 Talk with the Resident <span>— and what it captures for Amazing</span></h3>
+      <p id="residentState">Conversation is off. Start one and you can simply talk: speak, hear the answer back, and the Resident listens again on its own — it navigates as you go. Say <b>“Resident, remember: …”</b> any time and it writes your words into the notebook word-for-word. Say <b>“what have you captured?”</b> and it reads the notebook back.</p>
+      <div class="guide-tools">
+        <button class="tool" id="residentTalkBtn" type="button" aria-pressed="false">💬 Start a conversation</button>
+        <button class="tool" id="residentDebriefBtn" type="button">📋 What have you captured?</button>
+        <button class="tool" id="residentCopyBtn" type="button">⧉ Copy the debrief — bring it back to Amazing</button>
+        <button class="tool" id="residentDlBtn" type="button">⬇ Download the debrief (.txt)</button>
+      </div>
+      <p id="residentCopyStatus" aria-live="polite"></p>
+      <h3 style="margin-top:10px">The Resident’s notebook <span>— captured understanding, this visit only</span></h3>
+      <ul id="residentNotes" aria-live="polite"><li><span class="lk heard">›</span><span>Nothing captured yet — talk with the Resident, tell it where to go, or say “remember: …” and it starts writing here.</span></li></ul>
     </div>
     <div class="guide-cmd">
       <input id="guideCmdInput" type="text" autocomplete="off" placeholder="Tell the guide… try “take me to the job walk”" aria-label="Tell the guide where to go — type a command">
@@ -613,12 +657,73 @@
         <li><span><b>Get around it — in any mode:</b> the scene starts clean, and one summon brings the controls up: the small <b>Controls</b> beacon inside the scene (or the Controls button on the scene). <b>Turn Left / Right</b> snap 40° around the hologram, <b>Circle the Hologram</b> orbits for you until you stop it, and <b>Front / Back / Left / Right / Above</b> jump you to that side in one tap. You can never be lost: <b>Return to Pedestal</b> is always showing and restores the home view in one tap.</span></li>
         <li><span><b>Or use the controls inside the scene itself</b> — summon them with the small <b>Controls</b> beacon and they float around the pedestal in every scene: two big <b>turn arrows</b>, five <b>viewpoint orbs</b> (Front / Back / Left / Right / Above — Above is a fixed perch, never free flight), a ring of <b>floor stepping-stones</b> that step you to that side of the hologram, and one amber <b>⌂ HOME beacon</b>. The amber <b>♪ MUSIC SHELF</b> at the front of the pedestal — song picks, Play/Pause, Stop — answers the same way. In walk-inside, rest the centre dot on one and hold your gaze about two seconds — the amber ring fills, then it fires; look away and the hold cancels. At the pedestal, looking alone never fires anything. A tap fires only the control the tap itself lands on — a missed tap does nothing. In true VR the same objects answer the controller trigger: pushing a thumbstick forward or back glides you smoothly that way — ease off and you glide to a stop — pushing the RIGHT stick sideways slides you that way (right goes right, smooth, never a turn), a flick of the LEFT stick sideways snaps your turn, the A/X button rises gently and B/Y lowers, and a squeeze takes you home. The page’s other jobs are in the room too: <b>SCENE SOUND</b> works the Sound button (in the Queen’s Chamber it starts and stops the guide narration), <b>VOL − / VOL +</b> and <b>MUTE</b> work the master volume, <b>◆ PREV SCENE</b> steps back one hologram (the cyan diamond steps forward), <b>↻ CIRCLE</b> orbits you in any mode — VR included — <b>⏸ PAUSE SPIN</b> stills the turntable, and inside Lucerne Dry Lake a <b>▶ PLAY THE SHOW</b> control works the show video. In true VR your controllers are drawn in the room where your hands are — hologram-styled, each with a short ray and a small label stack at the controller itself that teaches as you go, then quiets down while you move: <b>thumbstick glides, the right stick sideways slides, A/X rises, B/Y lowers, a flick of the left stick sideways snap-turns</b> — and a soft ring flashes on a controller whenever a push lands, so you can see your guidance was received; while you glide, the rings brighten with your push. In VR the summoned controls also open movement-first — turn arrows, viewpoint orbs, stepping-stones and HOME — with the music shelf, sound and volume one press away behind the <b>MORE</b> chip under the Controls beacon.</span></li>
         <li><span><b>Let the guide walk you:</b> wake the Chamber Guide (Guide panel above the scene, the 🧭 Guide pill on the scene, or the green GUIDE beacon in the room) and its ring of labeled <b>SCENES pedestals</b> appears in the room — one per hologram; tap one, or press Listen and say “take me to the Job Walk”, or type it on the panel — and the guide takes you straight there and tells you what you’re looking at, honesty label included. The pedestals stay up until you put the guide to sleep — they never fade on a timer. The floor stepping-stones are a different job, labeled as such: they only move your viewpoint around the hologram already loaded. Say “where am I?” any time and the guide answers from the chamber’s own senses. The guide lives in this page only: it sees the chamber, never your real room.</span></li>
+        <li><span><b>Talk with the Resident:</b> the guide is now a Resident — Amazing’s agent in the room, since Amazing can’t be in the headset herself. Press <b>Start a conversation</b> on the Resident panel (or tap the violet RESIDENT beacon in the room) and just talk: it answers out loud in the browser’s system voice — not Amazing’s voice, not your clone, and the panel says so plainly — then listens again by itself, and walks you wherever the conversation goes. Everything it hears, everywhere it takes you, and anything you tell it to <b>remember</b> is captured in its notebook on the panel; when you’re done, <b>Copy the debrief</b> and bring it back to Amazing — that copy is the road home, because a page like this cannot send anything by itself.</span></li>
         <li><span><b>Put your music on:</b> the shelf under the scene holds your own recordings — “Getting Older” and “On Vacation Man” — beside the synthesized guitar placeholder. One source at a time; the Agent Report names exactly which one is playing. Summon Controls and the same shelf is floating inside the scene at the front of the pedestal, so you can pick a song and press Play without leaving the room.</span></li>
         <li><span><b>Do things inside:</b> look at a glowing marker and press the trigger to hear/see what it is and its honesty label. Look at the floating cyan diamond and press to step to the next scene.</span></li>
         <li><span><b>If a press seems to do nothing,</b> check the banner that appears on the scene and the chamber log below the buttons — every press is recorded there with what the chamber did back, so you can read it to Amazing and the agents can see exactly what worked.</span></li>
       </ol>
     </aside>
   </div>
+
+  <section id="oceanPanel" aria-label="Ocean Deep — design sketch, inspired by Alexandria">
+    <h2>Ocean Deep <span>— a design sketch</span></h2>
+    <p class="ocean-label">IMAGINED · DESIGN SKETCH — NOT BUILT YET · a candidate twelfth room, sketched Dec 25, 2026 · inspired by Alexandria</p>
+    <p>An aquarium turned inside out. You don’t look into a tank — you stand inside a glass chamber resting on the ocean floor, and the ocean is the visitor. Beneath the Lake was the shallows; this is the deep. Outside the glass the blue darkens below you and stays lit far above, and the sharks move through it on slow circles — passing close enough to read the gill slits, never in a hurry, never threatening. No cage, no boat, nothing to win. Just the quiet of being the exhibit in the ocean’s house.</p>
+    <svg id="oceanSketch" viewBox="0 0 640 360" role="img" aria-label="Cross-section sketch of Ocean Deep: a glass chamber on the ocean floor, a visitor and the Resident inside, sharks circling outside the glass, light falling from the surface far above">
+      <defs>
+        <linearGradient id="oceanGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0e4a6e"/><stop offset="0.35" stop-color="#083a5c"/><stop offset="0.75" stop-color="#04263f"/><stop offset="1" stop-color="#02182c"/>
+        </linearGradient>
+      </defs>
+      <rect x="0" y="0" width="640" height="360" fill="url(#oceanGrad)"/>
+      <polygon points="250,0 300,0 350,300 300,300" fill="#bae6fd" opacity="0.07"/>
+      <polygon points="330,0 365,0 430,300 395,300" fill="#bae6fd" opacity="0.05"/>
+      <polygon points="180,0 205,0 235,300 215,300" fill="#bae6fd" opacity="0.04"/>
+      <text x="18" y="26" fill="#7dd3fc" font-size="11" font-family="ui-monospace,Menlo,monospace">SURFACE — LIGHT FROM FAR ABOVE</text>
+      <g fill="#0b2f47" stroke="#38bdf8" stroke-opacity="0.35">
+        <path d="M452 74 q34 -14 66 -2 l20 -10 -4 14 q16 4 24 10 q-8 6 -24 10 l4 14 -20 -10 q-32 12 -66 -2 q10 -12 0 -24 Z"/>
+        <path d="M84 138 q26 -11 52 -2 l15 -8 -3 11 q12 3 18 8 q-6 5 -18 8 l3 11 -15 -8 q-26 9 -52 -2 q8 -9 0 -18 Z" opacity="0.85"/>
+        <path d="M498 196 q22 -9 44 -1 l13 -7 -2 9 q10 3 15 7 q-5 4 -15 7 l2 9 -13 -7 q-22 8 -44 -1 q6 -8 0 -16 Z" opacity="0.7"/>
+      </g>
+      <text x="428" y="60" fill="#bae6fd" font-size="11" font-family="ui-monospace,Menlo,monospace">SHARKS — SLOW CIRCLES</text>
+      <g fill="#7dd3fc" opacity="0.5">
+        <circle cx="150" cy="90" r="2.4"/><circle cx="168" cy="70" r="1.7"/><circle cx="140" cy="55" r="1.3"/>
+        <circle cx="470" cy="250" r="2"/><circle cx="486" cy="228" r="1.4"/><circle cx="120" cy="210" r="1.8"/>
+      </g>
+      <path d="M0 318 Q120 306 250 314 T640 310 L640 360 L0 360 Z" fill="#0a2438"/>
+      <path d="M0 318 Q120 306 250 314 T640 310" fill="none" stroke="#155e75" stroke-width="2"/>
+      <text x="18" y="346" fill="#7dd3fc" font-size="12" font-family="ui-monospace,Menlo,monospace">OCEAN FLOOR</text>
+      <path d="M235 314 A85 85 0 0 1 405 314" fill="rgba(125,211,252,0.08)" stroke="#7dd3fc" stroke-width="2.5"/>
+      <line x1="235" y1="314" x2="405" y2="314" stroke="#7dd3fc" stroke-width="2.5"/>
+      <rect x="302" y="288" width="36" height="10" rx="2" fill="#164e63" stroke="#22d3ee"/>
+      <circle cx="320" cy="272" r="7" fill="none" stroke="#e0f2fe" stroke-width="2"/>
+      <line x1="320" y1="279" x2="320" y2="288" stroke="#e0f2fe" stroke-width="2"/>
+      <circle cx="356" cy="278" r="5" fill="#7c3aed" stroke="#a78bfa" stroke-width="1.5"/>
+      <text x="238" y="206" fill="#e0f2fe" font-size="12" font-family="ui-monospace,Menlo,monospace">GLASS CHAMBER — YOU’RE INSIDE THE AQUARIUM</text>
+      <text x="330" y="262" fill="#c4b5fd" font-size="11" font-family="ui-monospace,Menlo,monospace">THE RESIDENT, WITH YOU</text>
+    </svg>
+    <div class="ocean-cols">
+      <div>
+        <h3>The experience, beat by beat</h3>
+        <ul>
+          <li><b>Arrive on the floor:</b> the chamber fades in already resting on the sand — no boat ride, no descent theatrics. The glass is the only wall between you and the deep.</li>
+          <li><b>The light:</b> bright far above, blue-dark below and behind — the real gradient of open water, so your eyes settle the way they would down there.</li>
+          <li><b>The sharks:</b> three to five, on slow wide circles at different depths. One passes close along the glass every so often — close enough to read gill slits and the pale underside — then keeps going. Unhurried is the whole mood.</li>
+          <li><b>The Resident rides along:</b> the same agent as everywhere in the chamber — ask it what you’re seeing, tell it to remember a moment, and it captures it for the debrief like any other room.</li>
+          <li><b>Leaving:</b> HOME and Return to Pedestal work exactly as they do in every room. Nothing in Ocean Deep can trap or startle you.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Open decisions — yours to rule</h3>
+        <ul>
+          <li><b>Which sharks?</b> Reef silhouettes at a distance, or one great calm presence passing close? The sketch draws both scales; the build takes one ruling.</li>
+          <li><b>Sound:</b> true quiet, or a low water hum under the Resident’s voice? Nothing starts by itself either way — the chamber’s standing rule.</li>
+          <li><b>Light level:</b> dusk-blue like the sketch, or full deep dark with only the surface glow?</li>
+          <li><b>Status:</b> candidate, in line behind your headset verdict on the Resident and the standing repair list. When you say build it, it becomes the twelfth hologram with this same honesty label: IMAGINED.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
   <footer>Built inside PersonaVibe’s WorldForge — the place where the music, the electrical craft, and the worlds you imagine get built side by side. All eleven holograms are real 3D models rendered live in your browser, not pictures. Every scene carries its honesty label: what is real footage, what is documented, what is simulated, and what is reconstruction.</footer>
 </div>
@@ -656,6 +761,7 @@
       var va=document.getElementById('agentVRAttempt'); if(va) va.textContent=lastVRAttempt;
       var cp=document.getElementById('agentCopy'); if(cp) cp.textContent=copyReportText();
       var gd=document.getElementById('agentGuide'); if(gd) gd.textContent = (typeof guideStateText!=='undefined' && guideStateText)? guideStateText : 'The guide is asleep — wake it from the Guide panel, the Guide pill on the scene, or the green GUIDE beacon inside the room.';
+      var ar=document.getElementById('agentResident'); if(ar) ar.textContent = (typeof residentStateText!=='undefined' && residentStateText)? residentStateText : 'The Resident is present (violet beacon in the room). No conversation yet, nothing captured yet this visit.';
       var md=document.getElementById('agentMedia'); if(md) md.textContent=mediaPreflightText;
       var am=document.getElementById('agentMode'); if(am) am.textContent=currentModeText();
       var ck=document.getElementById('agentClock'); if(ck) ck.textContent='Last updated '+logStamp()+' · '+logCount+' events logged';
@@ -789,7 +895,7 @@
   // opened top-level (unframed) on its public published page, where
   // Enter VR can actually be heard. Headset use routes there.
   // Dec 14 fix — what was blocking the escape itself: standaloneUrl()
-  // used to return window.location.href verbatim. Inside the framed
+  // used to return the page's own current address verbatim. Inside the framed
   // Muse copy that address is NOT the public page — it is the
   // internal, account-gated app address of the framed copy. Opening
   // it in a new tab therefore landed on "Unauthorized" or bounced
@@ -3027,6 +3133,7 @@
       if(g===homeBeaconGrp || g===controlsBeaconGrp){ g.visible=true; return; }
       var d=g.userData && g.userData.ctrl;
       if(d && d.guideBeacon){ g.visible=true; return; } // the GUIDE beacon never hides either — it is the guide's door, like HOME is safety's
+      if(d && d.residentBeacon){ g.visible=true; return; } // the RESIDENT beacon never hides either — the Resident is present in the room at all times, like HOME
       if(g.userData && g.userData.guideOwned) return; // the guide's SCENES pedestals + header: refreshGuideVisibility owns them — they ride the guide's awake state, never the Controls summon and never a fade timer
       if(d && (d.beneathOnly || d.onlyScene || d.walkOnly || d.jobOnly || d.vrOnly || d.guideOnly)) return; // scene-gated (or VR-only, like the MORE chip): their refresh functions own them (and now include the summoned state)
       g.visible=controlsSummoned;
@@ -3115,6 +3222,10 @@
       if(typeof showVideo!=='undefined' && showVideo && !showVideo.paused){ try{ showVideo.pause(); videoBtn.textContent='▶ Play the show — with sound'; }catch(e){} }
       window.speechSynthesis.cancel();
       var u=new SpeechSynthesisUtterance(t); u.rate=0.98; u.volume = masterMuted? 0 : masterVol;
+      // The Resident's conversation loop hangs on this hook: when the
+      // answer finishes out loud, a live conversation listens again.
+      u.onend=function(){ if(typeof residentAfterSpeak==='function') residentAfterSpeak(); };
+      u.onerror=function(){ if(typeof residentAfterSpeak==='function') residentAfterSpeak(); };
       window.speechSynthesis.speak(u);
     }catch(e){}
   }
@@ -3174,7 +3285,9 @@
       +' · voice '+(guideVoiceOn?'on':'off — words show on the Guide panel instead')
       +' · standing at '+((INFO[current]||{}).name||current)+' · mode: '+currentModeText()
       +(guideTourActive?' · TOUR RUNNING — stop '+(guideTourIdx+1)+' of '+ORDER.length:'')
-      +' · listening: '+(guideListening?'listening now': srOk? 'available on a Listen press' : 'not available in this browser — typed commands work');
+      +' · listening: '+(guideListening?'listening now': srOk? 'available on a Listen press' : 'not available in this browser — typed commands work')
+      +((typeof residentConvo!=='undefined' && residentConvo)? ' · RESIDENT CONVERSATION LIVE — speak, hear the answer, it listens again' : '')
+      +((typeof residentNotes!=='undefined' && residentNotes)? ' · captured for Amazing so far: '+residentNotes.length+' notebook entr'+(residentNotes.length===1?'y':'ies') : '');
     var gs=document.getElementById('guideState'); if(gs) gs.textContent='Guide '+(guideAwake?'awake':'asleep')+' · voice '+(guideVoiceOn?'on':'off')+(guideTourActive?' · tour running':'')+(guideListening?' · listening…':'');
     var wb=document.getElementById('guideWakeBtn'); if(wb){ wb.setAttribute('aria-pressed', guideAwake?'true':'false'); wb.textContent = guideAwake? '🧭 Put the guide to sleep' : '🧭 Wake the guide'; }
     var pill=document.getElementById('guideSummonBtn'); if(pill) pill.setAttribute('aria-pressed', guideAwake?'true':'false');
@@ -3192,6 +3305,7 @@
       else refreshGuideState();
     } else {
       stopGuideTour('the guide was put to sleep');
+      if(typeof stopResidentConvo==='function') stopResidentConvo('the Resident was put to sleep');
       guideStopVoice();
       logEvent('tap','Chamber Guide put to sleep ('+(source||'a press')+') — the SCENES pedestals are down and the guide’s voice is stopped. The green GUIDE beacon stays floating in the room, beside the amber HOME beacon, ready to wake it again.');
       setGuideSaysText('I’m asleep. Wake me — here, with the Guide pill on the scene, or with the green GUIDE beacon floating in the room — and tell me where you want to go.');
@@ -3209,6 +3323,7 @@
       refreshGuideDestButtons(); return;
     }
     select(key);
+    if(typeof residentCapture==='function') residentCapture('visited', INFO[key].name+' — walked there by the Resident ('+(source||'guide command')+')');
     guideSay('Taking you to '+INFO[key].name+'. '+(GUIDE_LINES[key]||''), 'quiet');
     logEvent('ok','Guide — walked you straight to '+INFO[key].name+' ('+(source||'guide command')+') — a direct jump, no stepping through the line. '+(GUIDE_LINES[key]||''));
     refreshGuideDestButtons(); refreshGuideState();
@@ -3253,6 +3368,17 @@
     var norm=' '+(raw||'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim()+' ';
     function any(list){ for(var i=0;i<list.length;i++){ if(norm.indexOf(list[i])>=0) return true; } return false; }
     if(!norm.trim()) return;
+    // THE RESIDENT'S NOTEBOOK: everything said to the Resident is
+    // captured as heard (except the muted control check), so the
+    // understanding can be carried back to Amazing in the debrief.
+    if(source!=='control check' && typeof residentCapture==='function') residentCapture('heard', (raw||'')+'  ['+(source||'guide command')+']');
+    // “Resident, remember: …” — a dictated note, kept word-for-word.
+    var remM=(raw||'').match(/remember(?: this)?\s*[:\-—]?\s+(.+)/i);
+    if(remM && remM[1] && remM[1].trim().length>1 && norm.indexOf(' remember ')>=0){
+      residentCapture('noted', remM[1].trim());
+      guideSay('Written down, word for word: “'+remM[1].trim()+'” — it’s in my notebook, and it will be in the debrief you carry back to Amazing.');
+      return;
+    }
     if(any(['stop talking','be quiet','quiet please']) || norm.trim()==='stop'){ stopGuideTour('a stop command'); guideStopVoice(); setGuideSaysText('Stopped. I’m still here — tell me where to go when you’re ready.'); logEvent('tap','Guide — voice stopped on command ('+(source||'guide command')+').'); refreshGuideState(); return; }
     if(any(['stop the tour','end the tour','stop tour'])){ stopGuideTour(source); guideSay('Tour stopped. You’re at '+INFO[current].name+'.'); return; }
     if(any(['getting older'])){ stopGuideTour('a music command'); selectMusicSource('getting-older', 'guide command'); playSelectedMusic('shelf-play'); guideSay('“Getting Older” — your recording — is on. It started because you asked, and only because you asked.'); return; }
@@ -3278,6 +3404,16 @@
     if(any(['circle'])){ setCircling(true, source||'guide command'); guideSay('Circling '+INFO[current].name+' — say “stop circling”, or press any turn, and it stops.'); return; }
     if(any(['sound on'])){ if(!ambNodes) toggleAmbient(); guideSay('Scene sound is on — this scene’s own ambience, started by your word.'); return; }
     if(any(['sound off'])){ if(ambNodes) toggleAmbient(); guideSay('Scene sound is off.'); return; }
+    // ----- the Resident's own conversation: identity, this place, the
+    // notebook, the conversation itself, and the Ocean Deep sketch -----
+    if(any(['who are you','are you amazing','are you muse','your name'])){ guideSay('I’m the Resident — Amazing’s agent, built into this room because Amazing herself can’t be inside the headset. I carry her instructions and I know this chamber cold, but I’ll be plain with you: I’m a scripted resident, not Amazing thinking live, and the voice you hear is the browser’s own system voice — not hers, and not your clone. What I capture in my notebook is the road back to her: copy the debrief on my panel and she’ll read everything that happened in here.'); return; }
+    if(any(['hello resident','hi resident','hey resident','hello guide','good morning','good evening']) || norm.trim()==='hello' || norm.trim()==='hi'){ guideSay('Hello, Godfrey. I’m here in the room with you — we’re at '+INFO[current].name+'. Talk to me: name a place and I’ll take you, ask where you are, or tell me “remember:” and I’ll write it down for Amazing.'); return; }
+    if(any(['tell me about this place','about this scene','about this room','what is this place','what is this'])){ guideSay(INFO[current].name+' — '+(INFO[current].label||'')+' '+(INFO[current].body||'')); return; }
+    if(any(['what have you captured','what did you capture','what do you remember','read the notebook','read your notebook','the debrief','bring it back','summary of','what happened'])){ residentReadback(); return; }
+    if(any(['start a conversation','start conversation','talk with me','talk to me','conversation mode'])){ toggleResidentConvo(source||'a spoken request'); return; }
+    if(any(['stop conversation','end conversation','stop the conversation','goodbye','good bye','bye resident'])){ if(residentConvo){ stopResidentConvo('you said goodbye'); guideSay('Goodbye for now — I’m still in the room, and my notebook keeps everything we captured. Copy the debrief any time and carry it back to Amazing.'); } else guideSay('We’re not in a conversation — but I’m here. Press Start a conversation on my panel and we’ll talk properly.'); return; }
+    if(any(['ocean deep','ocean','aquarium','shark'])){ guideSay('Ocean Deep — Alexandria’s idea, from Christmas night: an aquarium turned inside out. You’d stand in a glass chamber on the ocean floor while the sharks circle outside the glass — slow, close, unhurried. It’s a design sketch for now, not a built room: the sketch and the open decisions are on the page below the chamber, and when you rule on them it becomes the twelfth hologram, labeled IMAGINED. We stay at '+INFO[current].name+' meanwhile.'); return; }
+    if(any(['thank you','thanks'])){ guideSay('You’re welcome. I’m not going anywhere — I live in this room. Where to next?'); return; }
     // Scene names — most specific first, so “dry lake” lands on Lucerne
     // and never on the Lake Cabin, and “under the lake” lands Beneath.
     var DEST=[
@@ -3299,7 +3435,8 @@
     if(any(['above','from above','overhead'])){ goToViewpoint('above', source||'guide command'); guideSay('Above '+INFO[current].name+' — the fixed perch, looking down.'); return; }
     if(any(['left side','go left'])){ goToViewpoint('left', source||'guide command'); guideSay('Left side of '+INFO[current].name+'.'); return; }
     if(any(['right side','go right'])){ goToViewpoint('right', source||'guide command'); guideSay('Right side of '+INFO[current].name+'.'); return; }
-    guideSay('I didn’t catch a destination in that. Try a place — “take me to the Job Walk”, “Lucerne”, “Beneath the Lake” — or “where am I?”, or tap one of my SCENES pedestals in the room.');
+    guideSay('I didn’t catch a destination in that. Try a place — “take me to the Job Walk”, “Lucerne”, “Beneath the Lake” — or “where am I?”, or tap one of my SCENES pedestals in the room. And I’ve written what you said into my notebook as something I didn’t understand — it goes back to Amazing in the debrief as an open loop, so she can teach me.');
+    if(typeof residentCapture==='function') residentCapture('missed', (raw||'')+'  [the Resident did not understand this — an open loop for Amazing]');
     logEvent('tap','Guide — command not understood ('+(source||'guide command')+'): “'+(raw||'')+'” — nothing moved.');
   }
   // ----- listening: a two-step door — the browser maker's recognition
@@ -3373,6 +3510,242 @@
     var hm=document.getElementById('guideHomeBtn'); if(hm) hm.addEventListener('click', function(){ if(!guideAwake) setGuideAwake(true,'the Guide panel',true); stopGuideTour('heading home'); returnToPedestal('guide panel — Take me home'); guideSay('Home — back at the pedestal, looking at '+INFO[current].name+'.'); });
     refreshGuideVisibility(); refreshGuideDestButtons(); refreshGuideState();
   })();
+  // ---------- THE RESIDENT — Amazing's agent, living in the room ----------
+  // Godfrey's ruling (Dec 25, 2026): if Amazing cannot be inside the
+  // headset, her agent should be — a resident in the room who he can
+  // SPEAK to, who answers BACK out loud, who NAVIGATES him as they talk,
+  // and who CAPTURES the understanding and brings it back to Amazing.
+  // This block is that resident, grown out of the Chamber Guide above
+  // (same parser, same feet — guideCommand / guideGoTo / guideSay):
+  //  (1) A PRESENCE: a violet RESIDENT beacon floats in the room at all
+  //      times (never hides, like HOME), pulsing while it listens or
+  //      speaks. Tapping it starts/stops a conversation.
+  //  (2) A CONVERSATION: a two-step-consented, hands-free loop — speak,
+  //      hear the answer, and it listens again by itself when the answer
+  //      ends, until “goodbye” or the Stop press. Hearing is the browser
+  //      maker's recognition service, named before any microphone starts,
+  //      exactly as with Listen. Where recognition doesn't exist, the
+  //      typed line carries the same conversation through the same parser.
+  //  (3) A NOTEBOOK: everything heard, everywhere it walked him, every
+  //      dictated “remember:” note word-for-word, and everything it did
+  //      NOT understand (open loops) — kept in this page, this visit only.
+  //  (4) THE ROAD BACK: a plain-text DEBRIEF the visitor copies or
+  //      downloads and carries to Amazing. A static page cannot send
+  //      anything by itself, and nothing here pretends otherwise — the
+  //      copy in his hands IS the return pipe, and the panel says so.
+  // Honest identity, stated on the panel too: the Resident is Amazing's
+  // SCRIPTED agent — her instructions, this chamber's knowledge — not
+  // Amazing thinking live; its voice is the browser's system voice, not
+  // Amazing's voice and not Godfrey's clone.
+  var residentNotes=[]; // {stamp, kind: heard|visited|noted|missed, text}
+  var residentConvo=false, residentConvoArmed=false, residentRec=null, residentListeningNow=false;
+  var residentSessionStart=new Date();
+  var residentStateText='The Resident is present (violet beacon in the room). No conversation yet, nothing captured yet this visit.';
+  var residentGrp=null, residentCore=null;
+  (function(){
+    var grp=new THREE.Group();
+    var core=new THREE.Mesh(new THREE.IcosahedronGeometry(0.2,1), new THREE.MeshBasicMaterial({color:0x7c3aed})); grp.add(core);
+    var ringR=new THREE.Mesh(new THREE.TorusGeometry(0.32,0.025,10,44), new THREE.MeshBasicMaterial({color:0xa78bfa, transparent:true, opacity:0.95}));
+    ringR.position.z=-0.03; grp.add(ringR);
+    var lab=makeLabelPlane('🗣 RESIDENT', 1.1, 0.28, 'rgba(46,16,101,0.92)', '#ddd6fe'); lab.position.y=0.46; grp.add(lab);
+    grp.position.set(2.45, 3.3, 2.45);
+    registerControl(grp, {action:'resident-talk', residentBeacon:true, label:'RESIDENT beacon — Amazing’s agent in the room: tap to start or stop a spoken conversation', dwellMs:2000, glow:ringR}, [core, lab]);
+    billboards.push(grp); residentGrp=grp; residentCore=core;
+  })();
+  function residentStamp(){ var d=new Date(), p=function(n){ return (n<10?'0':'')+n; }; return p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds()); }
+  function residentCapture(kind, text){
+    if(!text) return;
+    residentNotes.push({stamp:residentStamp(), kind:kind, text:String(text)});
+    renderResidentNotes(); refreshResidentState();
+  }
+  function renderResidentNotes(){
+    var ul=document.getElementById('residentNotes'); if(!ul) return;
+    ul.innerHTML='';
+    if(!residentNotes.length){
+      var li0=document.createElement('li');
+      var lk0=document.createElement('span'); lk0.className='lk heard'; lk0.textContent='›';
+      var tx0=document.createElement('span'); tx0.textContent='Nothing captured yet — talk with the Resident, tell it where to go, or say “remember: …” and it starts writing here.';
+      li0.appendChild(lk0); li0.appendChild(tx0); ul.appendChild(li0); return;
+    }
+    residentNotes.slice(-10).forEach(function(en){
+      var li=document.createElement('li');
+      var lt=document.createElement('span'); lt.className='lt'; lt.textContent=en.stamp;
+      var lk=document.createElement('span'); lk.className='lk '+en.kind;
+      lk.textContent = en.kind==='visited'? '✓' : en.kind==='noted'? '✎' : en.kind==='missed'? '?' : '›';
+      var tx=document.createElement('span');
+      tx.textContent = (en.kind==='heard'? 'You said: “' : en.kind==='visited'? 'Went to: ' : en.kind==='noted'? 'Remembered: “' : 'Not understood: “') + en.text + (en.kind==='visited'? '' : '”');
+      li.appendChild(lt); li.appendChild(lk); li.appendChild(tx); ul.appendChild(li);
+    });
+  }
+  function refreshResidentState(){
+    var heard=residentNotes.filter(function(n){ return n.kind==='heard'; }).length;
+    var visited=residentNotes.filter(function(n){ return n.kind==='visited'; }).length;
+    var noted=residentNotes.filter(function(n){ return n.kind==='noted'; }).length;
+    var missed=residentNotes.filter(function(n){ return n.kind==='missed'; }).length;
+    residentStateText='Resident '+(residentConvo? 'IN CONVERSATION — listening and answering hands-free' : 'present in the room (violet beacon), conversation off')
+      +' · notebook: '+residentNotes.length+' entr'+(residentNotes.length===1?'y':'ies')+' captured this visit ('+heard+' heard, '+visited+' places visited, '+noted+' dictated notes, '+missed+' not understood — open loops for Amazing)'
+      +' · standing at '+((INFO[current]||{}).name||current)+' · the debrief on the Resident panel carries all of it back to Amazing.';
+    var rs=document.getElementById('residentState');
+    if(rs) rs.innerHTML = residentConvo
+      ? '<b>Conversation is LIVE.</b> Just talk — the Resident answers out loud, then listens again on its own. It turns green in the room while it listens, violet while it speaks. Say <b>“goodbye”</b> or press Stop conversation to end it. Everything is being written in the notebook below, ready for the debrief.'
+      : 'Conversation is off. Start one and you can simply talk: speak, hear the answer back, and the Resident listens again on its own — it navigates as you go. Say <b>“Resident, remember: …”</b> any time and it writes your words into the notebook word-for-word. Say <b>“what have you captured?”</b> and it reads the notebook back. So far: '+residentNotes.length+' notebook entr'+(residentNotes.length===1?'y':'ies')+' captured.';
+    var tb=document.getElementById('residentTalkBtn');
+    if(tb){ tb.setAttribute('aria-pressed', residentConvo?'true':'false'); tb.textContent = residentConvo? '⏹ Stop conversation' : residentConvoArmed? '💬 I understand — let’s talk' : '💬 Start a conversation'; }
+    updateAgentReport();
+  }
+  function buildResidentDebrief(){
+    var lines=[];
+    lines.push('RESIDENT DEBRIEF — WorldForge Hologram Chamber');
+    lines.push('Brought back from inside the room for Amazing, by Godfrey’s own copy — the Resident captured it, he carried it.');
+    lines.push('Session started: '+residentSessionStart.toLocaleString()+' · Debrief made: '+new Date().toLocaleString());
+    lines.push('Who the Resident is: Amazing’s scripted agent living in the chamber — her instructions, the chamber’s knowledge — speaking in the browser’s system voice (not Amazing’s voice, not Godfrey’s clone). It is not Amazing thinking live, and this debrief does not claim otherwise.');
+    lines.push('');
+    lines.push('WHERE THE RESIDENT TOOK HIM (in order):');
+    var vis=residentNotes.filter(function(n){ return n.kind==='visited'; });
+    if(vis.length) vis.forEach(function(n){ lines.push('  ['+n.stamp+'] '+n.text); }); else lines.push('  (no scene changes this visit)');
+    lines.push('');
+    lines.push('WHAT HE SAID (captured as heard):');
+    var hd=residentNotes.filter(function(n){ return n.kind==='heard'; });
+    if(hd.length) hd.forEach(function(n){ lines.push('  ['+n.stamp+'] “'+n.text+'”'); }); else lines.push('  (nothing said yet)');
+    lines.push('');
+    lines.push('NOTES HE DICTATED — word for word (“remember: …”):');
+    var nt=residentNotes.filter(function(n){ return n.kind==='noted'; });
+    if(nt.length) nt.forEach(function(n){ lines.push('  ['+n.stamp+'] “'+n.text+'”'); }); else lines.push('  (no dictated notes)');
+    lines.push('');
+    lines.push('OPEN LOOPS — what the Resident did NOT understand (teach it):');
+    var ms=residentNotes.filter(function(n){ return n.kind==='missed'; });
+    if(ms.length) ms.forEach(function(n){ lines.push('  ['+n.stamp+'] “'+n.text+'”'); }); else lines.push('  (none — everything said was understood)');
+    lines.push('');
+    lines.push('WHERE HE LEFT OFF: '+((INFO[current]||{}).name||current)+' · '+currentModeText()+' · looking at: '+agentViewTargetText);
+    lines.push('Honest note: this notebook lived in the chamber page for this visit only. Nothing was saved or sent anywhere by itself — Godfrey copied or downloaded this debrief and carried it back, which is the return pipe working as designed.');
+    return lines.join('\n');
+  }
+  function residentReadback(){
+    if(!residentNotes.length){ guideSay('My notebook is empty so far — nothing captured yet. Talk with me, tell me where to go, or say “remember:” followed by anything, and I’ll start capturing. When you copy the debrief from my panel, Amazing reads all of it.'); return; }
+    var heard=residentNotes.filter(function(n){ return n.kind==='heard'; }).length;
+    var visited=residentNotes.filter(function(n){ return n.kind==='visited'; }).map(function(n){ return n.text.split(' — ')[0]; });
+    var noted=residentNotes.filter(function(n){ return n.kind==='noted'; });
+    var missed=residentNotes.filter(function(n){ return n.kind==='missed'; }).length;
+    var t='Here’s what I’ve captured for Amazing. '+heard+' thing'+(heard===1?'':'s')+' you said. Places we went: '+(visited.length? visited.join(', ') : 'nowhere yet — we stayed at '+INFO[current].name)+'. ';
+    t+= noted.length? 'Your dictated notes, word for word: '+noted.map(function(n){ return '“'+n.text+'”'; }).join(' ') : 'No dictated notes yet — say “remember:” and I’ll keep your exact words. ';
+    t+= missed? 'And '+missed+' thing'+(missed===1?'':'s')+' I didn’t understand — saved as open loops for Amazing to teach me.' : 'Everything you said, I understood.';
+    t+=' Press Copy the debrief on my panel and carry it back to her — that copy is the road home.';
+    guideSay(t);
+  }
+  // ----- the conversation loop: speak → answer → listen again -----
+  function residentAfterSpeak(){
+    // Called when the Resident's spoken answer ends (utterance onend).
+    if(!residentConvo) return;
+    setTimeout(function(){ if(residentConvo && !residentListeningNow) residentListenOnce(); }, 350);
+  }
+  function residentListenOnce(){
+    if(!residentConvo) return;
+    var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR){ stopResidentConvo('recognition unavailable'); guideSay('This browser has no speech recognition, so the conversation can’t hear here — but we can still talk in writing: type on my panel and I’ll answer and capture just the same.'); return; }
+    try{
+      if(residentRec){ try{ residentRec.abort(); }catch(e){} residentRec=null; }
+      var rec=new SR(); residentRec=rec;
+      rec.lang='en-US'; rec.interimResults=false; rec.maxAlternatives=1;
+      residentListeningNow=true; refreshResidentState(); refreshGuideState();
+      var gotResult=false;
+      rec.onresult=function(ev){
+        gotResult=true;
+        var t=''; try{ t=ev.results[0][0].transcript||''; }catch(e){}
+        residentListeningNow=false;
+        if(t){ logEvent('ok','Resident — heard in conversation: “'+t+'”.'); guideCommand(t, 'your voice (resident conversation)'); if(residentConvo && !(('speechSynthesis' in window) && window.speechSynthesis.speaking)) residentAfterSpeak(); }
+      };
+      rec.onerror=function(ev){
+        residentListeningNow=false;
+        if(ev && (ev.error==='not-allowed' || ev.error==='service-not-allowed')){
+          stopResidentConvo('microphone permission refused');
+          guideSay('The microphone was refused, so the conversation has to stop — nothing was heard. The typed line on my panel still reaches me, and everything already captured stays in the notebook.');
+          logEvent('bad','Resident conversation — recognition ended: microphone permission refused (not-allowed). Conversation stopped; typed commands still work.');
+          return;
+        }
+        logEvent('tap','Resident conversation — a listening pass ended ('+((ev&&ev.error)||'no speech')+'); the loop keeps listening while the conversation is live.');
+      };
+      rec.onend=function(){
+        residentListeningNow=false; if(residentRec===rec) residentRec=null;
+        refreshResidentState();
+        // Hands-free: if the pass ended with no words and no answer is
+        // speaking, listen again — the conversation stays open until
+        // “goodbye” or the Stop press.
+        if(residentConvo && !gotResult && !(('speechSynthesis' in window) && window.speechSynthesis.speaking)){
+          setTimeout(function(){ if(residentConvo && !residentListeningNow) residentListenOnce(); }, 500);
+        }
+      };
+      rec.start();
+    }catch(e){ residentListeningNow=false; logEvent('bad','Resident conversation — recognition could not start in this browser.'); }
+  }
+  function stopResidentConvo(source){
+    if(!residentConvo && !residentRec) { refreshResidentState(); return; }
+    residentConvo=false; residentConvoArmed=false;
+    if(residentRec){ try{ residentRec.abort(); }catch(e){} residentRec=null; }
+    residentListeningNow=false;
+    logEvent('tap','Resident conversation stopped ('+(source||'a press')+') — the microphone is closed. The notebook keeps its '+residentNotes.length+' entries for the debrief.');
+    refreshResidentState(); refreshGuideState();
+  }
+  function toggleResidentConvo(source){
+    if(residentConvo){ stopResidentConvo(source||'the Stop press'); guideSay('Conversation closed — I’m still in the room, and my notebook keeps everything we captured. Copy the debrief any time and carry it back to Amazing.'); return; }
+    if(!guideAwake) setGuideAwake(true, source||'the conversation', true);
+    var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR){
+      guideSay('This browser didn’t ship with speech recognition, so I can’t hear you here — no conversation loop can start. But the conversation itself still works in writing: type on my panel — “take me to the Job Walk”, “remember: …”, “what have you captured?” — and I answer and capture exactly the same way. My pedestals in the room work too.');
+      logEvent('bad','Resident conversation pressed — SpeechRecognition is not available in this browser, so the spoken loop cannot start. The typed conversation through the same parser remains fully working.');
+      return;
+    }
+    if(!residentConvoArmed){
+      residentConvoArmed=true;
+      guideSay('Before any microphone starts, plainly — the same two-step door as Listen. A conversation means I listen, answer out loud, and listen again, hands-free, until you say “goodbye”. The hearing is done by your browser maker’s own speech-recognition service — Google’s in Chrome and Chromium, Apple’s in Safari — not by this page: your spoken words leave this page for that service. What I capture — your words as commands, the places we go, your dictated notes, and what I miss — stays in my notebook in this page, this visit only, and travels only when you copy the debrief back to Amazing. My voice is the browser’s system voice — not Amazing’s, not your clone. If that’s alright, press Start a conversation once more and we’ll talk.', 'quiet');
+      logEvent('tap','Resident conversation pressed — FIRST press only asks: the panel names the recognition provider (the browser maker’s service), the capture notebook and the debrief road back, before any microphone has started. A second press is the opt-in that opens the conversation.');
+      var tb2=document.getElementById('residentTalkBtn'); if(tb2) tb2.textContent='💬 I understand — let’s talk';
+      refreshResidentState(); return;
+    }
+    residentConvoArmed=false;
+    residentConvo=true;
+    if(!residentNotes.length) residentSessionStart=new Date();
+    logEvent('ok','Resident conversation STARTED ('+(source||'a press')+') — the second press was the opt-in. The loop: he speaks, the Resident answers aloud, then listens again hands-free until “goodbye” or Stop. Hearing runs through the browser maker’s recognition service named on the panel; captures land in the notebook for the debrief.');
+    refreshResidentState(); refreshGuideState();
+    guideSay('I’m here, Godfrey — in the room with you, and listening. We’re at '+INFO[current].name+'. Talk to me: name a place and I’ll take you there, ask me where you are or what this place is, or say “remember:” and I’ll write it down for Amazing. Say “goodbye” whenever you’re done.', 'quiet');
+    // If the spoken greeting can't play (voice off / no synthesis), open
+    // the ear directly; otherwise residentAfterSpeak opens it as the
+    // greeting ends.
+    if(!guideVoiceOn || !('speechSynthesis' in window)) setTimeout(function(){ if(residentConvo && !residentListeningNow) residentListenOnce(); }, 400);
+  }
+  // ----- Resident panel wiring: conversation, readback, debrief -----
+  (function(){
+    var tb=document.getElementById('residentTalkBtn'); if(tb) tb.addEventListener('click', function(){ toggleResidentConvo('the Resident panel'); });
+    var rb=document.getElementById('residentDebriefBtn'); if(rb) rb.addEventListener('click', function(){ if(!guideAwake) setGuideAwake(true,'the Resident panel',true); residentReadback(); });
+    var cp=document.getElementById('residentCopyBtn');
+    if(cp) cp.addEventListener('click', function(){
+      var txt=buildResidentDebrief();
+      var st=document.getElementById('residentCopyStatus');
+      function done(ok, how){
+        if(st) st.textContent = ok? 'Debrief copied ('+how+') — paste it to Amazing and she’ll read exactly what happened in here: '+residentNotes.length+' notebook entries carried.' : 'Copy didn’t take in this browser — use Download the debrief instead; the file carries the same words.';
+        logEvent(ok?'ok':'bad','Resident debrief '+(ok? 'copied to the clipboard ('+how+')' : 'copy failed in this browser — download offered instead')+' — '+residentNotes.length+' notebook entries, ready to bring back to Amazing.');
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ done(true,'clipboard'); }, function(){ done(false); }); }
+      else{
+        try{
+          var ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+          document.body.appendChild(ta); ta.select(); var okD=document.execCommand('copy'); document.body.removeChild(ta); done(!!okD,'selection');
+        }catch(e){ done(false); }
+      }
+    });
+    var dl=document.getElementById('residentDlBtn');
+    if(dl) dl.addEventListener('click', function(){
+      try{
+        var blob=new Blob([buildResidentDebrief()], {type:'text/plain'});
+        var url=URL.createObjectURL(blob);
+        var a=document.createElement('a'); a.href=url; a.download='resident-debrief.txt'; document.body.appendChild(a); a.click();
+        setTimeout(function(){ try{ URL.revokeObjectURL(url); a.remove(); }catch(e){} }, 600);
+        var st2=document.getElementById('residentCopyStatus'); if(st2) st2.textContent='Debrief downloaded as resident-debrief.txt — hand that file to Amazing and she’ll read the whole session.';
+        logEvent('ok','Resident debrief downloaded (resident-debrief.txt) — '+residentNotes.length+' notebook entries, ready to bring back to Amazing.');
+      }catch(e){ logEvent('bad','Resident debrief download failed in this browser — the Copy button carries the same words.'); }
+    });
+    renderResidentNotes(); refreshResidentState();
+  })();
+  logEvent('ok','The Resident is in the room — Amazing’s agent, resident in the chamber: a violet RESIDENT beacon floats at all times (tap it to talk), conversation is a two-step-consented hands-free loop (speak → answer aloud → listens again), and its notebook captures what it hears, where it walks him, his dictated notes and its own misses — copy or download the debrief to bring it all back to Amazing. Its voice is the browser’s system voice, named as such on its panel.');
   logEvent('ok','Chamber Guide built into the room — asleep until woken: a green GUIDE beacon floats in the scene beside the amber HOME beacon, the Guide pill rides the pedestal bar, and the Guide panel above the scene carries Listen, the typed line and all eleven destinations. The guide sees the chamber only — never your real room.');
   function descendStep(source){
     if(current!=='beneath'){ logEvent('tap','Descend pressed — but Beneath the Lake is not on the pedestal, so nothing moved.'); return; }
@@ -3512,6 +3885,7 @@
     if(jobArrivalActive() && a!=='toggle-controls'){ skipJobArrival(source+' — the in-scene '+(data.label||'control')); return; }
     if(a==='toggle-controls') setControlsSummoned(!controlsSummoned, source);
     else if(a==='guide-toggle') setGuideAwake(!guideAwake, source);
+    else if(a==='resident-talk') toggleResidentConvo(source);
     else if(a==='guide-scene') guideGoTo(data.guideScene, source);
     else if(a==='turnLeft') snapTurn(1, source);
     else if(a==='turnRight') snapTurn(-1, source);
@@ -4691,6 +5065,23 @@
         if(!gWasAwake) setGuideAwake(false,'control check');
         var gPedDown = guidePedestalGroups.every(function(g){ return !g.visible; });
         result('Chamber Guide — “take me to the job walk”, in words', (gPedVis && gRoute && (gWasAwake || gPedDown))?'pass':'fail', 'with the guide awake its pedestals and SCENES header were showing ('+(gPedVis?'yes':'NO')+'), the spoken-style command walked straight to the Job Walk with no stepping through the line ('+(gRoute?'yes':'NO')+'), and putting the guide back to sleep took the pedestals down again ('+((gWasAwake || gPedDown)?'yes':'NO')+') — the guide never fades them on a timer');
+        // 1d — THE RESIDENT (this build): Amazing's agent in the room —
+        // its beacon registered and always present, its notebook
+        // capturing a dictated “remember:” note word-for-word, and the
+        // debrief it builds carrying that note back — plus the Ocean
+        // Deep design sketch present on the page. The check runs muted,
+        // so nothing speaks and no microphone ever starts here.
+        var rBcnOk=false;
+        for(var ri2=0;ri2<controlHitList.length;ri2++){ var rg2=controlHitList[ri2].userData.ctrlRef; if(rg2 && rg2.userData.ctrl && rg2.userData.ctrl.action==='resident-talk') rBcnOk=true; }
+        var rNotesBefore=residentNotes.length;
+        guideCommand('remember this — the resident capture check note','control check');
+        await delay(40);
+        var rDebrief=buildResidentDebrief();
+        var rCaptured = residentNotes.length>rNotesBefore && residentNotes.some(function(n){ return n.kind==='noted' && n.text.indexOf('resident capture check note')>=0; });
+        var rDebriefOk = rDebrief.indexOf('resident capture check note')>=0 && rDebrief.indexOf('RESIDENT DEBRIEF')===0 && rDebrief.indexOf('OPEN LOOPS')>=0;
+        var rOceanOk = !!document.getElementById('oceanPanel') && !!document.getElementById('oceanSketch');
+        var rConvoOk = typeof toggleResidentConvo==='function' && typeof residentListenOnce==='function' && !residentConvo;
+        result('The Resident — presence, capture notebook & debrief (bring it back to Amazing)', (rBcnOk && rCaptured && rDebriefOk && rConvoOk && rOceanOk)?'pass':'fail', 'the violet RESIDENT beacon is registered in the in-scene hit list ('+(rBcnOk?'yes':'NO')+'); a dictated “remember:” note was captured word-for-word ('+(rCaptured?'yes':'NO')+') and the built debrief carries it, with its open-loops section ('+(rDebriefOk?'yes':'NO')+'); the conversation engine is present and off until a consented start ('+(rConvoOk?'yes':'NO')+'); the Ocean Deep design sketch is on the page ('+(rOceanOk?'yes':'NO')+')');
         // 2 — points-of-interest buttons + Next scene
         select(savedScene); await delay(90);
         var hotBtns=hotList.querySelectorAll('button');
@@ -5636,6 +6027,18 @@
       refreshSceneControlLabels();
       if(homeBeaconGrp && homeBeaconGrp.children[0]){ homeBeaconGrp.children[0].rotation.y += dt*1.3; var hp=1+Math.sin(t*2.6)*0.1; homeBeaconGrp.children[0].scale.setScalar(hp); }
       if(guideBeaconGrp && guideBeaconGrp.children[0]){ guideBeaconGrp.children[0].rotation.y += dt*1.1; var gp2=1+Math.sin(t*2.2+1)*0.08; guideBeaconGrp.children[0].scale.setScalar(gp2); }
+      // The Resident's presence: a steady bob at rest; in conversation it
+      // breathes faster — and while it is listening or speaking it pulses
+      // wide, so its state can be read from across the room.
+      if(residentGrp){
+        residentGrp.position.y = 3.3 + Math.sin(t*1.6)*0.09;
+        if(residentCore){ residentCore.rotation.y += dt*1.4;
+          var rActive = residentConvo || residentListeningNow || (('speechSynthesis' in window) && window.speechSynthesis.speaking);
+          var rp = rActive? 1+Math.sin(t*5.2)*0.16 : 1+Math.sin(t*2.0+0.6)*0.07;
+          residentCore.scale.setScalar(rp);
+          if(residentCore.material) residentCore.material.color.setHex(residentListeningNow? 0x34d399 : residentConvo? 0xa78bfa : 0x7c3aed);
+        }
+      }
       pedRing.material.color.setHSL(0.52, 0.85, 0.55 + Math.sin(t*2)*0.1 + vrEdgeGlowHover*0.3);
       pedRing.scale.setScalar(1 + vrEdgeGlowHover*0.12);
       // A5 fence cue: the boundary ring at the glide fence fades in
