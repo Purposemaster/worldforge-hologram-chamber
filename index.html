@@ -319,6 +319,20 @@
   #teachVdPanel h5{margin:0 0 5px;font-size:13px;font-family:ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
   /* The Job Walk — station panel */
   #jobPanel{margin-top:14px;border:1.5px solid var(--amber);border-radius:12px;padding:14px;background:var(--panel2)}
+  /* The Cockpit — flight panel */
+  #flightPanel{margin-top:14px;border:1.5px solid #38bdf8;border-radius:12px;padding:14px;background:var(--panel2)}
+  #flightPanel h3{margin:0 0 4px;font-size:16.5px}
+  #flightPhaseMeta{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+  #flightPhaseTitle{margin:0 0 5px;font-size:19px;line-height:1.2}
+  #flightPhaseBody{font-size:14.5px}
+  #flightDespina{margin-top:10px;border:1px solid #7c3aed;border-radius:10px;padding:11px 12px;background:var(--panel);font-size:14.5px;line-height:1.55}
+  #flightDespina b{color:#a78bfa}
+  #flightAtc{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:var(--panel);font-size:14px;line-height:1.6;font-family:ui-monospace,Menlo,monospace;white-space:pre-line}
+  #flightGauges{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
+  #flightGauges .fg{border:1px solid var(--line);border-radius:10px;padding:8px 6px;background:var(--panel);text-align:center}
+  #flightGauges .fg dt{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}
+  #flightGauges .fg dd{margin:0;font-family:ui-monospace,Menlo,monospace;font-size:16px;font-weight:700}
+  @media (max-width:760px){ #flightGauges{grid-template-columns:repeat(3,1fr)} }
   #jobPanel h3{margin:0 0 4px;font-size:16.5px}
   #jobStationMeta{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
   #jobStationTitle{margin:0 0 5px;font-size:19px;line-height:1.2}
@@ -390,9 +404,9 @@
   <div class="top">
     <div>
       <h1>WorldForge <span>Hologram Chamber</span></h1>
-      <p>Twelve holograms are loaded on the pedestal — including Lucerne Dry Lake, your home ground in Lucerne Valley, ready for the headset, and Beneath the Lake: the labeled descent diorama under that playa, built from published USGS / DWR science, with its own in-scene Descend and Return to Surface controls. The tenth, <b>Thought Vision — The Walk</b>, is a walkthrough you explore in stages — blueprint from above, a quiet threshold, an empty room, the same room filled, and a rooftop rebuild — one idea at a time, and nothing in it advances without your press. The eleventh, <b>The Job Walk — James Finish</b>, is the first Standing in Tomorrow room: your workshop and your bench, with the finish laid out station by station along one short route — arrive and walk the job, clean the panel, finish the last few things, the final check, and collecting the balance — an imagined rehearsal of a future day, honestly labeled, ready for your first glide. The twelfth, <b>The Power Walk — Pole to Bulb</b>, is the piece-by-piece walk of how power gets from the pole on the street to the bulb in the house, built as a hologram you stand inside: pole transformer stepping the voltage down, the service drop (two hots and a neutral — 120V / 240V), the meter, the breaker panel, the circuit itself (black out, white back), the light switch, the ground wire and ground rod, and the GFCI — with the current visibly flowing along the runs as pulses of light whose speed and density show the load, honestly labeled a teaching model (real current is invisible), and a switch, a breaker and a ground fault you work with your own presses: flip the switch and the flow stops at the gap, trip the breaker and it cuts at the panel, show a ground fault and you watch the current take the green path home. And the Resident now <b>teaches</b> this walk: one doorway question at each station, answered by tapping the element itself — a wrong tap earns no lecture, she makes the flow show you — a load calculation built step by step in the air beside the panel, a voltage-drop question on the long run, and your answers carried back as a study sheet in her Debrief, all of it running on her set lines, tap answers and typed commands, because her hearing in the Quest browser is still unproven. She has also gained <b>smart reactions</b>: she watches her own house for faults she can honestly detect in the room — a recorded set line falling back to the browser’s system voice (the low body voice), a streak of taps landing on nothing, a microphone test that measures no sound arriving, a scene picture or panel that fails to load — names each kind once, calmly and out loud, writes every occurrence in her notebook with the time and the scene, and carries them home in her Debrief under <b>Faults Noticed</b>; she has no live line to Amazing, so the Debrief remains the road the report travels. Pick one, then get around it two ways: the page buttons (Front / Back / Left / Right / Above chips, big Turn buttons, Circle the Hologram), and <b>controls that live inside the scene itself</b> — turn arrows, viewpoint orbs, a ring of floor stepping-stones, the music shelf and the sound controls — kept tucked away behind one small <b>Controls</b> beacon so the hologram stays front and centre; summon them when you want them and they fade away again. One amber HOME beacon floats by the pedestal at all times. At the pedestal, looking alone never fires anything — tap or click an in-scene control to fire that control, and a missed tap fires nothing. Inside walk-inside mode only, the chamber is a life-size window you can also operate by gaze dwell: rest the centre dot on an in-scene control and hold it there about 2 seconds to fire it (look away and the hold cancels), or tap directly on a control to fire that control. True VR through Enter VR is a separate door. Your music is on the shelf below, too — your own recordings, not just the placeholder guitar — and that same shelf floats inside the scene too: summon Controls and it is at the front of the pedestal — pick a song on it, then press its Play (controller trigger in VR, gaze dwell or tap in walk-inside, tap at the pedestal). Return to Pedestal is always on the scene. And now the room has a <b>guide living in it</b>: wake the Chamber Guide (the Guide panel above the scene, the 🧭 Guide pill on the scene, or the green GUIDE beacon floating in the room) and it speaks to you from inside the chamber, hears you when you press Listen, takes typed commands, and walks you straight to any hologram by name — its ring of labeled SCENES pedestals, one per hologram, stays up in the room until you put the guide to sleep; those pedestals change the scene itself, while the floor stepping-stones only move your viewpoint around the hologram already loaded — the two jobs are labeled as what they are. Once summoned, the room also carries the page’s working controls inside the scene — navigation, the music shelf, SCENE SOUND, VOL − / VOL + and MUTE, ◆ PREV SCENE beside the next-scene diamond, ↻ CIRCLE, ⏸ PAUSE SPIN, and ▶ PLAY THE SHOW inside Lucerne — so those same jobs can be worked from the laptop, the phone, or inside the headset, the same way on every device. And that guide has now grown into a <b>Resident</b> — Amazing’s agent living in the room, because Amazing herself cannot be inside the headset: start a conversation with it and you simply talk — you speak, it answers back out loud, it listens again on its own, and it navigates you as you go; everything it hears and everywhere it takes you is captured in its notebook, ready to copy out as a debrief and bring back to Amazing. A thirteenth room, <b>Ocean Deep</b> — Alexandria’s aquarium on the ocean floor — exists so far as a design sketch below the chamber, honestly labeled as a sketch, not yet built.</p>
+      <p>Thirteen holograms are loaded on the pedestal — including Lucerne Dry Lake, your home ground in Lucerne Valley, ready for the headset, and Beneath the Lake: the labeled descent diorama under that playa, built from published USGS / DWR science, with its own in-scene Descend and Return to Surface controls. The tenth, <b>Thought Vision — The Walk</b>, is a walkthrough you explore in stages — blueprint from above, a quiet threshold, an empty room, the same room filled, and a rooftop rebuild — one idea at a time, and nothing in it advances without your press. The eleventh, <b>The Job Walk — James Finish</b>, is the first Standing in Tomorrow room: your workshop and your bench, with the finish laid out station by station along one short route — arrive and walk the job, clean the panel, finish the last few things, the final check, and collecting the balance — an imagined rehearsal of a future day, honestly labeled, ready for your first glide. The twelfth, <b>The Power Walk — Pole to Bulb</b>, is the piece-by-piece walk of how power gets from the pole on the street to the bulb in the house, built as a hologram you stand inside: pole transformer stepping the voltage down, the service drop (two hots and a neutral — 120V / 240V), the meter, the breaker panel, the circuit itself (black out, white back), the light switch, the ground wire and ground rod, and the GFCI — with the current visibly flowing along the runs as pulses of light whose speed and density show the load, honestly labeled a teaching model (real current is invisible), and a switch, a breaker and a ground fault you work with your own presses: flip the switch and the flow stops at the gap, trip the breaker and it cuts at the panel, show a ground fault and you watch the current take the green path home. The thirteenth, <b>The Cockpit — Despina Flies</b>, is the one you asked for after the glider: not above the aircraft, but <b>inside</b> it — a fighter cockpit built around you, with the Resident herself in the pilot’s seat. She flies the whole profile and explains every move as she makes it: the preflight and the tower’s clearance on the runway, the takeoff roll, the climb, cruise at 40,000 feet above the weather, a storm cell worked around with Air Traffic Control talking in your ear the whole way, and the descent home to a landing. Every instrument is in front of you and labeled — airspeed, attitude, altimeter, heading, vertical speed, throttle — and when you’re ready, one press hands you the controls: throttle and stick are yours, she talks you through it, and the mystery of what the pilots are doing up front is gone. It <b>sounds in place</b> too, on the same psychoacoustic layer: press Sound in the cockpit and the engine and turbine whine rise with the throttle behind you, the wind grows with airspeed at the canopy, the radio clicks from its place in the panel, her recorded voice comes from her seat — and each phase’s doorway instrument cues from its own place on the panel a beat before it lights. And the Resident now <b>teaches</b> this walk: one doorway question at each station, answered by tapping the element itself — a wrong tap earns no lecture, she makes the flow show you — a load calculation built step by step in the air beside the panel, a voltage-drop question on the long run, and your answers carried back as a study sheet in her Debrief, all of it running on her set lines, tap answers and typed commands, because her hearing in the Quest browser is still unproven. She has also gained <b>smart reactions</b>: she watches her own house for faults she can honestly detect in the room — a recorded set line falling back to the browser’s system voice (the low body voice), a streak of taps landing on nothing, a microphone test that measures no sound arriving, a scene picture or panel that fails to load — names each kind once, calmly and out loud, writes every occurrence in her notebook with the time and the scene, and carries them home in her Debrief under <b>Faults Noticed</b>; she has no live line to Amazing, so the Debrief remains the road the report travels. And the room now <b>sounds in place</b> — the <b>psychoacoustic layer</b>, digestion as the teaching method: her recorded voice comes from where her beacon stands in the room, a low transformer hum waits at the Power Walk’s pole and rises as you near it, the current’s flow shimmers audibly along the runs in step with the visible pulses (stopping at the switch’s gap, silent past a tripped breaker, taking the green path on a fault), and at each doorway question the station gives a soft cue from its own place a beat before its marker lights — ear first, then eye: walk, listen, answer. Pick one, then get around it two ways: the page buttons (Front / Back / Left / Right / Above chips, big Turn buttons, Circle the Hologram), and <b>controls that live inside the scene itself</b> — turn arrows, viewpoint orbs, a ring of floor stepping-stones, the music shelf and the sound controls — kept tucked away behind one small <b>Controls</b> beacon so the hologram stays front and centre; summon them when you want them and they fade away again. One amber HOME beacon floats by the pedestal at all times. At the pedestal, looking alone never fires anything — tap or click an in-scene control to fire that control, and a missed tap fires nothing. Inside walk-inside mode only, the chamber is a life-size window you can also operate by gaze dwell: rest the centre dot on an in-scene control and hold it there about 2 seconds to fire it (look away and the hold cancels), or tap directly on a control to fire that control. True VR through Enter VR is a separate door. Your music is on the shelf below, too — your own recordings, not just the placeholder guitar — and that same shelf floats inside the scene too: summon Controls and it is at the front of the pedestal — pick a song on it, then press its Play (controller trigger in VR, gaze dwell or tap in walk-inside, tap at the pedestal). Return to Pedestal is always on the scene. And now the room has a <b>guide living in it</b>: wake the Chamber Guide (the Guide panel above the scene, the 🧭 Guide pill on the scene, or the green GUIDE beacon floating in the room) and it speaks to you from inside the chamber, hears you when you press Listen, takes typed commands, and walks you straight to any hologram by name — its ring of labeled SCENES pedestals, one per hologram, stays up in the room until you put the guide to sleep; those pedestals change the scene itself, while the floor stepping-stones only move your viewpoint around the hologram already loaded — the two jobs are labeled as what they are. Once summoned, the room also carries the page’s working controls inside the scene — navigation, the music shelf, SCENE SOUND, VOL − / VOL + and MUTE, ◆ PREV SCENE beside the next-scene diamond, ↻ CIRCLE, ⏸ PAUSE SPIN, and ▶ PLAY THE SHOW inside Lucerne — so those same jobs can be worked from the laptop, the phone, or inside the headset, the same way on every device. And that guide has now grown into a <b>Resident</b> — Amazing’s agent living in the room, because Amazing herself cannot be inside the headset: start a conversation with it and you simply talk — you speak, it answers back out loud, it listens again on its own, and it navigates you as you go; everything it hears and everywhere it takes you is captured in its notebook, ready to copy out as a debrief and bring back to Amazing. A fourteenth room, <b>Ocean Deep</b> — Alexandria’s aquarium on the ocean floor — exists so far as a design sketch below the chamber, honestly labeled as a sketch, not yet built.</p>
     </div>
-    <div class="live-badge"><i></i>Chamber live · 12 holograms</div>
+    <div class="live-badge"><i></i>Chamber live · 13 holograms</div>
   </div>
 
   <div id="gearBanner" role="status" aria-live="polite"><strong>Headset browser detected.</strong>Enter VR — the large button at the bottom of the scene — steps you inside. Tap it and put the headset on.</div>
@@ -429,7 +443,7 @@
       <h2>The Resident <span>— Amazing’s agent, inside the room with you</span></h2>
       <span id="guideState">Guide asleep · voice on</span>
     </div>
-    <p class="guide-note">Amazing cannot be inside the headset — so her agent is. <b>The Resident</b> lives in this page, inside the chamber itself: the violet <b>RESIDENT beacon</b> floating in the room is its presence, and it never hides. Wake it and a ring of labeled <b>SCENES pedestals</b> appears in the room — one per hologram, tap one and you are there, no stepping through the line — and the pedestals stay up until you put the Resident back to sleep; they never hide or fade on a timer. The Resident knows which scene is on the pedestal, where you are standing and what you just pressed, because the chamber tells it. It can walk you to a scene by name, turn you, take you home, run the descent, the Walk’s steps and the Job Walk’s stations, or give you the whole tour. <b>Talk with it, don’t just command it:</b> press <b>Start a conversation</b> below and it becomes a back-and-forth — you speak, it answers out loud, and when it finishes answering it listens again, hands-free, until you say “goodbye” or press Stop conversation. Everything it hears and everywhere it takes you is written in its <b>notebook</b> below — that notebook is the road back to Amazing: press <b>Copy the debrief</b> (or Download it) and carry it to her, and she reads exactly what happened in here. <b>Its honest boundaries, plainly:</b> the Resident is Amazing’s <i>scripted</i> agent — it carries her instructions and knows this chamber cold, but it is not Amazing thinking live, and it cannot reason past what it was built with. <b>Whose voice?</b> Her set lines — the greeting, the scene lines, the tour, the Queen’s Chamber narration and her standard answers — are <b>recordings</b>: a Gemini voice named <b>Despina</b>, directed as a refined, sophisticated British professor, measured and warm, and chosen by Godfrey by ear on December 25, 2026. Anything she says beyond those set lines is improvised by the page and uses <b>the browser’s own built-in system voice</b> (the warmest natural English voice it offers, picked by name when it has one). Neither voice is Amazing’s voice and neither is your clone; if that ever changes, this panel will say so first. The Resident sees the world the chamber renders — it is <b>not</b> a camera view of your real room, and it cannot see through your headset. It hears you only when you press <b>Listen</b> or start a conversation — and listening is a two-step door: the recognition itself is performed by <b>your browser maker’s own service</b> (Google’s in Chrome and Chromium browsers, Apple’s in Safari), not by this page, so spoken words leave this page for that service, whose handling of them this page cannot control or guarantee. The Resident says exactly that and asks first, every time, before any microphone starts. Its notebook lives in this page, in this visit only — nothing is saved or sent anywhere by itself; the debrief travels only when you carry it. If you’d rather nothing leave the page, the typed line below always works, and so do the pedestals. <b>Smart reactions:</b> she also watches for faults she can honestly detect in this page — a recorded set line falling back to the browser’s system voice, a streak of taps landing on nothing, a microphone test that measures no sound arriving, a scene picture or panel failing to load — names each kind once, calmly and out loud, and writes every occurrence in her notebook with the time and the scene; they travel back in the Debrief under <b>Faults Noticed</b>. She still has no live line to Amazing — the Debrief you carry is the report.</p>
+    <p class="guide-note">Amazing cannot be inside the headset — so her agent is. <b>The Resident</b> lives in this page, inside the chamber itself: the violet <b>RESIDENT beacon</b> floating in the room is its presence, and it never hides. Wake it and a ring of labeled <b>SCENES pedestals</b> appears in the room — one per hologram, tap one and you are there, no stepping through the line — and the pedestals stay up until you put the Resident back to sleep; they never hide or fade on a timer. The Resident knows which scene is on the pedestal, where you are standing and what you just pressed, because the chamber tells it. It can walk you to a scene by name, turn you, take you home, run the descent, the Walk’s steps and the Job Walk’s stations, or give you the whole tour. <b>Talk with it, don’t just command it:</b> press <b>Start a conversation</b> below and it becomes a back-and-forth — you speak, it answers out loud, and when it finishes answering it listens again, hands-free, until you say “goodbye” or press Stop conversation. Everything it hears and everywhere it takes you is written in its <b>notebook</b> below — that notebook is the road back to Amazing: press <b>Copy the debrief</b> (or Download it) and carry it to her, and she reads exactly what happened in here. <b>Its honest boundaries, plainly:</b> the Resident is Amazing’s <i>scripted</i> agent — it carries her instructions and knows this chamber cold, but it is not Amazing thinking live, and it cannot reason past what it was built with. <b>Whose voice?</b> Her set lines — the greeting, the scene lines, the tour, the Queen’s Chamber narration and her standard answers — are <b>recordings</b>: a Gemini voice named <b>Despina</b>, directed as a refined, sophisticated British professor, measured and warm, and chosen by Godfrey by ear on December 25, 2026. Anything she says beyond those set lines is improvised by the page and uses <b>the browser’s own built-in system voice</b> (the warmest natural English voice it offers, picked by name when it has one). Neither voice is Amazing’s voice and neither is your clone; if that ever changes, this panel will say so first. The Resident sees the world the chamber renders — it is <b>not</b> a camera view of your real room, and it cannot see through your headset. It hears you only when you press <b>Listen</b> or start a conversation — and listening is a two-step door: the recognition itself is performed by <b>your browser maker’s own service</b> (Google’s in Chrome and Chromium browsers, Apple’s in Safari), not by this page, so spoken words leave this page for that service, whose handling of them this page cannot control or guarantee. The Resident says exactly that and asks first, every time, before any microphone starts. Its notebook lives in this page, in this visit only — nothing is saved or sent anywhere by itself; the debrief travels only when you carry it. If you’d rather nothing leave the page, the typed line below always works, and so do the pedestals. <b>Smart reactions:</b> she also watches for faults she can honestly detect in this page — a recorded set line falling back to the browser’s system voice, a streak of taps landing on nothing, a microphone test that measures no sound arriving, a scene picture or panel failing to load — names each kind once, calmly and out loud, and writes every occurrence in her notebook with the time and the scene; they travel back in the Debrief under <b>Faults Noticed</b>. <b>Where her voice comes from (new — the psychoacoustic layer):</b> her recorded set lines now play through a spatial panner tied to her violet beacon, so she sounds from where she stands in the room, in direction and distance; the system voice she improvises with cannot be routed through any page’s audio graph, so those lines stay centered — named here, not hidden. She still has no live line to Amazing — the Debrief you carry is the report.</p>
     <p id="guideSays" aria-live="polite"><b>Guide:</b> I’m asleep. Wake me — here, with the Guide pill on the scene, or with the green GUIDE beacon floating in the room — and tell me where you want to go.</p>
     <div class="guide-tools">
       <button class="tool" id="guideWakeBtn" type="button" aria-pressed="false">🧭 Wake the guide</button>
@@ -545,6 +559,7 @@
       <button class="pick" type="button" data-exp="thoughtwalk" aria-pressed="false"><span class="ico" aria-hidden="true">🚪</span><b>Thought Vision — The Walk</b><small>Step inside the method itself: blueprint, quiet threshold, empty room, filled room, rooftop rebuild. Guided self-understanding — reflection &amp; clarity only</small></button>
       <button class="pick" type="button" data-exp="jobwalk" aria-pressed="false"><span class="ico" aria-hidden="true">🔧</span><b>The Job Walk — James Finish</b><small>Standing in Tomorrow, room one: your workshop, your bench, and the finish in five stations — arrive, clean the panel, last things, final check, collect the balance. An imagined rehearsal — not a record</small></button>
       <button class="pick" type="button" data-exp="powerwalk" aria-pressed="false"><span class="ico" aria-hidden="true">💡</span><b>The Power Walk — Pole to Bulb</b><small>Power’s whole journey, walked piece by piece: transformer, service drop, meter, panel, the circuit out and back, switch, ground path &amp; GFCI — with the current flowing as light. A teaching model — real current is invisible</small></button>
+      <button class="pick" type="button" data-exp="cockpit" aria-pressed="false"><span class="ico" aria-hidden="true">✈️</span><b>The Cockpit — Despina Flies</b><small>Inside a fighter cockpit, not above it: Despina flies the whole profile — runway, takeoff, 40,000 feet, weather, landing — explains every instrument and every radio call, then hands you the controls. A teaching model — not flight training</small></button>
     </div>
   </section>
 
@@ -646,6 +661,7 @@
           <button class="tool" id="powerLoadBtn" type="button">Load: full — thick, fast flow</button>
         </div>
         <p style="font-size:13px;margin-top:10px">The flowing light is a <b>teaching model</b>, and it says so on its own marker: real current is invisible — electrons drift slower than a walk and AC reverses 60 times a second. The pulses show <i>direction</i> and <i>relative load</i> only: which way power travels, and how hard the circuit is working. Flip the switch and the flow stops cold at the gap — the feed stays live right up to the switch. Trip the breaker and everything cuts at the panel. Show a ground fault and the current leaves the normal loop and takes the green path home — fault, panel ground, ground rod, earth, and back up the pole to the transformer — while the GFCI trips and cuts the circuit. The same four controls float inside the scene with the summoned set, and the Resident can work them too: say “flip the switch”, “trip the breaker” or “show the ground fault”.</p>
+        <p style="font-size:13px;margin-top:10px"><b>Sound in place — the psychoacoustic layer (new).</b> Press <b>Sound</b> below while this scene is up and the walk gains its body sounds, synthesized here in the browser on the chamber’s one audio engine — no audio files, no outside service: a low <b>transformer hum</b> at the pole (120 Hz and its harmonics, the sound a real can makes) that you hear as you near it, and the <b>current’s flow as a soft moving shimmer</b> riding the same runs as the light pulses, in the same state — it stops at the switch’s gap when the switch is open, falls silent when the breaker trips, and takes the green path when a ground fault shows. The Resident’s <b>recorded voice sounds from where her beacon stands</b> in the room — turn and she stays where she is — and during her lesson each station gives a <b>soft cue from its own place a beat before its marker lights</b>: ear first, eye second. Walk, listen, answer — that is cognitive digestion, and it is now this chamber’s go-to pattern. One honest limit, named plainly: her improvised lines ride the browser’s system voice, and no page can place that voice in space, so those lines still arrive centered — everything recorded, and every sound in this walk, comes from where it stands. Sound stays off until you turn it on, and the master volume and mute cap it all.</p>
         <div id="powerTeachBox" aria-label="The Resident teaches the Power Walk — doorway questions, calculations, and the study sheet">
           <h4>🎓 The Resident teaches the Power Walk <span>— doorway questions, answered by tapping the element itself</span></h4>
           <p id="teachMeta">Teaching off · 10 stations, pole to bulb</p>
@@ -671,8 +687,45 @@
             <h5>Load calculation — teaching example (the same numbers stand in the air beside the panel)</h5>
             <ul id="teachCalcList"></ul>
           </div>
-          <p style="font-size:13px;margin-top:10px">Honest limits, built in: teaching runs on the Resident’s <b>spoken set lines plus tap answers and typed commands</b> — her hearing in the Quest browser is unproven, so there is no live-thinking line and no free conversation here. Type “teach me”, “repeat the question”, “show me the answer”, “next calculation step” or a wire size on her panel and she answers the same way. Godfrey’s own teaching clips belong at these stations one day — that layer comes later, with his real footage, so nothing here stands in for it.</p>
+          <p style="font-size:13px;margin-top:10px">Honest limits, built in: teaching runs on the Resident’s <b>spoken set lines plus tap answers and typed commands</b> — her hearing in the Quest browser is unproven, so there is no live-thinking line and no free conversation here. Type “teach me”, “repeat the question”, “show me the answer”, “next calculation step” or a wire size on her panel and she answers the same way. Godfrey’s own teaching clips belong at these stations one day — that layer comes later, with his real footage, so nothing here stands in for it. And the ear teaches first here (psychoacoustics, the digestion pattern): with Sound on at this scene, each station sounds a soft cue from its own place in the room a beat before its marker lights — walk, listen, answer.</p>
         </div>
+      </div>
+      <div id="flightPanel" style="display:none" aria-label="The Cockpit — Despina flies: phases, instruments, radio, and your turn at the controls">
+        <h3>✈️ The Cockpit — Despina Flies</h3>
+        <p id="flightPhaseMeta">Phase 1 of 6 · On the runway · Despina has the controls</p>
+        <h4 id="flightPhaseTitle"></h4>
+        <p id="flightPhaseBody"></p>
+        <dl id="flightGauges" aria-label="Live instrument readout">
+          <div class="fg"><dt>Altitude</dt><dd id="fgAlt">0 ft</dd></div>
+          <div class="fg"><dt>Attitude</dt><dd id="fgAtt">Level</dd></div>
+          <div class="fg"><dt>Airspeed</dt><dd id="fgSpd">0 kt</dd></div>
+          <div class="fg"><dt>Heading</dt><dd id="fgHdg">180°</dd></div>
+          <div class="fg"><dt>Vert speed</dt><dd id="fgVs">0 fpm</dd></div>
+          <div class="fg"><dt>Throttle</dt><dd id="fgThr">Idle</dd></div>
+        </dl>
+        <p id="flightDespina" aria-live="polite"><b>Despina:</b> <span id="flightDespinaText"></span></p>
+        <p id="flightAtc" aria-live="polite"></p>
+        <div class="tools" style="margin-top:10px">
+          <button class="tool" id="flightBackBtn" type="button">‹ Previous phase</button>
+          <button class="tool primary" id="flightNextBtn" type="button">Next phase ›</button>
+          <button class="tool" id="flightAtcBtn" type="button">📻 Hear the radio — this phase’s exchange</button>
+        </div>
+        <div class="tools" style="margin-top:8px">
+          <button class="tool" id="flightYoursBtn" type="button" aria-pressed="false">🕹 Take the controls — my turn to fly</button>
+        </div>
+        <div id="flightYoursBox" style="display:none;margin-top:10px;border-top:1px solid var(--line);padding-top:10px">
+          <p style="font-size:14px;margin:0 0 8px"><b>You have the controls.</b> Work them gently, the way she showed you — small inputs, then watch the instruments answer. Despina stays on the intercom and talks you through every move. Nothing here can be broken: this is a teaching cockpit, and she will catch anything.</p>
+          <div class="tools" style="margin-top:6px">
+            <button class="tool" id="flightThrDownBtn" type="button">Throttle −</button>
+            <button class="tool" id="flightThrUpBtn" type="button">Throttle +</button>
+            <button class="tool" id="flightPitchDownBtn" type="button">Stick forward — nose down</button>
+            <button class="tool" id="flightPitchUpBtn" type="button">Stick back — nose up</button>
+            <button class="tool" id="flightBankLeftBtn" type="button">Bank left</button>
+            <button class="tool" id="flightBankRightBtn" type="button">Bank right</button>
+          </div>
+        </div>
+        <p style="font-size:13px;margin-top:10px">This is a <b>teaching cockpit</b>, honestly labeled: a simplified model of a fighter’s front office, built so the mystery comes out of flying — what each instrument says, what the pilot is doing with it, and what the voices on the radio mean. It is <b>not flight training</b> and not a simulator you could take to a real runway; real flying is learned with a certified instructor in a real aircraft. The numbers are standard teaching values (a jet’s climb, a 40,000-foot cruise, a storm deviation), and the radio exchanges follow real phraseology, simplified. When Despina flies, each phase is one press — nothing advances on its own. When you fly, the same press discipline holds: the jet answers your inputs and nothing else moves it.</p>
+        <p style="font-size:13px;margin-top:10px"><b>Sound in place — the psychoacoustic layer, in the cockpit (new).</b> Press <b>Sound</b> below while this scene is up and the jet gains its body sounds, synthesized here in the browser on the chamber’s one audio engine — no audio files, no outside service: an <b>engine rumble and turbine whine</b> behind you that rise with the throttle and the N1 gauge, <b>wind at the canopy</b> that grows with airspeed, and the <b>radio’s click and squelch from the radio stack’s place</b> in the panel whenever a call comes in. Despina’s <b>recorded voice sounds from her seat</b> beside you in this scene — and the instrument teaching runs on the ear first: each phase opens on one <b>doorway instrument</b>, and with Sound on it gives a soft cue from its own place on the panel a beat before its marker lights — ear first, eye second, the same digestion pattern as the Power Walk. Tap any instrument and it answers the same way. One honest limit, named plainly: her improvised lines — the phase narration and the radio exchanges among them — ride the browser’s system voice, and no page can place that voice in space, so those words still arrive centered; everything recorded, and every sound in this cockpit, comes from where it stands. Sound stays off until you turn it on, and the master volume and mute cap it all.</p>
       </div>
       <div class="tools">
         <button class="tool" id="spinBtn" type="button" aria-pressed="true">⏸ Pause spin</button>
@@ -770,6 +823,7 @@
         <li><span><b>Let the guide walk you:</b> wake the Chamber Guide (Guide panel above the scene, the 🧭 Guide pill on the scene, or the green GUIDE beacon in the room) and its ring of labeled <b>SCENES pedestals</b> appears in the room — one per hologram; tap one, or press Listen and say “take me to the Job Walk”, or type it on the panel — and the guide takes you straight there and tells you what you’re looking at, honesty label included. The pedestals stay up until you put the guide to sleep — they never fade on a timer. The floor stepping-stones are a different job, labeled as such: they only move your viewpoint around the hologram already loaded. Say “where am I?” any time and the guide answers from the chamber’s own senses. The guide lives in this page only: it sees the chamber, never your real room.</span></li>
         <li><span><b>Talk with the Resident:</b> the guide is now a Resident — Amazing’s agent in the room, since Amazing can’t be in the headset herself. Press <b>Start a conversation</b> on the Resident panel (or tap the violet RESIDENT beacon in the room) and just talk: it answers out loud in the browser’s system voice — not Amazing’s voice, not your clone, and the panel says so plainly — then listens again by itself, and walks you wherever the conversation goes. Everything it hears, everywhere it takes you, and anything you tell it to <b>remember</b> is captured in its notebook on the panel; when you’re done, <b>Copy the debrief</b> and bring it back to Amazing — that copy is the road home, because a page like this cannot send anything by itself.</span></li>
         <li><span><b>Put your music on:</b> the shelf under the scene holds your own recordings — “Getting Older” and “On Vacation Man” — beside the synthesized guitar placeholder. One source at a time; the Agent Report names exactly which one is playing. Summon Controls and the same shelf is floating inside the scene at the front of the pedestal, so you can pick a song and press Play without leaving the room.</span></li>
+        <li><span><b>Fly with Despina:</b> open <b>The Cockpit — Despina Flies</b> and you are inside a fighter cockpit — panel, HUD, stick and throttle at your hands, the runway below, a storm cell off the right wing. She flies six phases from the panel under the scene — runway checks and tower clearance, takeoff, climb, 40,000 feet, a weather deviation arranged with ATC on the radio, and the descent home — explaining every instrument as she uses it. When you’re ready, press <b>Take the controls</b> (or tell her “let me fly”): throttle and stick answer your presses while she coaches from the intercom. It is a teaching cockpit, honestly labeled — not flight training — built so what pilots do up front, and what the ground says to them, stops being a mystery.</span></li>
         <li><span><b>Do things inside:</b> look at a glowing marker and press the trigger to hear/see what it is and its honesty label. Look at the floating cyan diamond and press to step to the next scene.</span></li>
         <li><span><b>If a press seems to do nothing,</b> check the banner that appears on the scene and the chamber log below the buttons — every press is recorded there with what the chamber did back, so you can read it to Amazing and the agents can see exactly what worked.</span></li>
       </ol>
@@ -778,7 +832,7 @@
 
   <section id="oceanPanel" aria-label="Ocean Deep — design sketch, inspired by Alexandria">
     <h2>Ocean Deep <span>— a design sketch</span></h2>
-    <p class="ocean-label">IMAGINED · DESIGN SKETCH — NOT BUILT YET · a candidate thirteenth room, sketched Dec 25, 2026 · inspired by Alexandria</p>
+    <p class="ocean-label">IMAGINED · DESIGN SKETCH — NOT BUILT YET · a candidate fourteenth room, sketched Dec 25, 2026 · inspired by Alexandria</p>
     <p>An aquarium turned inside out. You don’t look into a tank — you stand inside a glass chamber resting on the ocean floor, and the ocean is the visitor. Beneath the Lake was the shallows; this is the deep. Outside the glass the blue darkens below you and stays lit far above, and the sharks move through it on slow circles — passing close enough to read the gill slits, never in a hurry, never threatening. No cage, no boat, nothing to win. Just the quiet of being the exhibit in the ocean’s house.</p>
     <svg id="oceanSketch" viewBox="0 0 640 360" role="img" aria-label="Cross-section sketch of Ocean Deep: a glass chamber on the ocean floor, a visitor and the Resident inside, sharks circling outside the glass, light falling from the surface far above">
       <defs>
@@ -830,13 +884,13 @@
           <li><b>Which sharks?</b> Reef silhouettes at a distance, or one great calm presence passing close? The sketch draws both scales; the build takes one ruling.</li>
           <li><b>Sound:</b> true quiet, or a low water hum under the Resident’s voice? Nothing starts by itself either way — the chamber’s standing rule.</li>
           <li><b>Light level:</b> dusk-blue like the sketch, or full deep dark with only the surface glow?</li>
-          <li><b>Status:</b> candidate, in line behind your headset verdict on the Resident and the standing repair list. When you say build it, it becomes the thirteenth hologram with this same honesty label: IMAGINED.</li>
+          <li><b>Status:</b> candidate, in line behind your headset verdict on the Resident and the standing repair list. When you say build it, it becomes the fourteenth hologram with this same honesty label: IMAGINED. (The thirteenth seat went to the Cockpit — Despina’s fighter — on Dec 26, 2026.)</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <footer>Built inside PersonaVibe’s WorldForge — the place where the music, the electrical craft, and the worlds you imagine get built side by side. All twelve holograms are real 3D models rendered live in your browser, not pictures. Every scene carries its honesty label: what is real footage, what is documented, what is simulated, and what is reconstruction.</footer>
+  <footer>Built inside PersonaVibe’s WorldForge — the place where the music, the electrical craft, and the worlds you imagine get built side by side. All thirteen holograms are real 3D models rendered live in your browser, not pictures. Every scene carries its honesty label: what is real footage, what is documented, what is simulated, and what is reconstruction.</footer>
 </div>
 
 <script src="assets/three.min.js"></script>
@@ -1146,7 +1200,11 @@
     powerwalk:{ name:"The Power Walk — Pole to Bulb", title:"The Power Walk — Pole to Bulb",
       label:"RECONSTRUCTION / TEACHING MODEL — an original animated model of a typical North American residential service, built for teaching: pole transformer, triplex service drop (two hots + neutral, 120V / 240V), meter, breaker panel, one branch circuit, switch, ground path and GFCI. THE FLOWING CURRENT IS A TEACHING MODEL AND DECLARES ITSELF AS ONE: real current is invisible — electrons drift slower than a walk, and AC reverses direction 60 times a second. The pulses of light show direction and relative load only, never literal electrons. Not a wiring diagram for real work — follow your local code and a licensed check.",
       body:"The whole journey of power, walked piece by piece the way the WiliForge Reel tells it — except you are standing inside it and it moves. From the pole on the street: the transformer steps thousands of volts down to 240; the service drop carries two hots and a neutral to the mast; the meter counts what passes; the panel splits it into branch circuits; and this one circuit runs black out to the switch and the bulb, white back home. The current itself flows as pulses of light along every run — thick and fast under load, a trickle at rest. Work it with your own presses: flip the switch and the flow stops at the gap, trip the breaker and it cuts at the panel, or show a ground fault and watch the current take the green path home while the GFCI trips.",
-      facts:["Follow the amber pulses: pole → transformer → service drop → meter → panel → switch → bulb. The pale pulses are the return trip on the neutral — black out, white back, a loop that is never finished until it closes.","Flip the switch (panel below, in-scene control, or tell the Resident) and the feed stays live right up to the open switch — the flow stops AT the gap, which is exactly what a switch is. Trip the breaker and everything beyond the panel goes dark: the cut happens at the panel, not at the bulb.","Show a ground fault and the story changes path: current leaves the loop and runs the green wire — panel ground bus, down to the ground rod, through the earth and back up the pole to the transformer — while the GFCI trips and cuts the circuit. That green path is why a fault clears instead of lingering.","Load is honest about what it is: Low is a trickle — few pulses, slow; Full is thick and fast. Pulse speed and density show relative load in this model; they are not ammeter readings, and the scene never claims they are.","Every element carries its honesty label on its marker — transformer, drop, meter, panel, breaker, circuit, switch, bulb, ground rod, GFCI — and the flowing current’s own marker declares the flow a reconstruction: a teaching model, not a sight of real electrons.","The Resident teaches this walk now: one doorway question at each station, answered by tapping the element itself (the wires are tappable too — power comes back on the white). A wrong tap earns no lecture — she makes the flow show the answer, then asks once more or moves on kindly. At the panel she builds a load calculation step by step, its numbers standing in the air beside the panel; on the long run she poses the voltage-drop question, its answer revealed standing in the scene. Every figure is a standard teaching example, labeled as one, and your answers come back as a study sheet in the Resident Debrief. Teaching runs on her set lines, tap answers and typed commands — her hearing in the Quest browser is unproven, so no live-thinking line and no free conversation were added."]}
+      facts:["Follow the amber pulses: pole → transformer → service drop → meter → panel → switch → bulb. The pale pulses are the return trip on the neutral — black out, white back, a loop that is never finished until it closes.","Flip the switch (panel below, in-scene control, or tell the Resident) and the feed stays live right up to the open switch — the flow stops AT the gap, which is exactly what a switch is. Trip the breaker and everything beyond the panel goes dark: the cut happens at the panel, not at the bulb.","Show a ground fault and the story changes path: current leaves the loop and runs the green wire — panel ground bus, down to the ground rod, through the earth and back up the pole to the transformer — while the GFCI trips and cuts the circuit. That green path is why a fault clears instead of lingering.","Load is honest about what it is: Low is a trickle — few pulses, slow; Full is thick and fast. Pulse speed and density show relative load in this model; they are not ammeter readings, and the scene never claims they are.","Every element carries its honesty label on its marker — transformer, drop, meter, panel, breaker, circuit, switch, bulb, ground rod, GFCI — and the flowing current’s own marker declares the flow a reconstruction: a teaching model, not a sight of real electrons.","The Resident teaches this walk now: one doorway question at each station, answered by tapping the element itself (the wires are tappable too — power comes back on the white). A wrong tap earns no lecture — she makes the flow show the answer, then asks once more or moves on kindly. At the panel she builds a load calculation step by step, its numbers standing in the air beside the panel; on the long run she poses the voltage-drop question, its answer revealed standing in the scene. Every figure is a standard teaching example, labeled as one, and your answers come back as a study sheet in the Resident Debrief. Teaching runs on her set lines, tap answers and typed commands — her hearing in the Quest browser is unproven, so no live-thinking line and no free conversation were added.","The walk sounds in place now (psychoacoustics — digestion through the ear): press Sound here and a transformer hum stands at the pole, the flow shimmers along the runs in the same state as the pulses, her recorded voice comes from her beacon’s place in the room, and each doorway station cues from its own place a beat before its marker lights. All of it is synthesized in the browser — the hum and shimmer are models of sounds, labeled as teaching aids like the pulses themselves, not recordings of a real pole or a real circuit."]},
+    cockpit:{ name:"The Cockpit — Despina Flies", title:"The Cockpit — Despina Flies",
+      label:"TEACHING MODEL — an original, simplified fighter cockpit built for learning, not a replica of any specific real aircraft and NOT flight training. The instruments, flight profile and radio phraseology are standard teaching values, simplified; the pilot figure is the Resident (Despina) represented at the controls, not a depiction of a real person. Real flying is learned with a certified instructor in a real aircraft — this room exists so that what pilots do up front stops being a mystery.",
+      body:"You asked for the glider done right: not above the aircraft looking down at it, but inside the cockpit, in the seat, with the panel in front of you and the world moving outside the canopy. So here it is — a fighter’s front office, built around you. The Resident — Despina — sits in the pilot’s seat and flies the whole profile while she explains it, the way she teaches everything in this chamber: preflight and tower clearance on the runway, the takeoff roll, the climb, cruise at 40,000 feet above the weather, a storm cell worked around while Air Traffic Control talks in your ear, and the long descent home to a landing. Every gauge is live and labeled. And when you’ve watched enough, she hands you the stick: throttle and pitch are yours, she talks you through it, and the next time you’re a passenger you’ll know exactly what the crew up front is doing — and what the ground is saying to them.",
+      facts:["Six phases, one press each — nothing advances on its own: On the Runway → Takeoff → Climb → Cruise at 40,000 ft → Weather & ATC → Descent & Landing. Despina narrates every phase in her own voice on the panel below, and each phase carries its real radio exchange — press Hear the radio to read the tower, departure, center and approach calls word for word.","The panel is the classic six, plus glass: airspeed, attitude indicator, altimeter, turn coordinator, heading indicator and vertical speed — with a head-up display on the glareshield and a moving map that shows the storm cell you deviate around at cruise. Tap any instrument’s marker and it tells you what it measures and how a pilot reads it.","Take the controls is real, in the model’s honest sense: your throttle and stick presses move the jet — speed, altitude, climb and bank all answer, on the gauges and in the world outside the canopy — and Despina coaches every input. She takes the controls back the same way, one press, whenever you ask.","At 40,000 feet you are above nearly all weather — that is why airliners live up there. The storm cell in this scene tops out below you, and the deviation is a gentle heading change arranged with Center on the radio, exactly the shape of the real thing: ask early, turn wide, never punch through a cell.","The glider lesson is built into the room’s shape: in Step Inside or VR you are IN the cockpit volume — panel at arm’s reach, canopy over your head, wings at your shoulders — not hovering over a model of one.","The cockpit sounds in place now (psychoacoustics — the chamber’s digestion pattern, as on the Power Walk): press Sound and an engine rumble and turbine whine behind you rise with the throttle and the N1 gauge, the wind at the canopy grows with airspeed, the radio clicks and squelches from its place in the panel when a call comes in, and her recorded voice comes from her seat beside you. Each phase opens on one doorway instrument — with Sound on, it cues softly from its own place on the panel a beat before its marker lights: ear first, eye second. Her improvised lines (the phase narration, the radio exchanges) ride the system voice and stay centered — the layer’s named limit, stated on the panel, same as everywhere in this chamber."]}
   };
   INFO.guitar.label="ORIGINAL MODEL — built for this chamber; no real place is claimed. A real-footage panel (José Lizardo’s guitar close-ups, Pexels License) rides beside the model, credited on its marker.";
   INFO.earth.label="ORIGINAL MODEL — a stylized planet, not imagery from a telescope or satellite. Real NASA photographs ride beside it as labeled reference frames: Earthrise (Apollo 8, public domain) and the Galileo Earth–Moon portrait (PIA00342 — two frames combined by NASA, and its marker says so).";
@@ -1567,6 +1625,269 @@
       bulbMat:bulbMat, bulbLight:bulbLight, switchLever:switchLever,
       breakerLever:breakerLever, breakerLamp:breakerLamp, gfciLamp:gfciLamp
     };
+    g.position.y=1.95; return g;
+  }
+
+  // ---------- hologram: THE COCKPIT — Despina Flies ----------
+  // Godfrey's ask (Dec 26, 2026): the glider lesson — not above the
+  // aircraft, but INSIDE the cockpit, able to maneuver. A fighter's
+  // front office built around the visitor: live panel (the classic six
+  // plus glass), HUD, stick, throttle, canopy, wings at the shoulders,
+  // and the world outside — runway, terrain, clouds, and one storm cell
+  // to work around at 40,000 ft. The Resident (Despina) sits in the
+  // pilot's seat as a labeled figure and flies the profile from the
+  // flight panel below; the panel canvas redraws from the flight state
+  // in holograms.cockpit.userData.ck.state, which the flight engine
+  // (further down) owns. A TEACHING MODEL — simplified instruments and
+  // standard teaching values, never flight training, and its markers
+  // and INFO label say so.
+  function buildCockpit(){
+    var g=new THREE.Group();
+    var ckState={alt:0, spd:0, hdg:180, vs:0, thr:0, pitch:0, bank:0, fuel:96, n1:24};
+    // ===== THE WORLD OUTSIDE THE CANOPY =====
+    var outside=new THREE.Group(); g.add(outside);
+    var skyTex=canvasTex(64,256,function(x,w,h){ var gr=x.createLinearGradient(0,0,0,h); gr.addColorStop(0,'#173f66'); gr.addColorStop(0.55,'#5b8ab5'); gr.addColorStop(0.78,'#c8ddeE'); gr.addColorStop(1,'#e8f1f8'); x.fillStyle=gr; x.fillRect(0,0,w,h); });
+    var sky=new THREE.Mesh(new THREE.SphereGeometry(3.45,24,16), new THREE.MeshBasicMaterial({map:skyTex, side:THREE.BackSide, transparent:true, opacity:0.88, depthWrite:false}));
+    sky.position.y=0.3; outside.add(sky);
+    var sun=new THREE.Mesh(new THREE.SphereGeometry(0.14,14,12), new THREE.MeshBasicMaterial({color:0xfff3c4}));
+    sun.position.set(-2.5,2.3,-2.1); outside.add(sun);
+    var terrTex=canvasTex(512,512,function(x,w,h){
+      var cols=['#5d7a35','#6d8a3d','#7a6a35','#4e6b2f','#8a7a42','#637d38'];
+      for(var ry=0;ry<8;ry++) for(var rx=0;rx<8;rx++){ x.fillStyle=cols[(rx*3+ry*5)%cols.length]; x.fillRect(rx*64,ry*64,64,64); x.strokeStyle='rgba(60,50,25,0.5)'; x.strokeRect(rx*64,ry*64,64,64); }
+      x.strokeStyle='rgba(230,230,220,0.55)'; x.lineWidth=5; x.beginPath(); x.moveTo(0,400); x.bezierCurveTo(170,330,300,300,512,210); x.stroke();
+    });
+    var terrain=new THREE.Mesh(new THREE.CircleGeometry(3.35,40), new THREE.MeshStandardMaterial({map:terrTex, roughness:0.95}));
+    terrain.rotation.x=-Math.PI/2; terrain.position.y=-1.78; outside.add(terrain);
+    // the runway — home field, on the terrain ahead of the nose
+    var runwayGrp=new THREE.Group();
+    var rwy=box(0.85,0.025,3.1,0x2b2f36,0.9,0); rwy.position.set(0,0,-0.5); runwayGrp.add(rwy);
+    for(var rd=0;rd<7;rd++){ var dash=box(0.07,0.03,0.22,0xf8fafc,0.7,0); dash.position.set(0,0.005,-1.75+rd*0.42); runwayGrp.add(dash); }
+    for(var rl=0;rl<8;rl++){ [-0.5,0.5].forEach(function(lx){ var li=new THREE.Mesh(new THREE.SphereGeometry(0.028,8,8), new THREE.MeshBasicMaterial({color:0xfde68a})); li.position.set(lx,0.03,-1.85+rl*0.44); runwayGrp.add(li); }); }
+    var tower=box(0.22,0.62,0.22,0x9aa7b4,0.7,0.1); tower.position.set(1.5,0.31,-1.2); runwayGrp.add(tower);
+    var towerCab=box(0.3,0.16,0.3,0x7dd3fc,0.3,0.2); towerCab.position.set(1.5,0.7,-1.2); runwayGrp.add(towerCab);
+    var hangar=box(0.7,0.3,0.45,0x78716c,0.8,0.1); hangar.position.set(1.7,0.15,0.4); runwayGrp.add(hangar);
+    runwayGrp.position.y=-1.76; outside.add(runwayGrp);
+    // clouds — soft puffs on a slow drift ring
+    var cloudGrp=new THREE.Group(); outside.add(cloudGrp);
+    var cloudMat=mat(0xf4f8fc,0.95,0); cloudMat.transparent=true; cloudMat.opacity=0.92;
+    var cloudPuffs=[];
+    for(var ci=0;ci<11;ci++){
+      var puff=new THREE.Group();
+      var nP=3+(ci%3);
+      for(var pj=0;pj<nP;pj++){ var ps=new THREE.Mesh(new THREE.SphereGeometry(0.16+((ci+pj)%3)*0.05,10,8), cloudMat); ps.position.set(pj*0.17-0.17, (pj%2)*0.05, (ci%2)*0.06-0.03); ps.scale.y=0.62; puff.add(ps); }
+      var ca=ci/11*Math.PI*2+0.3, cr=2.3+(ci%4)*0.3;
+      puff.position.set(Math.cos(ca)*cr, -0.7+(ci%5)*0.55, Math.sin(ca)*cr);
+      cloudGrp.add(puff); cloudPuffs.push(puff);
+    }
+    // THE STORM CELL — a towering cumulonimbus off the right wing, with
+    // a rain shaft and a lightning heart: the weather you go AROUND.
+    var stormGrp=new THREE.Group();
+    var stormMat=mat(0x46586e,0.95,0), stormDark=mat(0x2e3d52,0.95,0);
+    [[0,0,0,0.55],[0.15,0.5,0.05,0.48],[-0.12,0.95,-0.04,0.42],[0.05,1.35,0,0.36],[0,1.62,0,0.3]].forEach(function(sb,si2){
+      var sm=new THREE.Mesh(new THREE.SphereGeometry(sb[3],12,10), si2%2? stormDark:stormMat); sm.position.set(sb[0],sb[1],sb[2]); sm.scale.y=1.15; stormGrp.add(sm);
+    });
+    var anvil=new THREE.Mesh(new THREE.SphereGeometry(0.52,12,8), stormMat); anvil.position.y=1.78; anvil.scale.set(1.5,0.42,1.1); stormGrp.add(anvil);
+    var shaft=cyl(0.34,0.44,1.5,0x93b8d8,0.9,0,14); shaft.material.transparent=true; shaft.material.opacity=0.28; shaft.position.y=-0.85; stormGrp.add(shaft);
+    var bolt=new THREE.Mesh(new THREE.OctahedronGeometry(0.09), new THREE.MeshBasicMaterial({color:0xfde047, transparent:true, opacity:0.85}));
+    bolt.scale.set(0.35,2.6,0.35); bolt.position.set(0.05,0.75,0); stormGrp.add(bolt);
+    stormGrp.position.set(2.45,-0.55,-1.5); outside.add(stormGrp);
+    // ===== THE AIRFRAME AROUND YOU =====
+    var airMat=mat(0x5b6b7d,0.45,0.65), darkMat=mat(0x232a33,0.6,0.4);
+    var tub=box(2.0,0.1,3.1,darkMat.color.getHex(),0.7,0.3); tub.position.y=-0.98; g.add(tub);
+    [-1.02,1.02].forEach(function(wx){ var wall=box(0.12,0.72,3.0,0x46586a,0.5,0.6); wall.position.set(wx,-0.6,0.1); wall.rotation.z= wx<0? 0.18 : -0.18; g.add(wall); });
+    var nose=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.72,1.7,18), airMat); nose.rotation.x=Math.PI/2; nose.position.set(0,-0.62,-2.15); g.add(nose);
+    var spine=box(0.7,0.34,1.5,0x54657a,0.5,0.6); spine.position.set(0,-0.42,1.6); g.add(spine);
+    var fin=box(0.09,0.95,0.75,0x54657a,0.5,0.6); fin.position.set(0,0.35,1.85); fin.rotation.x=-0.28; g.add(fin);
+    var finTip=box(0.11,0.16,0.3,0x7c3aed,0.5,0.4); finTip.position.set(0,0.82,1.72); finTip.rotation.x=-0.28; g.add(finTip);
+    [-1,1].forEach(function(side){
+      var wing=box(1.7,0.055,0.72,0x5b6b7d,0.45,0.65); wing.position.set(side*1.75,-0.72,0.72); wing.rotation.y=side*-0.42; wing.rotation.z=side*0.07; g.add(wing);
+      var pod=cyl(0.055,0.055,0.5,0x8fa1b5,0.4,0.7,10); pod.rotation.x=Math.PI/2; pod.position.set(side*2.45,-0.66,1.05); g.add(pod);
+      var stab=box(0.62,0.045,0.4,0x5b6b7d,0.45,0.65); stab.position.set(side*0.62,-0.5,1.95); stab.rotation.y=side*-0.3; g.add(stab);
+    });
+    // engine glow at the tail — grows with the throttle
+    var glowMat=new THREE.MeshBasicMaterial({color:0xfb923c, transparent:true, opacity:0.25});
+    var glowL=new THREE.Mesh(new THREE.ConeGeometry(0.09,0.5,10), glowMat); glowL.rotation.x=Math.PI/2; glowL.position.set(-0.18,-0.52,2.35); g.add(glowL);
+    var glowR=glowL.clone(); glowR.position.x=0.18; g.add(glowR);
+    // ===== THE CANOPY — bubble over your head, framed =====
+    var canopyMat=new THREE.MeshStandardMaterial({color:0x9fd8ef, roughness:0.08, metalness:0.1, transparent:true, opacity:0.16, side:THREE.DoubleSide, depthWrite:false});
+    var canopy=new THREE.Mesh(new THREE.SphereGeometry(1.08,26,16,0,Math.PI*2,0,Math.PI*0.52), canopyMat);
+    canopy.scale.set(0.92,0.78,1.55); canopy.position.set(0,-0.28,0.12); canopy.renderOrder=4; g.add(canopy);
+    [-0.85,0.05,0.9].forEach(function(az){
+      var arch=new THREE.Mesh(new THREE.TorusGeometry(1.0,0.028,8,28,Math.PI), mat(0x39434f,0.4,0.7));
+      arch.scale.set(0.92,0.8,1); arch.position.set(0,-0.28,az); g.add(arch);
+    });
+    var spineBar=box(0.07,0.05,1.9,0x39434f,0.4,0.7); spineBar.position.set(0,0.56,-0.05); g.add(spineBar);
+    // ===== THE PANEL — the classic six plus glass, drawn live =====
+    var panelBox=box(1.92,0.84,0.12,0x161c24,0.55,0.3); panelBox.position.set(0,0.02,-0.74); panelBox.rotation.x=-0.16; g.add(panelBox);
+    var pCan=document.createElement('canvas'); pCan.width=1024; pCan.height=448;
+    var pTex=new THREE.CanvasTexture(pCan); pTex.encoding=THREE.sRGBEncoding;
+    var panelFace=new THREE.Mesh(new THREE.PlaneGeometry(1.84,0.78), new THREE.MeshBasicMaterial({map:pTex}));
+    panelFace.position.set(0,0.045,-0.672); panelFace.rotation.x=-0.16; g.add(panelFace);
+    var glare=box(1.95,0.07,0.4,0x0d1117,0.7,0.2); glare.position.set(0,0.48,-0.8); g.add(glare);
+    // HUD — green symbology on glass, in the line of sight
+    var hCan=document.createElement('canvas'); hCan.width=512; hCan.height=384;
+    var hTex=new THREE.CanvasTexture(hCan); hTex.encoding=THREE.sRGBEncoding;
+    var hud=new THREE.Mesh(new THREE.PlaneGeometry(0.56,0.42), new THREE.MeshBasicMaterial({map:hTex, transparent:true, depthWrite:false, side:THREE.DoubleSide}));
+    hud.position.set(0,0.68,-1.02); hud.rotation.x=-0.22; hud.renderOrder=5; g.add(hud);
+    [-0.29,0.29].forEach(function(hx){ var post=box(0.03,0.3,0.03,0x39434f,0.4,0.7); post.position.set(hx,0.45,-0.98); g.add(post); });
+    // ===== CONTROLS AT YOUR HANDS =====
+    var stickGrp=new THREE.Group(); stickGrp.position.set(0,-0.78,-0.18);
+    var stickShaft=cyl(0.028,0.036,0.42,0x1c2129,0.5,0.4,10); stickShaft.position.y=0.2; stickGrp.add(stickShaft);
+    var grip=box(0.09,0.16,0.11,0x11151b,0.6,0.2); grip.position.y=0.44; grip.rotation.x=0.25; stickGrp.add(grip);
+    var triggerBtn=new THREE.Mesh(new THREE.SphereGeometry(0.02,8,8), new THREE.MeshBasicMaterial({color:0xef4444})); triggerBtn.position.set(0,0.5,0.05); stickGrp.add(triggerBtn);
+    g.add(stickGrp);
+    var leftConsole=box(0.46,0.16,1.15,0x1a212b,0.6,0.3); leftConsole.position.set(-0.8,-0.42,-0.05); g.add(leftConsole);
+    var thrGrp=new THREE.Group(); thrGrp.position.set(-0.8,-0.33,-0.32);
+    var thrSlot=box(0.07,0.03,0.5,0x0d1117,0.7,0.2); thrSlot.position.set(-0.8,-0.345,-0.1); g.add(thrSlot);
+    var thrLever=box(0.06,0.22,0.06,0x39434f,0.45,0.6); thrLever.position.y=0.09; thrGrp.add(thrLever);
+    var thrKnob=new THREE.Mesh(new THREE.SphereGeometry(0.05,10,8), mat(0xd6d3d1,0.4,0.3)); thrKnob.position.y=0.21; thrGrp.add(thrKnob);
+    g.add(thrGrp);
+    var rightConsole=box(0.46,0.16,1.15,0x1a212b,0.6,0.3); rightConsole.position.set(0.8,-0.42,-0.05); g.add(rightConsole);
+    var btnCols=[0xef4444,0xf59e0b,0x34d399,0x38bdf8,0xa78bfa,0xf8fafc];
+    btnCols.forEach(function(bc,bi){
+      var btn=new THREE.Mesh(new THREE.CylinderGeometry(0.032,0.032,0.025,10), new THREE.MeshBasicMaterial({color:bc}));
+      btn.position.set(0.68+(bi%2)*0.22, -0.33, -0.42+Math.floor(bi/2)*0.3); g.add(btn);
+    });
+    [-0.13,0.13].forEach(function(px){ var pedal=box(0.11,0.16,0.03,0x39434f,0.5,0.5); pedal.position.set(px,-0.82,-0.5); pedal.rotation.x=0.5; g.add(pedal); });
+    // ===== THE SEAT — and DESPINA in it =====
+    var seatBase=box(0.56,0.14,0.56,0x2f3a2f,0.7,0.1); seatBase.position.set(0,-0.82,0.58); g.add(seatBase);
+    var seatBack=box(0.56,0.98,0.13,0x2f3a2f,0.7,0.1); seatBack.position.set(0,-0.32,0.88); seatBack.rotation.x=0.14; g.add(seatBack);
+    var headrest=box(0.3,0.3,0.13,0x232d23,0.7,0.1); headrest.position.set(0,0.3,0.95); headrest.rotation.x=0.14; g.add(headrest);
+    var suit=mat(0x55684f,0.85,0), skinM=mat(0x8a6844,0.7,0);
+    var torso=cyl(0.155,0.2,0.56,0x55684f,0.85,0,12); torso.position.set(0,-0.3,0.66); torso.rotation.x=0.1; g.add(torso);
+    [-0.09,0.09].forEach(function(hx2){ var strap=box(0.07,0.5,0.02,0x9ca3af,0.7,0.1); strap.position.set(hx2,-0.28,0.47); strap.rotation.x=0.1; g.add(strap); });
+    var helmet=new THREE.Mesh(new THREE.SphereGeometry(0.175,18,14), mat(0xe8edf2,0.35,0.15)); helmet.position.set(0,0.16,0.6); g.add(helmet);
+    var visor=box(0.25,0.1,0.06,0x10151d,0.25,0.4); visor.position.set(0,0.18,0.45); visor.rotation.x=0.15; g.add(visor);
+    var hStripe=box(0.06,0.02,0.3,0x7c3aed,0.5,0.2); hStripe.position.set(0,0.325,0.6); g.add(hStripe);
+    var mask=box(0.13,0.11,0.07,0x2b333d,0.6,0.2); mask.position.set(0,0.05,0.46); g.add(mask);
+    var armR=cyl(0.045,0.05,0.78,0x55684f,0.85,0,8); armR.position.set(0.17,-0.42,0.18); armR.rotation.x=1.05; armR.rotation.z=-0.25; g.add(armR);
+    var handR=new THREE.Mesh(new THREE.SphereGeometry(0.05,10,8), skinM); handR.position.set(0.05,-0.38,-0.14); g.add(handR);
+    var armL=cyl(0.045,0.05,0.72,0x55684f,0.85,0,8); armL.position.set(-0.3,-0.38,0.22); armL.rotation.x=0.95; armL.rotation.z=0.35; g.add(armL);
+    var handL=new THREE.Mesh(new THREE.SphereGeometry(0.05,10,8), skinM); handL.position.set(-0.72,-0.28,-0.18); g.add(handL);
+    [-0.13,0.13].forEach(function(lx){ var leg=cyl(0.06,0.055,0.62,0x4a5a43,0.85,0,8); leg.position.set(lx,-0.68,0.22); leg.rotation.x=1.15; g.add(leg); });
+    // ===== PANEL + HUD DRAWING (live from ckState) =====
+    function drawGauge(x,cx,cy,r,label,valText,ang,sub){
+      x.save(); x.translate(cx,cy);
+      x.beginPath(); x.arc(0,0,r,0,Math.PI*2); x.fillStyle='#0a0f16'; x.fill(); x.strokeStyle='#5b6b7d'; x.lineWidth=3; x.stroke();
+      x.strokeStyle='#cbd5e1'; x.lineWidth=2;
+      for(var ti=0;ti<=10;ti++){ var a=Math.PI*0.75+ti*(Math.PI*1.5/10); x.beginPath(); x.moveTo(Math.cos(a)*(r-7),Math.sin(a)*(r-7)); x.lineTo(Math.cos(a)*(r-2),Math.sin(a)*(r-2)); x.stroke(); }
+      x.save(); x.rotate(ang); x.beginPath(); x.moveTo(-6,0); x.lineTo(0,-(r-12)); x.lineTo(6,0); x.closePath(); x.fillStyle='#fbbf24'; x.fill(); x.restore();
+      x.beginPath(); x.arc(0,0,5,0,Math.PI*2); x.fillStyle='#e5e7eb'; x.fill();
+      x.fillStyle='#9db8d2'; x.font='bold 17px system-ui, sans-serif'; x.textAlign='center'; x.fillText(label,0,r+24);
+      x.fillStyle='#eaf4ff'; x.font='bold 21px ui-monospace, Menlo, monospace'; x.fillText(valText,0,r*0.52);
+      if(sub){ x.fillStyle='#7dd3fc'; x.font='15px ui-monospace, Menlo, monospace'; x.fillText(sub,0,-r*0.5); }
+      x.restore();
+    }
+    function drawPanel(){
+      var x=pCan.getContext('2d'), W=pCan.width, H=pCan.height, s=ckState;
+      x.fillStyle='#11161d'; x.fillRect(0,0,W,H);
+      x.strokeStyle='#2b3644'; x.lineWidth=4; x.strokeRect(4,4,W-8,H-8);
+      function clampN(v,a,b){ return Math.max(a,Math.min(b,v)); }
+      // AIRSPEED (0–600 kt over 270°)
+      drawGauge(x,105,105,72,'AIRSPEED', String(Math.round(s.spd)), -Math.PI*0.75 + clampN(s.spd,0,600)/600*Math.PI*1.5, 'KNOTS');
+      // ATTITUDE — horizon ball
+      (function(){
+        var cx=290, cy=105, r=72;
+        x.save(); x.translate(cx,cy);
+        x.beginPath(); x.arc(0,0,r,0,Math.PI*2); x.clip();
+        x.rotate(-s.bank*Math.PI/180);
+        var po=clampN(s.pitch,-25,25)*1.6;
+        x.fillStyle='#3a7bd5'; x.fillRect(-r-30,-r-30+po,(r+30)*2,r+30);
+        x.fillStyle='#8a5a2b'; x.fillRect(-r-30,po,(r+30)*2,r+30);
+        x.strokeStyle='#fff'; x.lineWidth=3; x.beginPath(); x.moveTo(-r-30,po); x.lineTo(r+30,po); x.stroke();
+        x.restore();
+        x.save(); x.translate(cx,cy);
+        x.beginPath(); x.arc(0,0,r,0,Math.PI*2); x.strokeStyle='#5b6b7d'; x.lineWidth=3; x.stroke();
+        x.strokeStyle='#fbbf24'; x.lineWidth=5; x.beginPath(); x.moveTo(-38,0); x.lineTo(-12,0); x.lineTo(0,10); x.lineTo(12,0); x.lineTo(38,0); x.stroke();
+        x.fillStyle='#9db8d2'; x.font='bold 17px system-ui, sans-serif'; x.textAlign='center'; x.fillText('ATTITUDE',0,r+24);
+        x.restore();
+      })();
+      // ALTIMETER (one rev = 1,000 ft needle + digital)
+      drawGauge(x,475,105,72,'ALTIMETER', (Math.round(s.alt)).toLocaleString('en-US'), -Math.PI*0.75 + ((s.alt%1000)/1000)*Math.PI*1.5, 'FEET');
+      // TURN COORDINATOR — ball by bank
+      (function(){
+        var cx=105, cy=300, r=62;
+        x.save(); x.translate(cx,cy);
+        x.beginPath(); x.arc(0,0,r,0,Math.PI*2); x.fillStyle='#0a0f16'; x.fill(); x.strokeStyle='#5b6b7d'; x.lineWidth=3; x.stroke();
+        x.save(); x.rotate(clampN(s.bank,-30,30)*Math.PI/180*1.4);
+        x.fillStyle='#e5e7eb'; x.fillRect(-30,-4,60,8);
+        x.restore();
+        x.fillStyle='#fbbf24'; x.beginPath(); x.arc(clampN(s.bank,-30,30)*0.8,26,7,0,Math.PI*2); x.fill();
+        x.fillStyle='#9db8d2'; x.font='bold 16px system-ui, sans-serif'; x.textAlign='center'; x.fillText('TURN',0,r+22);
+        x.restore();
+      })();
+      // HEADING
+      drawGauge(x,290,300,62,'HEADING', String(Math.round((s.hdg%360+360)%360)).padStart(3,'0')+'°', -s.hdg*Math.PI/180, 'MAG');
+      // VERTICAL SPEED (−2000..+2000 fpm)
+      drawGauge(x,475,300,62,'VERT SPEED', (s.vs>0?'+':'')+Math.round(s.vs), -Math.PI*0.75 + clampN((s.vs+2000)/4000,0,1)*Math.PI*1.5, 'FPM');
+      // MFD 1 — MOVING MAP with the storm cell
+      (function(){
+        var mx=590, my=28, mw=196, mh=180;
+        x.fillStyle='#04140a'; x.fillRect(mx,my,mw,mh); x.strokeStyle='#22c55e'; x.lineWidth=2; x.strokeRect(mx,my,mw,mh);
+        x.strokeStyle='rgba(34,197,94,0.4)'; x.beginPath(); x.arc(mx+mw/2,my+mh/2,34,0,Math.PI*2); x.stroke(); x.beginPath(); x.arc(mx+mw/2,my+mh/2,64,0,Math.PI*2); x.stroke();
+        x.strokeStyle='#4ade80'; x.lineWidth=3; x.beginPath(); x.moveTo(mx+30,my+mh-24); x.lineTo(mx+mw/2,my+mh/2); x.lineTo(mx+mw-42,my+44); x.stroke();
+        x.fillStyle='#eaf4ff'; x.beginPath(); x.moveTo(mx+mw/2,my+mh/2-10); x.lineTo(mx+mw/2+7,my+mh/2+8); x.lineTo(mx+mw/2-7,my+mh/2+8); x.closePath(); x.fill();
+        // weather radar return — green/yellow/red heart of the cell
+        var wx=mx+mw-52, wy=my+52;
+        x.fillStyle='#16a34a'; x.beginPath(); x.arc(wx,wy,24,0,Math.PI*2); x.fill();
+        x.fillStyle='#eab308'; x.beginPath(); x.arc(wx,wy,16,0,Math.PI*2); x.fill();
+        x.fillStyle='#dc2626'; x.beginPath(); x.arc(wx-2,wy-2,9,0,Math.PI*2); x.fill();
+        x.fillStyle='#4ade80'; x.font='bold 15px system-ui, sans-serif'; x.textAlign='left'; x.fillText('MAP · WX RADAR', mx+8, my+20);
+        x.font='13px ui-monospace, Menlo, monospace'; x.fillText('CELL 12 MI · TOPS 35,000', mx+8, my+mh-8);
+      })();
+      // MFD 2 — ENGINE
+      (function(){
+        var mx=590, my=228, mw=196, mh=180;
+        x.fillStyle='#0a0f16'; x.fillRect(mx,my,mw,mh); x.strokeStyle='#38bdf8'; x.lineWidth=2; x.strokeRect(mx,my,mw,mh);
+        x.fillStyle='#7dd3fc'; x.font='bold 15px system-ui, sans-serif'; x.textAlign='left'; x.fillText('ENGINE', mx+8, my+20);
+        x.fillStyle='#9db8d2'; x.font='14px ui-monospace, Menlo, monospace';
+        x.fillText('N1', mx+8, my+52); x.fillText('THR', mx+8, my+88); x.fillText('FUEL', mx+8, my+124);
+        function bar(bx,by,val,col){ x.fillStyle='#1f2937'; x.fillRect(bx,by,120,13); x.fillStyle=col; x.fillRect(bx,by,120*clampN(val,0,100)/100,13); }
+        bar(mx+52,my+40,s.n1,'#38bdf8'); bar(mx+52,my+76,s.thr,'#fbbf24'); bar(mx+52,my+112,s.fuel,'#34d399');
+        x.fillStyle='#eaf4ff'; x.font='bold 16px ui-monospace, Menlo, monospace';
+        x.fillText(Math.round(s.n1)+'%', mx+52, my+66); x.fillText(Math.round(s.thr)+'%', mx+52, my+102); x.fillText(Math.round(s.fuel)+'%', mx+52, my+138);
+        x.fillStyle='#9db8d2'; x.font='13px ui-monospace, Menlo, monospace'; x.fillText('EGT '+(560+Math.round(s.thr*2.4))+'°C · OIL OK', mx+8, my+162);
+      })();
+      // right stack — radio + warnings
+      (function(){
+        var mx=806, my=28, mw=190, mh=380;
+        x.fillStyle='#0d1420'; x.fillRect(mx,my,mw,mh); x.strokeStyle='#475569'; x.lineWidth=2; x.strokeRect(mx,my,mw,mh);
+        x.fillStyle='#fbbf24'; x.font='bold 16px system-ui, sans-serif'; x.textAlign='left'; x.fillText('RADIO — ATC', mx+10, my+26);
+        x.fillStyle='#eaf4ff'; x.font='16px ui-monospace, Menlo, monospace';
+        x.fillText('COM1 121.90 TWR', mx+10, my+58);
+        x.fillText('COM2 124.20 CTR', mx+10, my+84);
+        x.fillText('XPDR 1200 → A', mx+10, my+110);
+        x.fillStyle='#34d399'; x.font='bold 15px system-ui, sans-serif'; x.fillText('MASTER CAUTION: OFF', mx+10, my+150);
+        x.fillStyle='#9db8d2'; x.font='14px ui-monospace, Menlo, monospace';
+        x.fillText('GEAR: '+(s.alt<10? 'DOWN · 3 GREEN':'UP · IN TRANSIT SAFE'), mx+10, my+182);
+        x.fillText('FLAPS: '+(s.alt<10? 'FULL':'CLEAN'), mx+10, my+206);
+        x.fillText('CANOPY: LOCKED', mx+10, my+230);
+        x.fillText('EJECTION SEAT: ARMED', mx+10, my+254);
+        x.fillStyle='#a78bfa'; x.font='bold 15px system-ui, sans-serif'; x.fillText('PILOT: DESPINA', mx+10, my+300);
+        x.fillStyle='#9db8d2'; x.font='13px system-ui, sans-serif';
+        x.fillText('Resident at the controls —', mx+10, my+324);
+        x.fillText('she explains as she flies.', mx+10, my+344);
+      })();
+      pTex.needsUpdate=true;
+      // HUD symbology
+      var hx=hCan.getContext('2d'); hx.clearRect(0,0,512,384);
+      hx.strokeStyle='rgba(74,222,128,0.95)'; hx.fillStyle='rgba(74,222,128,0.95)'; hx.lineWidth=3;
+      hx.save(); hx.translate(256,192); hx.rotate(-s.bank*Math.PI/180);
+      var hpo=clampN(s.pitch,-25,25)*4;
+      hx.beginPath(); hx.moveTo(-150,hpo); hx.lineTo(-40,hpo); hx.moveTo(40,hpo); hx.lineTo(150,hpo); hx.stroke();
+      hx.restore();
+      hx.beginPath(); hx.arc(256,192,17,0,Math.PI*2); hx.stroke();
+      hx.beginPath(); hx.moveTo(239,192); hx.lineTo(222,192); hx.moveTo(273,192); hx.lineTo(290,192); hx.moveTo(256,209); hx.lineTo(256,222); hx.stroke();
+      hx.font='bold 26px ui-monospace, Menlo, monospace'; hx.textAlign='left';
+      hx.fillText(String(Math.round(s.spd)), 52, 200);
+      hx.textAlign='right'; hx.fillText((Math.round(s.alt)).toLocaleString('en-US'), 460, 200);
+      hx.font='bold 19px ui-monospace, Menlo, monospace'; hx.textAlign='center';
+      hx.fillText(String(Math.round((s.hdg%360+360)%360)).padStart(3,'0'), 256, 52);
+      hx.fillText(s.vs===0? '—' : (s.vs>0?'▲ ':'▼ ')+Math.abs(Math.round(s.vs)), 256, 348);
+      hTex.needsUpdate=true;
+    }
+    drawPanel();
+    g.userData.ck={ state:ckState, draw:drawPanel, outside:outside, terrain:terrain, runway:runwayGrp, clouds:cloudPuffs, cloudGrp:cloudGrp, storm:stormGrp, bolt:bolt, stick:stickGrp, thrGrp:thrGrp, glowL:glowL, glowR:glowR, glowMat:glowMat };
     g.position.y=1.95; return g;
   }
 
@@ -2333,9 +2654,9 @@
     g.position.y=1.95; return g;
   }
 
-  var holograms={ guitar:buildGuitar(), earth:buildEarth(), house:buildHouse(), lake:buildLake(), lucerne:buildLucerne(), queens:buildQueens(), rain:buildRain(), campfire:buildCampfire(), beneath:buildBeneath(), thoughtwalk:buildThoughtWalk(), jobwalk:buildJobWalk(), powerwalk:buildPowerWalk() };
-  var BASE_Y={ guitar:2.05, earth:2.15, house:2.0, lake:1.95, lucerne:1.95, queens:1.95, rain:1.9, campfire:1.9, beneath:1.95, thoughtwalk:1.95, jobwalk:1.95, powerwalk:1.95 };
-  var ORDER=['guitar','earth','house','lake','lucerne','queens','rain','campfire','beneath','thoughtwalk','jobwalk','powerwalk'];
+  var holograms={ guitar:buildGuitar(), earth:buildEarth(), house:buildHouse(), lake:buildLake(), lucerne:buildLucerne(), queens:buildQueens(), rain:buildRain(), campfire:buildCampfire(), beneath:buildBeneath(), thoughtwalk:buildThoughtWalk(), jobwalk:buildJobWalk(), powerwalk:buildPowerWalk(), cockpit:buildCockpit() };
+  var BASE_Y={ guitar:2.05, earth:2.15, house:2.0, lake:1.95, lucerne:1.95, queens:1.95, rain:1.9, campfire:1.9, beneath:1.95, thoughtwalk:1.95, jobwalk:1.95, powerwalk:1.95, cockpit:1.95 };
+  var ORDER=['guitar','earth','house','lake','lucerne','queens','rain','campfire','beneath','thoughtwalk','jobwalk','powerwalk','cockpit'];
 
   // ---------- participatory hotspots (press-gate + hit-test, WorldForge style) ----------
   var raycaster=new THREE.Raycaster();
@@ -2428,6 +2749,19 @@
   addHot(holograms.powerwalk, 2.0,0.92,-0.42, {title:"The black wire — hot, out to the load", label:"RECONSTRUCTION / TEACHING MODEL — the branch circuit’s hot conductor, modeled for teaching.", body:"The black conductor carries power OUT: panel, up the run, through the switch, to the bulb. In the teaching model the amber pulses ride it whenever the loop is closed — and they ride it as far as the switch even when the switch is open, because the feed stays live right up to the gap."});
   addHot(holograms.powerwalk, 1.68,0.98,-0.3, {title:"The white wire — neutral, the way back", label:"RECONSTRUCTION / TEACHING MODEL — the branch circuit’s neutral conductor, modeled for teaching.", body:"The white conductor is the way BACK: every amp that goes out on the black must come home on the white, through the panel and out the service neutral to the transformer, or the loop is not a loop. In the teaching model the pale pulses ride it — watch them whenever the circuit is closed. This is the wire the Resident’s circuit question asks about: power comes back on the white."});
   addHot(holograms.powerwalk, 2.0,-0.14,-0.52, {title:"The green wire — equipment ground, the safety path", label:"RECONSTRUCTION / TEACHING MODEL — the equipment grounding conductor, modeled for teaching.", body:"The green conductor carries nothing in normal times — it is not part of the working loop. Its whole job is the bad day: a fault touches metal, and the green wire gives that current a low-resistance road home — panel ground bus, ground rod, earth, back to the transformer — so the breaker trips fast and the case never waits at line voltage for a person. Show a ground fault and the green pulses run this wire."});
+  // ---------- markers for THE COCKPIT (Dec 26, 2026) — every instrument
+  // answers with what it measures and how a pilot reads it. ----------
+  addHot(holograms.cockpit, -0.62,0.32,-0.55, {title:"The airspeed indicator — how fast, through the air", label:"TEACHING MODEL — a standard pitot-static airspeed indicator, simplified. Not flight training.", body:"The needle reads speed through the air, in knots — not over the ground. A pilot lives by three numbers on it: rotation speed on takeoff (here, about 150 knots — below it the wing cannot hold you), cruise, and approach speed on landing, flown a margin above the stall. Watch it on the takeoff phase: nothing else on the panel matters until this needle wakes up."});
+  addHot(holograms.cockpit, 0,0.42,-0.55, {title:"The attitude indicator — the artificial horizon", label:"TEACHING MODEL — a standard vacuum/gyro attitude indicator, simplified. Not flight training.", body:"The most important gauge in cloud or darkness: a little horizon that stays true while your body lies to you. Blue over brown, and the fixed yellow symbol is the aircraft — the pilot flies the symbol against the horizon: nose above it and you climb, bank the symbol and the jet turns. In this cockpit it moves with every phase and every stick input you make — watch it when you bank."});
+  addHot(holograms.cockpit, 0.62,0.32,-0.55, {title:"The altimeter — how high, honestly measured", label:"TEACHING MODEL — a standard pressure altimeter, simplified. Not flight training.", body:"It does not measure height with a ruler — it reads air pressure and converts it, which is why pilots set the local pressure before flight and why ATC assigns flight levels (FL400 is 40,000 ft) above 18,000 ft. One full turn of the long needle is 1,000 feet. On the cruise phase it reads 40,000 — up where the air is thin, the jet is efficient, and nearly all weather is below you."});
+  addHot(holograms.cockpit, 0,0.05,-0.55, {title:"Heading indicator & vertical speed — where, and how fast up or down", label:"TEACHING MODEL — standard heading indicator and vertical speed indicator, simplified. Not flight training.", body:"Heading is the compass direction of the nose, in degrees — 180 is due south, the runway’s own number here. The vertical speed indicator answers the question passengers feel in their ears: feet per minute, up or down. ATC instructions are spoken in exactly these two languages: “turn left heading two-four-five, descend and maintain three thousand.” Now you speak it too."});
+  addHot(holograms.cockpit, 0,0.95,-0.85, {title:"The HUD — head-up display", label:"TEACHING MODEL — fighter-style head-up display symbology, simplified. Not flight training.", body:"A fighter pilot cannot look down at the panel in a fight or on final approach — so the essentials are projected on glass in the line of sight: speed on the left, altitude on the right, heading across the top, and the flight-path marker showing where the jet is actually going (not just where the nose points). Everything on the HUD is also on the panel below — the HUD is about where your eyes are, not new information."});
+  addHot(holograms.cockpit, -0.8,-0.1,-0.3, {title:"The throttle — your left hand is the speed", label:"TEACHING MODEL — a fighter throttle quadrant, simplified. Not flight training.", body:"One lever, the whole engine. Forward is more: spool up on the runway, military power for the climb, a high cruise setting at altitude, and small, constant corrections on approach — landing is flown on the throttle as much as the stick. In this cockpit the lever moves when the phase changes and when you take the controls and work Throttle + / − yourself."});
+  addHot(holograms.cockpit, 0,-0.35,-0.1, {title:"The stick — pitch and roll, nothing more, everything more", label:"TEACHING MODEL — a fighter center stick, simplified. Not flight training.", body:"Back is nose up, forward is nose down, sideways is bank — and bank is what actually turns the aircraft: you do not steer a plane like a car. Small inputs, then wait and watch the attitude indicator answer. The red button is the one thing this teaching cockpit will never ask you to touch. When you take the controls below, the stick moves with your presses — gently, the way Despina keeps telling you."});
+  addHot(holograms.cockpit, 0.72,0.32,-0.55, {title:"The moving map & weather radar — seeing the storm before it sees you", label:"TEACHING MODEL — a simplified multifunction display: moving map with a weather-radar overlay. Not flight training.", body:"Green is rain you can fly through, yellow is caution, red is a cell’s violent heart — and the rule is absolute: never enter the red. At 40,000 feet most weather is below you; what still reaches up gets a wide, early deviation, arranged with ATC on the radio. In the cruise and weather phases, watch the cell sit off the right wing while the route bends around it."});
+  addHot(holograms.cockpit, 0,0.35,0.6, {title:"Despina — the Resident, at the controls", label:"REPRESENTATION — the pilot figure is the chamber’s Resident (Despina, her recorded voice’s owner) shown at the controls of the teaching cockpit. She is Amazing’s scripted agent, not a real pilot and not a depiction of a real person.", body:"She flies the profile the way she teaches the Power Walk: one phase at a time, explaining before and during every move, on her set lines and the system voice exactly as everywhere in this room. Her right hand is on the stick, her left on the throttle. When you take the controls, she does not leave — she becomes your instructor on the intercom, which is the honest shape of every first flying lesson ever given."});
+  addHot(holograms.cockpit, 2.45,0.6,-1.5, {title:"The storm cell — the weather itself", label:"SIMULATED — an original model of a towering cumulonimbus: anvil top, rain shaft, lightning in its heart. No real storm is claimed.", body:"A mature thunderstorm is a engine of rising air that can tear at an aircraft — which is why the whole of aviation’s weather craft is one sentence: go around it, early and wide. This one tops out near 35,000 feet. At your 40,000-foot cruise you are above its anvil, and still you deviate — watch the weather phase, and listen to how politely it is arranged on the radio."});
+  addHot(holograms.cockpit, 0,-1.5,-1.0, {title:"The runway — where every mystery starts and ends", label:"SIMULATED — an original model home field: runway, tower and hangar. No real airport is claimed.", body:"Every flight in this room begins and ends on this strip: 180 degrees, into the wind, with the tower watching. The numbers at its end are its heading in tens of degrees — 18 means 180°, due south. When you are next a passenger and the aircraft lines up and pauses, you will know what that pause is: the crew running the last checks, waiting on one sentence from the tower — cleared for takeoff."});
   // next-scene beacon (works in VR by gaze + trigger)
   var beacon=new THREE.Mesh(new THREE.OctahedronGeometry(0.17), new THREE.MeshBasicMaterial({color:0x22d3ee}));
   beacon.position.set(3.4,2.7,0.9); beacon.userData.isBeacon=true; scene.add(beacon);
@@ -2752,9 +3086,9 @@
       dynSceneControls.forEach(function(rec){
         var txt=null, on=false;
         if(rec.kind==='sound'){
-          on = current==='queens'? !!guideSpeaking : !!ambNodes;
+          on = current==='queens'? !!guideSpeaking : (!!ambNodes || (current==='powerwalk' && typeof psychoOn!=='undefined' && psychoOn) || (current==='cockpit' && typeof ckSndOn!=='undefined' && ckSndOn));
           txt = current==='queens'? (guideSpeaking? 'GUIDE — TAP TO STOP' : '🔊 GUIDE — TAP TO HEAR')
-            : (ambNodes? '🔊 SCENE SOUND — ON' : '🔊 SCENE SOUND — OFF');
+            : ((ambNodes || (current==='powerwalk' && typeof psychoOn!=='undefined' && psychoOn) || (current==='cockpit' && typeof ckSndOn!=='undefined' && ckSndOn))? '🔊 SCENE SOUND — ON' : '🔊 SCENE SOUND — OFF');
         }
         else if(rec.kind==='voldown'){ txt='VOL −'; }
         else if(rec.kind==='volup'){ txt='VOL + · '+Math.round(masterVol*100)+'%'; }
@@ -3247,6 +3581,179 @@
     if(ld) ld.addEventListener('click', function(){ pwCycleLoad('the Power Walk panel below the scene'); });
     pwRender(null);
   })();
+  // (vi-g) THE COCKPIT — DESPINA FLIES (Dec 26, 2026). Godfrey's ask:
+  // a REAL cockpit, the Resident flying it, explaining as she goes —
+  // instruments learned in place, the radio in your ear, weather worked
+  // around at 40,000 feet — and then, when he's ready, the controls
+  // handed over. Same discipline as every engine in this room: state
+  // changes ONLY on an explicit press (page panel, in-scene control,
+  // guide/Resident command). The animation loop only moves the world
+  // (clouds drift, lightning flickers, the runway rolls on takeoff).
+  // Six phases, one press each; Take the Controls switches the SAME
+  // state to the visitor's own throttle/stick presses, with Despina
+  // coaching on the panel. A teaching model throughout — the INFO
+  // label and every marker say so, and nothing here is flight training.
+  var FLIGHT_PHASES=[
+    {t:'1 · On the runway — checks complete, waiting on one sentence', focus:'airspeed indicator',
+     b:'Lined up on runway 18 — 180 degrees, due south, into the wind — at the pause every passenger knows and few understand. This pause is the last checklist: flight controls free, instruments set, transponder on, takeoff brief spoken aloud — what we will do if anything goes wrong, decided on the ground where decisions are cheap. Despina’s right hand is on the stick, her left on the throttle, and nothing moves until the tower speaks.',
+     d:'We are holding short of nothing now — we are ON the runway, checks complete, and the jet is a held breath. Watch the airspeed indicator: it reads zero, and it is the only honest zero we will see all flight. Everything is set — the next thing that happens in this cockpit happens because the tower says one sentence. Listen for it on the radio.',
+     atc:'TOWER: “WorldForge Seven, wind one-eight-zero at eight, runway one-eight — cleared for takeoff.”\nDESPINA: “Cleared for takeoff, runway one-eight, WorldForge Seven.”\nThat readback is not politeness — it is proof the clearance was heard by the right aircraft, for the right runway. A wrong readback gets corrected before anyone moves.',
+     st:{alt:0, spd:0, hdg:180, vs:0, thr:4, pitch:0, bank:0, fuel:96, n1:24}},
+    {t:'2 · Takeoff — the roll, the callouts, rotation', focus:'airspeed indicator',
+     b:'Throttles to full, and the runway starts to move. The callouts you hear from the cockpit door on a real flight are these: airspeed alive, eighty knots (a cross-check that both pilots’ instruments agree), then V1 — the speed past which you are going flying no matter what — then “rotate”: the nose comes up to about thirteen degrees, the runway falls away, and the gear comes up. The mystery version of this moment is noise and push; the real version is three numbers and a sentence each.',
+     d:'Power is full — feel the push in your back. I am steering with my feet on the rudder pedals, keeping the nosewheel on the centerline, and my eyes are mostly OUTSIDE, flicking to the airspeed. Eighty knots… V1… rotate. There — nose up thirteen degrees, we are flying, gear up. Notice what I did NOT do: I never yanked. The stick asked, the wing answered.',
+     atc:'TOWER: “WorldForge Seven, contact Departure, one-two-four point two. Good flight.”\nDESPINA: “Departure, one-two-four point two, WorldForge Seven — thank you.”\nDEPARTURE: “WorldForge Seven, radar contact, climb and maintain one-seven thousand.”\nThe handoff happens seconds after liftoff: the tower’s job ends at the airport’s edge, and Departure — radar, bigger picture — takes the climb.',
+     st:{alt:850, spd:168, hdg:180, vs:1900, thr:100, pitch:13, bank:0, fuel:94, n1:100}},
+    {t:'3 · The climb — trading speed for sky', focus:'attitude indicator',
+     b:'A climb is an exchange: engine power becomes altitude, and the art is the rate. Too steep and speed bleeds off; too shallow and you waste the sky. Watch the vertical speed indicator hold its number and the altimeter unwind — one needle-turn is a thousand feet. The turn onto course is a bank, not a steer: the heading changes because the lift tilts. At 18,000 feet the altimeter setting changes to standard and altitudes become flight levels — the whole sky shares one pressure setting, so everyone’s numbers agree.',
+     d:'We are climbing through seventeen thousand, and I have rolled us gently left onto heading two-zero-five — see the attitude indicator: that bank angle is the entire turn, nothing else moves us. Passing eighteen thousand I set the altimeter to standard — two-nine point nine-two — and from here up, we are at a flight level, and so is everyone else up here. That shared fiction is what keeps the sky honest.',
+     atc:'CENTER: “WorldForge Seven, climb and maintain flight level three-five-zero.”\nDESPINA: “Climb and maintain flight level three-five-zero, WorldForge Seven.”\nDeparture hands you to Center — the en-route controllers whose sectors cross whole states. From here to descent, one voice at a time hands you to the next, and you are never, at any second, not being watched on a screen.',
+     st:{alt:17500, spd:330, hdg:205, vs:1400, thr:88, pitch:9, bank:12, fuel:88, n1:92}},
+    {t:'4 · Cruise at 40,000 feet — above the weather', focus:'altimeter',
+     b:'Flight level 400: forty thousand feet. The air up here is thin and cold — minus fifty-six outside the canopy — and that thinness is the point: less drag, less fuel, and nearly all weather left below. This is the quietest part of any flight and the busiest part of the planning: fuel checked against the plan, the next sector’s weather read ahead, the destination’s conditions watched as they develop. Passengers feel calm; the cockpit is doing arithmetic. Look down: the cloud deck is a floor now, and only the tallest storms still reach toward you.',
+     d:'Level at forty thousand, and the jet settles — throttles back to cruise, the nose down to three degrees, the vertical speed at zero. This is where an airliner spends its life, and now you know why: we are above the weather, above the drag, sipping fuel. My work up here is not the stick — it is the plan. Fuel against the flight plan, weather at the destination, and that cell building off our right wing. Which brings us to the next phase — watch what we do about it, and how early we do it.',
+     atc:'CENTER: “WorldForge Seven, weather ahead at your one o’clock, tops three-five-zero — advise intentions.”\nDESPINA: “WorldForge Seven will request a deviation in about two minutes — we are watching it build.”\nGood controllers warn you before you must ask. Nothing about weather in aviation is improvised at the last moment if it can possibly be arranged early — and it almost always can.',
+     st:{alt:40000, spd:485, hdg:228, vs:0, thr:76, pitch:3, bank:0, fuel:79, n1:84}},
+    {t:'5 · Weather & ATC — the deviation, arranged politely', focus:'weather radar',
+     b:'The cell tops out near 35,000 feet — below your altitude, and still you go around it: tops are where the turbulence and hail live, thrown upward out of the storm. The deviation is a negotiation, not a swerve: request on the radio, a new heading assigned, a wide gentle bank around the cell’s upwind side, and a report when clear. Twenty miles of extra sky costs four minutes and a little fuel. That trade — time and fuel for a wide berth — is the whole of weather flying, and it is made calmly, early, in full sentences.',
+     d:'There it is — off the right wing, anvil spreading, lightning in its heart. We do not fly through that, and we do not fly over its top either. I am asking Center for twenty degrees left, early, while it is still a conversation and not a problem. Feel the bank — eighteen degrees, no more — and watch the heading roll toward two-six-two. The passengers will feel a gentle lean and never know there was weather at all. That is the job done right: boring, on purpose.',
+     atc:'DESPINA: “Center, WorldForge Seven requests twenty degrees left for weather.”\nCENTER: “WorldForge Seven, deviation approved, turn left heading two-six-two. Report clear of weather.”\nDESPINA: “Left two-six-two, will report clear, WorldForge Seven.”\n…\nDESPINA: “Center, WorldForge Seven is clear of weather, requesting direct to destination when able.”\nAsk early, turn wide, report clear. Three short transmissions — that is the entire sound of an aircraft going around a storm.',
+     st:{alt:40000, spd:462, hdg:262, vs:0, thr:74, pitch:3, bank:18, fuel:74, n1:82}},
+    {t:'6 · Descent, approach & landing — the long way down, flown early', focus:'airspeed indicator',
+     b:'Descent is planned backwards from the runway: to arrive at the gate of the approach at 2,500 feet and 180 knots, the jet starts down more than a hundred miles out, throttles near idle, nose lowered just enough — a long, quiet glide. Approach clears you lower in steps; the gear comes down, the flaps unfold the wing into its slow shape, and the last thousand feet are flown on the throttle as much as the stick, at a speed held within a knot or two. Over the threshold at fifty feet, the nose rises a whisper — the flare — and the wheels meet the runway the way a sentence ends: firmly, and on the point.',
+     d:'We started down a hundred miles ago — that is the secret passengers never see: the descent is not an event, it is a plan unwinding. Gear down, three green. Flaps full. Speed is one-three-five and I am flying it with the throttle, the stick only placing the nose. There is the runway, exactly where the whole flight was aimed. Fifty feet… flare… and — there. We are down, and rolling, and the tower is already handing us to Ground for the taxi in. You have now seen every single thing the crew up front did, and why. Whenever you are ready, the seat is yours — press Take the Controls, on any phase, and fly it with me talking you through.',
+     atc:'APPROACH: “WorldForge Seven, descend and maintain two thousand five hundred, expect runway one-eight.”\nTOWER: “WorldForge Seven, wind one-eight-zero at six, runway one-eight — cleared to land.”\nDESPINA: “Cleared to land, one-eight, WorldForge Seven.”\nGROUND: “WorldForge Seven, taxi to parking via Alpha, good day.”\nThe last clearance of the flight is the mirror of the first: the same tower, the same runway number, the loop closed.',
+     st:{alt:0, spd:62, hdg:180, vs:0, thr:12, pitch:2, bank:0, fuel:63, n1:26}}
+  ];
+  var flightPhaseIdx=0, flightYours=false;
+  var flightControlGroups=[]; var flightNextDyn=null;
+  function flightCk(){ var g=holograms.cockpit; return g && g.userData.ck; }
+  function flightFmt(n){ return Math.round(n).toLocaleString('en-US'); }
+  function renderFlight(source){
+    var ck=flightCk(); if(!ck) return;
+    var s=ck.state, ph=FLIGHT_PHASES[flightPhaseIdx];
+    // 3D answers: stick, throttle, world position, engine glow
+    if(ck.stick){ ck.stick.rotation.x = s.pitch*0.022; ck.stick.rotation.z = -s.bank*0.016; }
+    if(ck.thrGrp) ck.thrGrp.position.z = 0.02 - (s.thr/100)*0.32;
+    var altFrac=Math.max(0, Math.min(1, s.alt/40000));
+    if(ck.terrain) ck.terrain.position.y = -1.78 - altFrac*1.15;
+    if(ck.runway) ck.runway.position.y = -1.76 - altFrac*1.15;
+    if(ck.cloudGrp) ck.cloudGrp.position.y = -altFrac*0.85;
+    if(ck.storm) ck.storm.position.y = -0.55 - altFrac*0.45;
+    if(ck.glowMat) ck.glowMat.opacity = 0.12 + (s.thr/100)*0.55;
+    if(ck.glowL){ var gs=0.5+(s.thr/100)*0.9; ck.glowL.scale.set(1,1,gs); ck.glowR.scale.set(1,1,gs); }
+    ck.draw();
+    // page panel
+    var m=document.getElementById('flightPhaseMeta'), t=document.getElementById('flightPhaseTitle'), b=document.getElementById('flightPhaseBody');
+    if(m) m.textContent='Phase '+(flightPhaseIdx+1)+' of '+FLIGHT_PHASES.length+' · '+(flightYours? 'YOU have the controls — Despina is coaching' : 'Despina has the controls');
+    if(t) t.textContent=ph.t;
+    if(b) b.textContent= flightYours? ph.b+' — but right now the jet is yours: work the controls below, gently, and watch the gauges answer.' : ph.b;
+    var dt2=document.getElementById('flightDespinaText'); if(dt2 && !flightYours) dt2.textContent=ph.d;
+    var atcEl=document.getElementById('flightAtc'); if(atcEl) atcEl.textContent='📻 ON THE RADIO — PHASE '+(flightPhaseIdx+1)+'\n'+ph.atc;
+    var ga=document.getElementById('fgAlt'), gs2=document.getElementById('fgSpd'), gh=document.getElementById('fgHdg'), gv=document.getElementById('fgVs'), gt=document.getElementById('fgThr');
+    var gatt=document.getElementById('fgAtt');
+    if(gatt) gatt.textContent=(s.pitch>1? Math.round(s.pitch)+'° up' : s.pitch<-1? Math.round(-s.pitch)+'° down' : 'Level')+(s.bank===0? ' · wings level' : ' · '+Math.abs(Math.round(s.bank))+'° '+(s.bank>0?'right':'left'));
+    if(ga) ga.textContent=flightFmt(s.alt)+' ft';
+    if(gs2) gs2.textContent=Math.round(s.spd)+' kt';
+    if(gh) gh.textContent=String(Math.round((s.hdg%360+360)%360)).padStart(3,'0')+'°';
+    if(gv) gv.textContent=(s.vs>0?'+':s.vs<0?'−':'')+flightFmt(Math.abs(s.vs))+' fpm';
+    if(gt) gt.textContent= s.thr<=5? 'Idle' : Math.round(s.thr)+'%';
+    var bk=document.getElementById('flightBackBtn'), nx=document.getElementById('flightNextBtn');
+    if(bk) bk.disabled = flightPhaseIdx===0;
+    if(nx) nx.textContent = flightPhaseIdx===FLIGHT_PHASES.length-1? 'Fly the profile again ⟲' : 'Next phase ›';
+    var yb=document.getElementById('flightYoursBtn');
+    if(yb){ yb.setAttribute('aria-pressed', flightYours?'true':'false'); yb.textContent = flightYours? '✋ Despina, you have the controls' : '🕹 Take the controls — my turn to fly'; }
+    var ybox=document.getElementById('flightYoursBox'); if(ybox) ybox.style.display = flightYours? 'block':'none';
+    if(flightNextDyn) flightNextDyn.setText(flightPhaseIdx===FLIGHT_PHASES.length-1? 'FLIGHT — FLY IT AGAIN' : 'FLIGHT — NEXT PHASE');
+    if(source) updateAgentReport();
+  }
+  function flightSetPhase(i, source){
+    flightPhaseIdx=Math.max(0, Math.min(FLIGHT_PHASES.length-1, i));
+    var ck=flightCk(); if(!ck) return;
+    if(!flightYours){ var st=FLIGHT_PHASES[flightPhaseIdx].st; Object.keys(st).forEach(function(k){ ck.state[k]=st[k]; }); }
+    renderFlight(source);
+    if(typeof ckTeachCue==='function') ckTeachCue(); // v51 — ear leads: this phase's doorway instrument cues from its own place on the panel; its marker lights a beat later
+    if(source) logEvent('ok','The Cockpit — phase '+(flightPhaseIdx+1)+' of '+FLIGHT_PHASES.length+': '+FLIGHT_PHASES[flightPhaseIdx].t.replace(/^[0-9] · /,'')+' ('+source+'). '+(flightYours? 'You hold the controls; the phase’s story waits while you fly.' : 'Despina is flying and explaining; the panel, the HUD and the world outside the canopy all show this phase.')+' A teaching model — not flight training.');
+  }
+  function advanceFlightPhase(source){
+    if(flightPhaseIdx>=FLIGHT_PHASES.length-1){ flightSetPhase(0, source||'The Cockpit — fly the profile again'); return; }
+    flightSetPhase(flightPhaseIdx+1, source||'The Cockpit');
+  }
+  function flightCoach(t){ var dt2=document.getElementById('flightDespinaText'); if(dt2) dt2.textContent=t; }
+  function flightToggleYours(source){
+    flightYours=!flightYours;
+    var ck=flightCk();
+    if(flightYours){
+      flightCoach('The controls are yours, Godfrey — I am right here on the intercom, and I will talk every move with you. Small inputs: a little throttle, a whisper of stick, then WAIT and watch the attitude indicator answer. Nothing you do here can bend anything — this is what the cockpit is for. Fly.');
+      logEvent('ok','The Cockpit — YOU took the controls ('+(source||'a press')+'). Despina handed over from phase '+(flightPhaseIdx+1)+' and stays on the intercom as instructor. Throttle and stick presses now move the jet — gauges, HUD and the world outside all answer. A teaching model: the handover is real inside the model, and the model is honest that it is one.');
+    } else {
+      if(ck){ var st=FLIGHT_PHASES[flightPhaseIdx].st; Object.keys(st).forEach(function(k){ ck.state[k]=st[k]; }); }
+      flightCoach(FLIGHT_PHASES[flightPhaseIdx].d);
+      logEvent('ok','The Cockpit — Despina has the controls again ('+(source||'a press')+'). The jet is back on the phase’s numbers, smooth as if your hands never left hers — the instructor’s oldest courtesy.');
+    }
+    renderFlight(source);
+    updateAgentReport();
+  }
+  function flightInput(kind, source){
+    var ck=flightCk(); if(!ck || !flightYours) return;
+    var s=ck.state;
+    function cl(v,a,b){ return Math.max(a, Math.min(b, v)); }
+    if(kind==='thrUp'){ s.thr=cl(s.thr+8,0,100); s.spd=cl(s.spd+16,0,550); s.n1=cl(s.n1+6,20,104); flightCoach(s.spd>150? 'Good — power in, and she answers. Watch the speed build; when you like the climb, ease the nose up a touch and let the wing do the lifting.' : 'Power coming in — hear the spool rise. On the ground this is taxi and takeoff; in the air it is speed first, then climb. Gentle, just like that.'); }
+    else if(kind==='thrDown'){ s.thr=cl(s.thr-8,0,100); s.spd=cl(s.spd-16,0,550); s.n1=cl(s.n1-6,20,104); flightCoach('Power back — and see how she settles rather than drops. Flight is not held up by the engine alone; the wing is flying, the throttle only argues about how fast. Smooth hands, Godfrey.'); }
+    else if(kind==='pitchUp'){ s.pitch=cl(s.pitch+3,-12,18); flightCoach(s.pitch>12? 'That is a lot of nose — ease a breath forward. Too much climb trades away your speed, and the wing needs its speed. Small inputs, then wait.' : 'Nose up, gently — there. Watch the attitude indicator: the little wings sit above the horizon now, and the altimeter has begun to climb. That feeling in your stomach on a real takeoff? This, exactly this.'); }
+    else if(kind==='pitchDown'){ s.pitch=cl(s.pitch-3,-12,18); flightCoach('Nose down a touch — and the speed will build as the altitude pays for it. Everything in this cockpit is a trade, Godfrey: height for speed, speed for height. You are learning the exchange rate.'); }
+    else if(kind==='bankLeft'){ s.bank=cl(s.bank-15,-35,35); s.hdg=(s.hdg-12+360)%360; flightCoach('Banking left — and THAT is the turn: not steering, banking. The lift tilts, the jet follows it around. Watch the heading roll. When you want straight, bank right back to level.'); }
+    else if(kind==='bankRight'){ s.bank=cl(s.bank+15,-35,35); s.hdg=(s.hdg+12)%360; flightCoach('Right bank, smooth as you like. Fifteen, twenty degrees is all a passenger aircraft ever uses — the drama is in your inner ear, not the angle. Level her when the heading pleases you.'); }
+    // settle the derived numbers the way the wing would
+    if(s.alt>0 || s.spd>140){
+      s.vs = Math.round(s.pitch*115 + (s.thr-62)*6);
+      s.alt = Math.max(0, s.alt + s.vs/10);
+      if(s.alt===0) s.vs=0;
+    } else { s.vs=0; }
+    renderFlight(source);
+    logEvent('tap','The Cockpit — your input: '+kind+' ('+(source||'a press')+'). Now: '+flightFmt(s.alt)+' ft · '+Math.round(s.spd)+' kt · heading '+String(Math.round(s.hdg)).padStart(3,'0')+' · throttle '+Math.round(s.thr)+'%. Despina is coaching on the panel.');
+  }
+  function refreshFlightControl(){
+    if(flightNextDyn) flightNextDyn.setText(flightPhaseIdx===FLIGHT_PHASES.length-1? 'FLIGHT — FLY IT AGAIN' : 'FLIGHT — NEXT PHASE');
+    flightControlGroups.forEach(function(gr){ gr.visible = (current==='cockpit') && controlsSummoned; });
+  }
+  function makeFlightControl(cfg){
+    var grp=new THREE.Group();
+    var disc=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.17,0.05,24), new THREE.MeshBasicMaterial({color:cfg.color}));
+    disc.rotation.x=Math.PI/2; disc.position.y=0.16; grp.add(disc);
+    var ringM=new THREE.Mesh(new THREE.TorusGeometry(0.225,0.022,10,40), new THREE.MeshBasicMaterial({color:cfg.ring, transparent:true, opacity:0.95}));
+    ringM.position.y=0.16; grp.add(ringM);
+    var lab, dynObj=null;
+    if(cfg.dyn){ dynObj=makeDynamicLabel(cfg.w, 0.36); lab=dynObj.mesh; }
+    else { lab=makeLabelPlane(cfg.text, cfg.w, 0.36, cfg.bg, cfg.fg); }
+    lab.material.depthTest=false; lab.renderOrder=7; lab.position.y=-0.26; grp.add(lab);
+    grp.position.set(cfg.x, cfg.y, cfg.z);
+    var data={action:cfg.action, label:cfg.label, dwellMs:2000, glow:ringM, flightOnly:true};
+    registerControl(grp, data, [disc, lab]);
+    if(dynObj) flightNextDyn=dynObj;
+    flightControlGroups.push(grp);
+    billboards.push(grp);
+    grp.visible=false;
+    return grp;
+  }
+  makeFlightControl({action:'flight-next', dyn:true, label:'The Cockpit — next phase of the flight (one phase at a time; Despina flies and explains)', x:-3.05, y:1.66, z:1.85, w:1.5, color:0x0369a1, ring:0x38bdf8});
+  makeFlightControl({action:'flight-start', text:'⌂ BACK TO RUNWAY', label:'The Cockpit — back to Phase 1: on the runway, checks complete', x:-3.05, y:1.0, z:1.85, w:1.5, color:0x0e7490, ring:0x22d3ee, bg:'rgba(6,24,42,0.92)', fg:'#a5f3fc'});
+  refreshFlightControl();
+  (function(){
+    var nx=document.getElementById('flightNextBtn'), bk=document.getElementById('flightBackBtn'), at=document.getElementById('flightAtcBtn'), yb=document.getElementById('flightYoursBtn');
+    if(nx) nx.addEventListener('click', function(){ advanceFlightPhase('the Cockpit panel below the scene'); if(guideAwake) guideSay('Phase '+(flightPhaseIdx+1)+' of '+FLIGHT_PHASES.length+' — '+FLIGHT_PHASES[flightPhaseIdx].t.replace(/^[0-9] · /,'')+'. '+FLIGHT_PHASES[flightPhaseIdx].d); });
+    if(bk) bk.addEventListener('click', function(){ flightSetPhase(flightPhaseIdx-1, 'the Cockpit panel below the scene'); });
+    if(at) at.addEventListener('click', function(){ var ph=FLIGHT_PHASES[flightPhaseIdx]; if(typeof ckRadioCall==='function') ckRadioCall(); guideSay('On the radio, phase '+(flightPhaseIdx+1)+' — '+ph.atc.replace(/\n/g,' ')); logEvent('tap','The Cockpit — the radio exchange for phase '+(flightPhaseIdx+1)+' was read aloud by the Resident and stands written on the Cockpit panel. Real phraseology, simplified — the readback is the proof of hearing, in the air as in this room.'); });
+    if(yb) yb.addEventListener('click', function(){ flightToggleYours('the Cockpit panel below the scene'); if(flightYours) guideSay('You have the controls, Godfrey. Small inputs, then wait and watch her answer — I am on the intercom, and I am not going anywhere.'); });
+    var tu=document.getElementById('flightThrUpBtn'), td=document.getElementById('flightThrDownBtn'), pu=document.getElementById('flightPitchUpBtn'), pd=document.getElementById('flightPitchDownBtn'), bl=document.getElementById('flightBankLeftBtn'), br=document.getElementById('flightBankRightBtn');
+    if(tu) tu.addEventListener('click', function(){ flightInput('thrUp','the Cockpit panel — your throttle'); });
+    if(td) td.addEventListener('click', function(){ flightInput('thrDown','the Cockpit panel — your throttle'); });
+    if(pu) pu.addEventListener('click', function(){ flightInput('pitchUp','the Cockpit panel — your stick'); });
+    if(pd) pd.addEventListener('click', function(){ flightInput('pitchDown','the Cockpit panel — your stick'); });
+    if(bl) bl.addEventListener('click', function(){ flightInput('bankLeft','the Cockpit panel — your stick'); });
+    if(br) br.addEventListener('click', function(){ flightInput('bankRight','the Cockpit panel — your stick'); });
+    renderFlight(null);
+  })();
   // (vi-f) THE RESIDENT TEACHES THE POWER WALK (v48) — doorway questions,
   // the calculation layer, and the study sheet. Godfrey authorized the
   // teaching layer on Dec 26: the walk first teaches the PATH (v47), now
@@ -3442,6 +3949,7 @@
     pwTeachRender();
     pwTeachSetFeedback(st.id==='vd'? 'Answer with the wire-size buttons below, or type the size to the Resident.' : 'Tap the element itself in the scene to answer — its glowing marker, or its name in the points of interest below the scene.');
     guideSay('Station '+(pwTeachIdx+1)+' of '+PW_TEACH.length+' — '+st.title+'. '+st.q+(st.calc? ' While we stand at the panel, we build a load calculation together: press Next calculation step on the panel under the scene, or say “next calculation step”, and watch the numbers grow in the air beside the panel. The doorway question waits for your tap meanwhile.' : ''));
+    if(typeof psychoTeachCue==='function') psychoTeachCue(); // v50 — ear leads: the station's soft cue sounds from its own place now; its marker lights a beat later
   }
   function pwTeachAdvance(){
     pwTeachIdx++;
@@ -3837,7 +4345,7 @@
       if(d && d.guideBeacon){ g.visible=true; return; } // the GUIDE beacon never hides either — it is the guide's door, like HOME is safety's
       if(d && d.residentBeacon){ g.visible=true; return; } // the RESIDENT beacon never hides either — the Resident is present in the room at all times, like HOME
       if(g.userData && g.userData.guideOwned) return; // the guide's SCENES pedestals + header: refreshGuideVisibility owns them — they ride the guide's awake state, never the Controls summon and never a fade timer
-      if(d && (d.beneathOnly || d.onlyScene || d.walkOnly || d.jobOnly || d.powerOnly || d.vrOnly || d.guideOnly)) return; // scene-gated (or VR-only, like the MORE chip): their refresh functions own them (and now include the summoned state)
+      if(d && (d.beneathOnly || d.onlyScene || d.walkOnly || d.jobOnly || d.powerOnly || d.flightOnly || d.vrOnly || d.guideOnly)) return; // scene-gated (or VR-only, like the MORE chip): their refresh functions own them (and now include the summoned state)
       g.visible=controlsSummoned;
     });
     if(beacon){ beacon.visible=controlsSummoned; beaconRing.visible=controlsSummoned; }
@@ -3852,6 +4360,7 @@
     if(typeof refreshWalkControl==='function') refreshWalkControl();
     if(typeof refreshJobControl==='function') refreshJobControl();
     if(typeof refreshPowerControl==='function') refreshPowerControl();
+    if(typeof refreshFlightControl==='function') refreshFlightControl();
     refreshVrMoreChip();
   }
   function setControlsSummoned(on, source){
@@ -3945,9 +4454,10 @@
     beneath:'Beneath the Lake — published USGS and DWR science under Lucerne Dry Lake: the layers, the depth ruler, and the fall of the water table. Say “descend” and I’ll take you down a stop.',
     thoughtwalk:'Thought Vision — The Walk — six stages, one idea at a time, and nothing advances without your press. Say “next step” to walk on.',
     jobwalk:'The Job Walk — James Finish — an imagined rehearsal of a future day, honestly labeled: your workshop, your bench, and the finish in five stations. Say “next station” and I’ll walk the route with you.',
-    powerwalk:'The Power Walk — Pole to Bulb — the whole journey of power as one moving hologram: transformer, service drop, meter, panel, the circuit out and back, the switch, the ground path and the GFCI, with the current flowing as pulses of light. The flow is a teaching model and says so on its own marker — real current is invisible; the pulses show direction and relative load. Say “flip the switch”, “trip the breaker” or “show the ground fault” and I’ll work it with you. And say “teach me” here, and I’ll teach the walk itself: one doorway question at each station, answered by tapping the element itself — at the panel we build a load calculation together, and on the long run I’ll ask you what wire size fixes the voltage drop. Your answers become a study sheet in my Debrief.'
+    powerwalk:'The Power Walk — Pole to Bulb — the whole journey of power as one moving hologram: transformer, service drop, meter, panel, the circuit out and back, the switch, the ground path and the GFCI, with the current flowing as pulses of light. The flow is a teaching model and says so on its own marker — real current is invisible; the pulses show direction and relative load. Say “flip the switch”, “trip the breaker” or “show the ground fault” and I’ll work it with you. And say “teach me” here, and I’ll teach the walk itself: one doorway question at each station, answered by tapping the element itself — at the panel we build a load calculation together, and on the long run I’ll ask you what wire size fixes the voltage drop. Your answers become a study sheet in my Debrief.',
+    cockpit:'The Cockpit — Despina Flies — a fighter cockpit built around you, and I am in the pilot’s seat. I fly six phases and explain every one: the runway checks and the tower’s clearance, takeoff, the climb, cruise at 40,000 feet above the weather, a storm cell deviated around while ATC talks in your ear, and the descent home to a landing. Say “next phase” and we fly on; say “take me flying” any time. And when you are ready — say “let me fly” or “take the controls” — the stick and throttle are yours, and I will talk you through it from the intercom. A teaching cockpit, honestly labeled: not flight training, but the mystery, gone. And it sounds in place — press Sound while we are in it: the engine rises with the throttle behind you, the wind grows with our speed, the radio clicks from its place in the panel, my recorded voice comes from my seat, and each phase’s doorway instrument will cue from its own place a beat before it lights. Ear first, then eye — the way this chamber teaches.'
   };
-  var GUIDE_SHORT={ guitar:'GUITAR', earth:'EARTH & MOON', house:'HOUSE WIRING', lake:'LAKE CABIN', lucerne:'LUCERNE', queens:'QUEEN’S', rain:'RAINY NIGHT', campfire:'CAMPFIRE', beneath:'BENEATH', thoughtwalk:'THE WALK', jobwalk:'JOB WALK', powerwalk:'POWER WALK' };
+  var GUIDE_SHORT={ guitar:'GUITAR', earth:'EARTH & MOON', house:'HOUSE WIRING', lake:'LAKE CABIN', lucerne:'LUCERNE', queens:'QUEEN’S', rain:'RAINY NIGHT', campfire:'CAMPFIRE', beneath:'BENEATH', thoughtwalk:'THE WALK', jobwalk:'JOB WALK', powerwalk:'POWER WALK', cockpit:'COCKPIT' };
   function setGuideSaysText(t){
     guideLastSpoken=t;
     var el=document.getElementById('guideSays');
@@ -4029,6 +4539,14 @@
     function fail(){ if(settled) return; settled=true; if(residentRecEl===el) residentRecEl=null; try{ el.onended=null; el.onerror=null; }catch(e){} if(onFail) onFail(); else if(onDone) onDone(); }
     try{ el.pause(); el.currentTime=0; }catch(e){}
     el.volume = masterMuted? 0 : masterVol;
+    // v50 — POSITIONAL VOICE: route the recording through the
+    // psychoacoustic voice bus, whose panner stands at her beacon, so
+    // she sounds from where she stands in the room. When the Web Audio
+    // graph is unavailable the recording plays directly, centered,
+    // exactly as before. (If routed, psychoRouteRecording re-affirms
+    // the element's level at full — its loudness then rides the master
+    // gain through the bus, like every synthesized sound.)
+    if(typeof psychoRouteRecording==='function') psychoRouteRecording(el);
     el.onended=done;
     el.onerror=fail;
     var pr=null;
@@ -4152,7 +4670,7 @@
     guideAwake=!!on;
     refreshGuideVisibility();
     if(guideAwake){
-      logEvent('ok','Chamber Guide awake ('+(source||'a press')+') — the SCENES pedestals are up in the room: twelve labeled pedestals, one per hologram, and they STAY up until the guide is put to sleep — no hiding, no fade timer. The floor stepping-stones keep their own job (viewpoint only, around the loaded hologram); the pedestals change the scene itself.');
+      logEvent('ok','Chamber Guide awake ('+(source||'a press')+') — the SCENES pedestals are up in the room: '+ORDER.length+' labeled pedestals, one per hologram, and they STAY up until the guide is put to sleep — no hiding, no fade timer. The floor stepping-stones keep their own job (viewpoint only, around the loaded hologram); the pedestals change the scene itself.');
       if(!quiet) guideSay('I’m awake, and I’m in the room with you. You’re at '+INFO[current].name+'. Tell me where to go — tap a SCENES pedestal, press Listen and say “take me to the job walk”, or type it on my panel. Ask “where am I?” any time.', 'quiet');
       else refreshGuideState();
     } else {
@@ -4180,7 +4698,7 @@
     logEvent('ok','Guide — walked you straight to '+INFO[key].name+' ('+(source||'guide command')+') — a direct jump, no stepping through the line. '+(GUIDE_LINES[key]||''));
     refreshGuideDestButtons(); refreshGuideState();
   }
-  // ----- the guided tour: all twelve, one stop at a time, stoppable -----
+  // ----- the guided tour: all of them, one stop at a time, stoppable -----
   var guideTourActive=false, guideTourIdx=0, guideTourTimer=null;
   function stopGuideTour(source){
     if(!guideTourActive) return;
@@ -4195,7 +4713,7 @@
     guideGoTo(ORDER[guideTourIdx], 'the guided tour', true);
     if(guideTourIdx===ORDER.length-1){
       guideTourActive=false;
-      logEvent('ok','Guide — the tour is complete: all twelve holograms, in order. You are at '+INFO[current].name+'.');
+      logEvent('ok','Guide — the tour is complete: all '+ORDER.length+' holograms, in order. You are at '+INFO[current].name+'.');
       refreshGuideState(); return;
     }
     guideTourTimer=setTimeout(guideTourStep, 12000);
@@ -4204,8 +4722,8 @@
     if(guideTourActive){ stopGuideTour(source); guideSay('Tour stopped. You’re at '+INFO[current].name+' — tell me where you’d rather go.'); return; }
     if(!guideAwake) setGuideAwake(true, source||'the tour', true);
     guideTourActive=true; guideTourIdx=ORDER.indexOf(current);
-    guideSay('The tour, then — all twelve holograms, one at a time, in the chamber’s order. I’ll name each one and what’s honest about it as we land. Press Stop talking, or tell me another destination, and the tour ends where we stand.', 'quiet');
-    logEvent('ok','Guide — the guided tour started ('+(source||'a press')+'): twelve stops, starting after '+INFO[current].name+', about twelve seconds a stop, stoppable any time.');
+    guideSay('The tour, then — all '+ORDER.length+' holograms, one at a time, in the chamber’s order. I’ll name each one and what’s honest about it as we land. Press Stop talking, or tell me another destination, and the tour ends where we stand.', 'quiet');
+    logEvent('ok','Guide — the guided tour started ('+(source||'a press')+'): '+ORDER.length+' stops, starting after '+INFO[current].name+', about twelve seconds a stop, stoppable any time.');
     refreshGuideState();
     guideTourTimer=setTimeout(guideTourStep, 3000);
   }
@@ -4247,6 +4765,12 @@
     if(any(['descend','go down','take me down'])){ stopGuideTour('a descent command'); if(current==='beneath'){ descendStep(source||'guide command'); guideSay(beneathStop>=2? 'Stop 2 — today’s measured level. Say “surface” when you want to go back up.' : 'Down a stop. The depth ruler on the left holds the scale — watch it as we fall.'); } else { guideGoTo('beneath', source); guideSay('That’s Beneath the Lake on the pedestal. Say “descend” again and I’ll take you down the first stop.'); } return; }
     if(any(['surface','go back up','return to surface'])){ if(current==='beneath'){ returnToSurface(source||'guide command'); guideSay('Back at the surface — 0 feet, the playa.'); } else guideSay('We’re not under the lake — you’re at '+INFO[current].name+'.'); return; }
     if(any(['next station'])){ stopGuideTour('a station command'); if(current==='jobwalk'){ advanceJobStation(source||'guide command'); guideSay('Station '+(jobStationIdx+1)+' of '+JOB_STATIONS.length+' — '+JOB_STATIONS[jobStationIdx].t.replace(/^[0-9] · /,'')+'. '+JOB_STATIONS[jobStationIdx].b); } else guideSay('The stations live in the Job Walk. Say “take me to the Job Walk” and I’ll walk you there first.'); return; }
+    // ----- The Cockpit, by word: phases, the radio, and the handover -----
+    if(any(['next phase','take off','takeoff','lets fly','let s fly','start flying','start the flight','fly the next'])){ stopGuideTour('a flight command'); if(current==='cockpit'){ advanceFlightPhase(source||'guide command'); guideSay('Phase '+(flightPhaseIdx+1)+' of '+FLIGHT_PHASES.length+' — '+FLIGHT_PHASES[flightPhaseIdx].t.replace(/^[0-9] · /,'')+'. '+FLIGHT_PHASES[flightPhaseIdx].d); } else { guideGoTo('cockpit', source); guideSay('That’s the Cockpit on the pedestal, and I am in the pilot’s seat. Say “next phase” and we roll — or “let me fly”, when you are ready for the stick yourself.'); } return; }
+    if(any(['let me fly','take the controls','my turn to fly','i want to fly','give me the controls','hand me the controls','teach me to fly'])){ stopGuideTour('a flight command'); if(current==='cockpit'){ if(!flightYours) flightToggleYours(source||'guide command'); guideSay('You have the controls, Godfrey. The throttle and stick buttons are on the Cockpit panel below the scene — small inputs, then wait and watch the attitude indicator answer. I am on the intercom the whole time. Say “you have the controls” when you want to hand her back to me.'); } else { guideGoTo('cockpit', source); guideSay('That’s the Cockpit on the pedestal. Say “let me fly” once more, from inside it, and the stick is yours.'); } return; }
+    if(any(['you have the controls','despina you fly','you fly it','take it back','give it back'])){ stopGuideTour('a flight command'); if(current==='cockpit'){ if(flightYours) flightToggleYours(source||'guide command'); guideSay('I have the controls — thank you. We are back on the phase’s numbers, smooth and steady. Watching you fly it is now part of the debrief I carry home.'); } else guideSay('I already have the controls — we are at '+INFO[current].name+'. The Cockpit is where I fly; say “take me to the cockpit” and I’ll show you.'); return; }
+    if(any(['hear the radio','the radio','atc','air traffic','tower','what did the tower say','radio exchange'])){ stopGuideTour('a radio command'); if(current==='cockpit'){ var phR=FLIGHT_PHASES[flightPhaseIdx]; if(typeof ckRadioCall==='function') ckRadioCall(); guideSay('On the radio, phase '+(flightPhaseIdx+1)+' — '+phR.atc.replace(/\n/g,' ')); } else { guideGoTo('cockpit', source); guideSay('The radio lives in the Cockpit — tower, departure, center, approach, every phase with its own exchange. Say “hear the radio” once we are in it.'); } return; }
+    if(any(['land the plane','land it','bring us down','descend and land'])){ stopGuideTour('a flight command'); if(current==='cockpit'){ flightSetPhase(FLIGHT_PHASES.length-1, source||'guide command'); guideSay('Phase '+FLIGHT_PHASES.length+' — descent, approach and landing. '+FLIGHT_PHASES[FLIGHT_PHASES.length-1].d); } else { guideGoTo('cockpit', source); guideSay('Landing lives at the end of the Cockpit’s profile — six phases, and the last one brings us home. Say “next phase” in the cockpit and we will fly the whole way there properly.'); } return; }
     // ----- The Power Walk's working circuit, by word -----
     if(any(['flip the switch','turn the light','switch the light','light off','light on','turn off the light','turn on the light'])){ stopGuideTour('a switch command'); if(current==='powerwalk'){ pwToggleSwitch(source||'guide command'); guideSay(pwSwitch? 'Switch on — the loop is closed. Watch the pulses: out the black, through the bulb, home on the white.' : 'Switch open. The pulses still run from the pole all the way to the switch — and stop at the gap. The bulb is dark because the loop is open, not because the power is gone.'); } else { guideGoTo('powerwalk', source); guideSay('That’s the Power Walk on the pedestal. Say “flip the switch” again and I’ll work it.'); } return; }
     if(any(['trip the breaker'])){ stopGuideTour('a breaker command'); if(current==='powerwalk'){ if(pwBreaker) pwToggleBreaker(source||'guide command'); guideSay('Breaker tripped — the cut happened at the panel. Everything beyond it is dark; the feed stops where the breaker opened. Say “reset the breaker” when you want it whole again.'); } else { guideGoTo('powerwalk', source); guideSay('That’s the Power Walk on the pedestal. Say “trip the breaker” again and I’ll trip it.'); } return; }
@@ -4288,11 +4812,12 @@
     if(any(['what have you captured','what did you capture','what do you remember','read the notebook','read your notebook','the debrief','bring it back','summary of','what happened'])){ residentReadback(); return; }
     if(any(['start a conversation','start conversation','talk with me','talk to me','conversation mode'])){ toggleResidentConvo(source||'a spoken request'); return; }
     if(any(['stop conversation','end conversation','stop the conversation','goodbye','good bye','bye resident'])){ if(residentConvo){ stopResidentConvo('you said goodbye'); guideSay('Goodbye for now — I’m still in the room, and my notebook keeps everything we captured. Copy the debrief any time and carry it back to Amazing.'); } else guideSay('We’re not in a conversation — but I’m here. Press Start a conversation on my panel and we’ll talk properly.'); return; }
-    if(any(['ocean deep','ocean','aquarium','shark'])){ guideSay('Ocean Deep — Alexandria’s idea, from Christmas night: an aquarium turned inside out. You’d stand in a glass chamber on the ocean floor while the sharks circle outside the glass — slow, close, unhurried. It’s a design sketch for now, not a built room: the sketch and the open decisions are on the page below the chamber, and when you rule on them it becomes the thirteenth hologram, labeled IMAGINED. We stay at '+INFO[current].name+' meanwhile.'); return; }
+    if(any(['ocean deep','ocean','aquarium','shark'])){ guideSay('Ocean Deep — Alexandria’s idea, from Christmas night: an aquarium turned inside out. You’d stand in a glass chamber on the ocean floor while the sharks circle outside the glass — slow, close, unhurried. It’s a design sketch for now, not a built room: the sketch and the open decisions are on the page below the chamber, and when you rule on them it becomes the fourteenth hologram, labeled IMAGINED. We stay at '+INFO[current].name+' meanwhile.'); return; }
     if(any(['thank you','thanks'])){ guideSay('You’re welcome. I’m not going anywhere — I live in this room. Where to next?'); return; }
     // Scene names — most specific first, so “dry lake” lands on Lucerne
     // and never on the Lake Cabin, and “under the lake” lands Beneath.
     var DEST=[
+      ['cockpit',['cockpit','fighter','airplane','aeroplane','the plane','jet','glider','flying','flight']],
       ['powerwalk',['power walk','pole to bulb','pole','transformer','service drop','the meter','electricity','power']],
       ['beneath',['beneath','under the lake','underground','water table','below the lake']],
       ['lucerne',['lucerne','dry lake','playa','desert lake','home ground']],
@@ -4967,7 +5492,7 @@
     renderResidentNotes(); refreshResidentState();
   })();
   logEvent('ok','The Resident is in the room — Amazing’s agent, resident in the chamber: a violet RESIDENT beacon floats at all times (tap it to talk), conversation is a two-step-consented hands-free loop (speak → answer aloud → listens again), and its notebook captures what it hears, where it walks him, his dictated notes and its own misses — copy or download the debrief to bring it all back to Amazing. Her set lines are recordings in a Gemini voice named Despina, chosen by Godfrey, and her improvised speech uses the browser’s system voice — both named as such on her panel.');
-  logEvent('ok','Chamber Guide built into the room — asleep until woken: a green GUIDE beacon floats in the scene beside the amber HOME beacon, the Guide pill rides the pedestal bar, and the Guide panel above the scene carries Listen, the typed line and all twelve destinations. The guide sees the chamber only — never your real room.');
+  logEvent('ok','Chamber Guide built into the room — asleep until woken: a green GUIDE beacon floats in the scene beside the amber HOME beacon, the Guide pill rides the pedestal bar, and the Guide panel above the scene carries Listen, the typed line and all thirteen destinations. The guide sees the chamber only — never your real room.');
   function descendStep(source){
     if(current!=='beneath'){ logEvent('tap','Descend pressed — but Beneath the Lake is not on the pedestal, so nothing moved.'); return; }
     if(beneathStop>=2){
@@ -5044,6 +5569,7 @@
       if(gg.userData.ctrl.walkOnly && current!=='thoughtwalk') continue;
       if(gg.userData.ctrl.jobOnly && current!=='jobwalk') continue;
       if(gg.userData.ctrl.powerOnly && current!=='powerwalk') continue;
+      if(gg.userData.ctrl.flightOnly && current!=='cockpit') continue;
       if(gg.userData.ctrl.onlyScene && current!==gg.userData.ctrl.onlyScene) continue;
       if(gg.userData.ctrl.vrOnly && !renderer.xr.isPresenting) continue;
       if(gg.visible===false) continue;
@@ -5125,6 +5651,8 @@
     else if(a==='walk-blueprint') setWalkStage(0, source+' — the map is never lost');
     else if(a==='job-next') advanceJobStation(source);
     else if(a==='job-start') setJobStation(0, source+' — back to Station 1');
+    else if(a==='flight-next') advanceFlightPhase(source);
+    else if(a==='flight-start') flightSetPhase(0, source+' — back to the runway');
     else if(a==='power-switch') pwToggleSwitch(source);
     else if(a==='power-breaker') pwToggleBreaker(source);
     else if(a==='power-fault') pwToggleFault(source);
@@ -5570,7 +6098,7 @@
   var hotTitle=document.getElementById('hotTitle'), hotBody=document.getElementById('hotBody'), hotList=document.getElementById('hotList');
   var videoBtn=document.getElementById('videoBtn'), soundBtn=document.getElementById('soundBtn'), vrStatus=document.getElementById('vrStatus');
   var picks=Array.prototype.slice.call(document.querySelectorAll('.pick'));
-  var SOUND_LABEL={ guitar:"🔊 Fingerpicked guitar on / off", earth:"🔊 Deep space hum on / off", house:"🔊 Panel hum on / off", lake:"🔊 Lake shore sound on / off", queens:"🔊 Hear the guide narration", rain:"🔊 Rain sound on / off", campfire:"🔊 Fireside sound on / off", lucerne:"🔊 Desert wind on / off", beneath:"🔊 Desert wind on / off", thoughtwalk:"🔊 Quiet room — no scene sound by design", jobwalk:"🔊 Quiet workshop — no scene sound by design", powerwalk:"🔊 Quiet street — no scene sound by design" };
+  var SOUND_LABEL={ guitar:"🔊 Fingerpicked guitar on / off", earth:"🔊 Deep space hum on / off", house:"🔊 Panel hum on / off", lake:"🔊 Lake shore sound on / off", queens:"🔊 Hear the guide narration", rain:"🔊 Rain sound on / off", campfire:"🔊 Fireside sound on / off", lucerne:"🔊 Desert wind on / off", beneath:"🔊 Desert wind on / off", thoughtwalk:"🔊 Quiet room — no scene sound by design", jobwalk:"🔊 Quiet workshop — no scene sound by design", powerwalk:"🔊 Power Walk sounds in place on / off", cockpit:"🔊 Cockpit sounds in place — engine, wind and radio where they stand, on / off" };
   function showHotspot(h){
     logEvent('ok','Marker tapped: “'+h.title+'” — its story and honesty label are showing under the scene.');
     if(h.action==='sound' && current==='campfire' && !fireLabelPinned){ fireLabelPinned=true; var cfG=holograms.campfire; if(cfG && cfG.userData.fireLabels) cfG.userData.fireLabels.forEach(function(m){ m.visible=true; }); logEvent('tap','Fire marker opened — the in-scene honesty label is showing over the fire too (REAL FIRE — FOOTAGE, NOT A MODEL · CC0 plate · CGHeven · not Godfrey’s capture), and its full honesty copy is in the panel under the scene.'); }
@@ -5580,7 +6108,19 @@
     // it (right, or watch-the-flow and once more). The marker's own
     // story and honesty label above are shown either way, untouched.
     if(current==='powerwalk' && typeof pwTeachOnHotspot==='function') pwTeachOnHotspot(h);
-    if(h.obj){ h.obj.userData.pulse=1; }
+    if(h.obj){
+      // v51 — ear leads in the cockpit: with the cockpit's sounds in
+      // place on, a tapped instrument gives its soft cue from its own
+      // place on the panel NOW, and its marker lights a beat (~¾ s)
+      // later — the Power Walk's digestion pattern, at the panel.
+      var ckCued=false;
+      if(current==='cockpit' && typeof ckSndOn!=='undefined' && ckSndOn && typeof ckCueAt==='function'){
+        var wpTap=new THREE.Vector3(); h.obj.getWorldPosition(wpTap);
+        ckCued=ckCueAt(wpTap);
+        if(ckCued){ var tapTgt=h.obj; setTimeout(function(){ try{ tapTgt.userData.pulse=1; }catch(e){} }, 750); logEvent('ok','Psychoacoustics — ear leads the eye in the cockpit: a soft cue sounded from '+(h.title||'the instrument')+'’s own place on the panel, and its marker lights a beat later (~¾ second). Hear it first, then see it.'); }
+      }
+      if(!ckCued) h.obj.userData.pulse=1;
+    }
     if(h.action==='guide') speakGuide();
     // Markers NEVER start sound (Godfrey's rule, after a trigger made
     // music come on by itself): the campfire marker used to toggle the
@@ -5627,6 +6167,10 @@
     // Sound state BEFORE this scene change — the resume decision at the
     // end of select() is made from these two flags and nothing else.
     var sndWasAmbient = !!ambNodes, sndWasTrack = !!musicFileEl;
+    var sndWasPsycho = (typeof psychoOn!=='undefined' && !!psychoOn);
+    if(sndWasPsycho && key!=='powerwalk' && typeof psychoStopInPlace==='function') psychoStopInPlace(true); // v50: the Power Walk's sounds in place belong to their scene — leaving the scene stops them
+    var sndWasCk = (typeof ckSndOn!=='undefined' && !!ckSndOn);
+    if(sndWasCk && key!=='cockpit' && typeof ckStopSound==='function') ckStopSound(true); // v51: the cockpit's sounds in place belong to their scene — leaving the scene stops them
     stopAmbient();
     aboveView=false;
     holograms[current].visible=false; current=key; agentSceneKey=key; holograms[current].visible=true; updateAgentReport();
@@ -5658,6 +6202,15 @@
     var pwEl=document.getElementById('powerPanel');
     if(pwEl) pwEl.style.display = key==='powerwalk'? 'block':'none';
     if(key==='powerwalk'){ pwRender(null); logEvent('tap','The Power Walk — Pole to Bulb is on the pedestal: the whole journey as one moving hologram — transformer, service drop, meter, panel, the circuit out and back, switch, ground path and GFCI, with the current flowing as pulses of light. Work it from the panel under the scene (switch, breaker, ground fault, load) or the in-scene POWER controls with the summoned set. The flow is a teaching model and its own marker says so: real current is invisible — the pulses show direction and relative load only.'); }
+    // The Cockpit: its flight panel shows only in its scene, and its
+    // in-scene controls ride with the summoned set only here. The flight
+    // state (phase, and your own flying if you took the controls) is
+    // kept across visits — leaving and returning finds the flight
+    // exactly where you left it.
+    if(typeof refreshFlightControl==='function') refreshFlightControl();
+    var flEl=document.getElementById('flightPanel');
+    if(flEl) flEl.style.display = key==='cockpit'? 'block':'none';
+    if(key==='cockpit'){ renderFlight(null); logEvent('tap','The Cockpit — Despina Flies is on the pedestal: a fighter cockpit built around you — live panel, HUD, stick and throttle, the runway below and a storm cell off the right wing. Despina flies six phases from the panel under the scene (runway, takeoff, climb, 40,000 feet, weather, landing) and explains each one; press Take the Controls there and the jet answers your own throttle and stick while she coaches. Press Sound and it sounds in place — engine and wind where they belong, the radio at the panel, her recorded voice at her seat, each phase’s doorway instrument cueing before it lights. A teaching model, honestly labeled — not flight training.'); }
     picks.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-exp')===key ? 'true':'false'); });
     var d=INFO[key]; hudName.textContent=d.name; infoTitle.textContent=d.title; infoBody.textContent=d.body;
     infoLabel.textContent=d.label||'';
@@ -5681,7 +6234,13 @@
     } else if(sndWasAmbient){
       var nk=AMBIENT_KIND[key];
       if(nk){ startAmbient(nk); if(ambNodes) logEvent('ok','Scene change — sound was already on (you pressed Sound), so only this scene’s synthesized ambience resumed: '+(SOUND_LABEL[key]||'scene sound').replace(/^[^\w]+/,'')+'. No recording was started.'); }
+      else if(key==='powerwalk' && typeof psychoStartInPlace==='function' && psychoStartInPlace()){ logEvent('ok','Scene change — sound was already on (you pressed Sound), so the Power Walk’s sounds in place resumed: the transformer hum at the pole and the flow shimmer on the runs. No recording was started.'); }
+      else if(key==='cockpit' && typeof ckStartSound==='function' && ckStartSound()){ logEvent('ok','Scene change — sound was already on (you pressed Sound), so the cockpit’s sounds in place resumed: the engine and turbine whine behind you, the wind at the canopy. No recording was started.'); }
       else logEvent('tap','Scene change — the scene sound that was on has stopped; this scene has no synthesized ambience to resume, and no recording was started.');
+    } else if(sndWasPsycho){
+      logEvent('tap', key==='powerwalk'? 'Scene change — the Power Walk’s sounds in place keep playing: you turned them on with Sound, and they belong to this scene.' : 'Scene change — the Power Walk’s sounds in place stopped with their scene, and sound is off here: no recording and no ambience started. Moving never starts music.');
+    } else if(sndWasCk){
+      logEvent('tap', key==='cockpit'? 'Scene change — the cockpit’s sounds in place keep playing: you turned them on with Sound, and they belong to this scene.' : 'Scene change — the cockpit’s sounds in place stopped with their scene, and sound is off here: no recording and no ambience started. Moving never starts music.');
     } else {
       logEvent('tap','Scene change — sound was off and stays off: no recording and no ambience started. Moving never starts music.');
     }
@@ -5818,6 +6377,8 @@
       if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)();
       if(AC.state==='suspended') AC.resume();
       ensureMaster();
+      if(typeof psychoOn!=='undefined' && psychoOn && typeof psychoStopInPlace==='function') psychoStopInPlace(true); // v50: one sounding bed at a time — the Power Walk's sounds in place yield to the scene sound
+      if(typeof ckSndOn!=='undefined' && ckSndOn && typeof ckStopSound==='function') ckStopSound(true); // v51: the cockpit's sounds in place yield the same way
       stopAmbient(); // stop-before-start: the one engine is fully dead before the new one is built
       stopMusicFile('scene sound starting'); // one source at a time: a playing recording yields to the scene sound
       stopGuide(false); // the guide voice yields too — one voice at a time
@@ -5959,6 +6520,17 @@
 
   var AMBIENT_KIND={ guitar:'pluck', earth:'space', house:'hum', lake:'lake', rain:'rain', campfire:'fire', lucerne:'wind', beneath:'wind' };
   function toggleAmbient(){
+    // v50: at the Power Walk, the Sound button works the psychoacoustic
+    // sounds in place (transformer hum + flow shimmer) — that scene's
+    // sound IS in place now. If the synth engine is somehow sounding
+    // there, its own stop rule below keeps charge.
+    if(current==='powerwalk' && !ambNodes){ psychoToggleInPlace(); return; }
+    // v51: at the Cockpit, the Sound button works the cockpit's own
+    // sounds in place (engine + wind + radio) — that scene's sound IS
+    // in place now, on the same pattern.
+    if(current==='cockpit' && !ambNodes){ ckToggleSound(); return; }
+    if(typeof psychoOn!=='undefined' && psychoOn) psychoStopInPlace(true);
+    if(typeof ckSndOn!=='undefined' && ckSndOn) ckStopSound(true);
     if(ambNodes){ var vBefore=activeVoices; stopAmbient(); logEvent('tap','Sound pressed — the scene sound stopped. Guitar voices at stop: '+vBefore+' → now 0. One engine, fully stopped.'); return; }
     var k=AMBIENT_KIND[current]; if(k){ startAmbient(k); logEvent(ambNodes?'ok':'bad', ambNodes? 'Sound pressed — scene sound is playing. Single audio engine (generation '+engineGen+'); active guitar voices right now: '+activeVoices+'.':'Sound pressed, but audio could not start in this browser.'); }
   }
@@ -5966,6 +6538,500 @@
     if(current==='queens'){ speakGuide(); return; }
     toggleAmbient();
   });
+
+  // ---------- PSYCHOACOUSTICS (v50) — sound in place, and the ear leads ----------
+  // Godfrey's ruling (Dec 26, 2026): digestion is the go-to. The chamber
+  // already teaches by walking (the Power Walk) and by showing (the flow
+  // pulses); v50 teaches by HEARING — psychoacoustics and auditory
+  // cognition applied as the teaching method, first on the Power Walk:
+  //  (1) POSITIONAL VOICE — the Resident's recorded Despina set lines
+  //      play through a Web Audio PannerNode standing at her violet
+  //      beacon, with the listener tied to the visitor's head (the
+  //      camera / XR camera, updated every frame), so she sounds from
+  //      where she stands, in direction and distance. On a flat screen
+  //      the same panner simply places her off toward her beacon at a
+  //      gentle distance — ordinary centered audio is what you get
+  //      whenever the Web Audio graph is unavailable (the recording
+  //      then plays directly, exactly as before v50).
+  //      HONEST LIMIT, named rather than hidden: her IMPROVISED lines
+  //      use the browser's system voice (speechSynthesis), and no page
+  //      can route that voice through Web Audio — those lines still
+  //      arrive centered, and the Power Walk panel says so plainly.
+  //  (2) SOUND IN PLACE — synthesized here in the browser (oscillators
+  //      and filtered noise on the chamber's ONE AudioContext; no new
+  //      audio files, no external service), under the existing Sound
+  //      on/off control and the master volume / mute:
+  //        · a low transformer hum at the pole (120 Hz + its harmonics,
+  //          the sound a real can makes on 60 Hz mains), placed at the
+  //          transformer, heard as you near it;
+  //        · the current's flow as a soft moving shimmer riding the
+  //          SAME curves and the SAME circuit state as the visible
+  //          pulses — feed only, stopping at the switch's gap, when the
+  //          switch is open; silence when the breaker is tripped (the
+  //          feed pool itself runs zero pulses then); the full loop
+  //          feed → load → return when the loop is closed; and the
+  //          green ground path when a fault is shown.
+  //      Her voice DUCKS these sounds briefly while she speaks — they
+  //      are the scene's body, not a music source, so the one-source
+  //      music rule is untouched: starting a track or a scene ambience
+  //      still stops them, and leaving the Power Walk stops them.
+  //  (3) EAR LEADS — at each Power Walk doorway question, the station
+  //      being asked about gives a soft positional cue from its own
+  //      place in the room, and its marker lights a beat (~¾ second)
+  //      LATER: the ear digests first, the eye follows. Walk, listen,
+  //      answer. With Sound off there is no cue and the marker lights
+  //      at once, as before.
+  // Sound is off/silent until the visitor turns Sound on — the
+  // chamber's standing rule, unchanged. Every level here is gentle.
+  var psychoOn=false; // the Power Walk's sounds in place are sounding
+  var psychoHum=null, psychoShimmer=null, psychoBusGain=null;
+  var psychoVoicePanner=null, psychoVoiceGain=null, psychoVoiceSrcs={};
+  var psychoShimPhase=0, psychoLastCue=null, psychoLastTs=0;
+  function psychoEnsureCtx(){
+    try{
+      if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)();
+      if(AC.state==='suspended') AC.resume();
+      ensureMaster();
+      return AC;
+    }catch(e){ return null; }
+  }
+  function psychoBus(){
+    if(!psychoBusGain){ psychoBusGain=AC.createGain(); psychoBusGain.gain.value=1; psychoBusGain.connect(audioDest()); }
+    return psychoBusGain;
+  }
+  function psychoMakePanner(refD, roll){
+    var pn=AC.createPanner();
+    pn.panningModel='HRTF'; pn.distanceModel='inverse';
+    pn.refDistance=refD; pn.maxDistance=40; pn.rolloffFactor=roll;
+    pn.coneInnerAngle=360; pn.coneOuterAngle=360; pn.coneOuterGain=0;
+    pn.connect(psychoBus());
+    return pn;
+  }
+  function psychoSetPan(pn, v){
+    try{
+      var t=AC.currentTime;
+      if(pn.positionX){ pn.positionX.setTargetAtTime(v.x,t,0.04); pn.positionY.setTargetAtTime(v.y,t,0.04); pn.positionZ.setTargetAtTime(v.z,t,0.04); }
+      else if(pn.setPosition) pn.setPosition(v.x,v.y,v.z);
+    }catch(e){}
+  }
+  function psychoHotspot(sub){
+    var hs=(holograms.powerwalk && holograms.powerwalk.userData.hotspots)||[];
+    for(var i=0;i<hs.length;i++){ var h=hs[i].userData.hot; if(h && h.title && h.title.toLowerCase().indexOf(sub)>=0) return hs[i]; }
+    return null;
+  }
+  // ----- (1) positional voice -----
+  function psychoVoiceBus(){
+    if(!psychoEnsureCtx()) return null;
+    if(!psychoVoicePanner){
+      psychoVoiceGain=AC.createGain(); psychoVoiceGain.gain.value=1;
+      var pn=AC.createPanner();
+      pn.panningModel='HRTF'; pn.distanceModel='inverse';
+      pn.refDistance=3.4; pn.maxDistance=40; pn.rolloffFactor=0.5;
+      pn.coneInnerAngle=360; pn.coneOuterAngle=360; pn.coneOuterGain=0;
+      psychoVoiceGain.connect(pn); pn.connect(audioDest());
+      psychoVoicePanner=pn;
+    }
+    return psychoVoiceGain;
+  }
+  // Route one Resident recording element through the voice bus. Called
+  // from playResidentRecording just before each play: the first call
+  // builds the route (a media-element source can be created only once
+  // per element), later calls just re-affirm the level — once routed,
+  // the element's level rides the master gain like every synth sound,
+  // so its own volume is set to full and the master caps it. If the
+  // graph is unavailable, or no hand has touched the page yet and the
+  // context is still suspended, the element is left on its direct path
+  // — centered audio, exactly as before v50, never silence.
+  function psychoRouteRecording(el){
+    try{
+      if(!el || !el.id) return false;
+      if(psychoVoiceSrcs[el.id]){ el.volume=1; return true; }
+      if(!psychoEnsureCtx() || !AC) return false;
+      if(AC.state!=='running' && !(typeof residentUserActive!=='undefined' && residentUserActive)) return false;
+      var bus=psychoVoiceBus(); if(!bus) return false;
+      var src=AC.createMediaElementSource(el);
+      src.connect(bus); psychoVoiceSrcs[el.id]=src; el.volume=1;
+      return true;
+    }catch(e){ return false; }
+  }
+  function psychoUpdateListener(){
+    if(!AC || !AC.listener) return;
+    try{
+      var cam=camera;
+      if(renderer && renderer.xr && renderer.xr.isPresenting && renderer.xr.getCamera){ var xc=renderer.xr.getCamera(camera); if(xc) cam=xc; }
+      var p=new THREE.Vector3(), q=new THREE.Quaternion();
+      cam.getWorldPosition(p); cam.getWorldQuaternion(q);
+      var f=new THREE.Vector3(0,0,-1).applyQuaternion(q), u=new THREE.Vector3(0,1,0).applyQuaternion(q);
+      var L=AC.listener, t=AC.currentTime;
+      if(L.positionX){
+        L.positionX.setTargetAtTime(p.x,t,0.03); L.positionY.setTargetAtTime(p.y,t,0.03); L.positionZ.setTargetAtTime(p.z,t,0.03);
+        L.forwardX.setTargetAtTime(f.x,t,0.03); L.forwardY.setTargetAtTime(f.y,t,0.03); L.forwardZ.setTargetAtTime(f.z,t,0.03);
+        L.upX.setTargetAtTime(u.x,t,0.03); L.upY.setTargetAtTime(u.y,t,0.03); L.upZ.setTargetAtTime(u.z,t,0.03);
+      } else if(L.setPosition && L.setOrientation){ L.setPosition(p.x,p.y,p.z); L.setOrientation(f.x,f.y,f.z,u.x,u.y,u.z); }
+    }catch(e){}
+  }
+  // ----- (2) sound in place: hum + shimmer -----
+  // The flow state the SOUND follows — the same state the visible
+  // pulses follow in the tick loop, named the same way.
+  function psychoFlowMode(){
+    if(!pwBreaker) return 'off';   // tripped: the feed pool runs zero pulses — silence
+    if(pwFault) return 'gnd';      // fault: the shimmer takes the green path home
+    if(!pwSwitch) return 'feed';   // switch open: flow runs to the gap and stops there
+    return 'loop';                 // closed loop: feed → load → return
+  }
+  function psychoShimmerPos(){
+    var pud=holograms.powerwalk && holograms.powerwalk.userData.pw; if(!pud) return null;
+    var mode=psychoFlowMode(); if(mode==='off') return null;
+    var ph=psychoShimPhase%1; if(ph<0) ph+=1;
+    var curve=null, u=0;
+    if(mode==='gnd'){ curve=pud.gnd.curve; u=ph; }
+    else if(mode==='feed'){ curve=pud.feed.curve; u=ph; }
+    else if(ph<0.5){ curve=pud.feed.curve; u=ph/0.5; }
+    else if(ph<0.65){ curve=pud.load.curve; u=(ph-0.5)/0.15; }
+    else { curve=pud.ret.curve; u=(ph-0.65)/0.35; }
+    if(!curve) return null;
+    return holograms.powerwalk.localToWorld(curve.getPointAt(Math.min(0.999, Math.max(0, u))));
+  }
+  function psychoStartInPlace(){
+    if(psychoOn) return true;
+    if(!psychoEnsureCtx()) return false;
+    try{
+      stopAmbient(); // one sounding bed at a time — the synth engine yields
+      stopMusicFile('the Power Walk’s sounds in place starting'); // and a playing recording yields, as it does to any scene sound
+      if(typeof ckStopSound==='function' && typeof ckSndOn!=='undefined' && ckSndOn) ckStopSound(true); // v51: one sounding bed at a time — the cockpit's sounds in place yield too
+      psychoBus();
+      // THE HUM — at the transformer: 120 Hz fundamental with its
+      // harmonics, gentle, breathing very slowly. Its panner stands at
+      // the pole, so nearness is what raises it.
+      var humPan=psychoMakePanner(1.7, 0.9);
+      var humGain=AC.createGain(); humGain.gain.value=1; humGain.connect(humPan);
+      var humNodes=[];
+      [[120,0.05],[240,0.018],[60,0.012]].forEach(function(cfg){
+        var o=AC.createOscillator(); o.type='sine'; o.frequency.value=cfg[0];
+        var og=AC.createGain(); og.gain.value=cfg[1];
+        o.connect(og); og.connect(humGain); o.start(); humNodes.push(o, og);
+      });
+      var hlfo=AC.createOscillator(); hlfo.frequency.value=0.07;
+      var hlg=AC.createGain(); hlg.gain.value=0.15;
+      hlfo.connect(hlg); hlg.connect(humGain.gain); hlfo.start(); humNodes.push(hlfo, hlg);
+      psychoHum={nodes:humNodes, panner:humPan, gain:humGain, spot:psychoHotspot('pole transformer')};
+      // THE SHIMMER — the flow, heard: filtered noise whose band
+      // wanders slowly, its gain set every frame from the circuit
+      // state, its panner riding the pulse curves.
+      var shimPan=psychoMakePanner(2.6, 0.55);
+      var src=AC.createBufferSource(); src.buffer=noiseBuffer(AC, false); src.loop=true;
+      var bp=AC.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=4800; bp.Q.value=0.8;
+      var sg=AC.createGain(); sg.gain.value=0;
+      src.connect(bp); bp.connect(sg); sg.connect(shimPan); src.start();
+      var flfo=AC.createOscillator(); flfo.frequency.value=0.11;
+      var flg=AC.createGain(); flg.gain.value=1400;
+      flfo.connect(flg); flg.connect(bp.frequency); flfo.start();
+      psychoShimmer={nodes:[src, bp, flfo, flg], panner:shimPan, gain:sg, filter:bp};
+      psychoOn=true;
+      soundBtn.setAttribute('aria-pressed','true');
+      refreshSoundReport(); updateAgentReport();
+      return true;
+    }catch(e){ psychoStopInPlace(true); return false; }
+  }
+  function psychoStopInPlace(silent){
+    [psychoHum, psychoShimmer].forEach(function(part){
+      if(!part) return;
+      (part.nodes||[]).forEach(function(n){ try{ if(n.stop) n.stop(); }catch(e){} try{ n.disconnect(); }catch(e){} });
+      if(part.gain){ try{ part.gain.disconnect(); }catch(e){} }
+      if(part.panner){ try{ part.panner.disconnect(); }catch(e){} }
+    });
+    psychoHum=null; psychoShimmer=null;
+    var was=psychoOn; psychoOn=false;
+    if(current==='powerwalk' && !ambNodes) soundBtn.setAttribute('aria-pressed','false');
+    if(was && !silent){ refreshSoundReport(); updateAgentReport(); }
+    if(was && silent){ refreshSoundReport(); updateAgentReport(); }
+  }
+  function psychoToggleInPlace(){
+    if(psychoOn){ psychoStopInPlace(); logEvent('tap','Sound pressed — the Power Walk’s sounds in place stopped: the transformer hum and the flow shimmer are silent. (Her voice is governed by its own Guide voice control, as always.)'); return; }
+    if(psychoStartInPlace()) logEvent('ok','Sound pressed — the Power Walk now SOUNDS IN PLACE (psychoacoustic layer, v50): a low transformer hum at the pole that you hear as you near it, and the current’s flow as a soft moving shimmer riding the same runs as the light pulses — stopping at the switch’s gap when the switch is open, silent past the panel when the breaker trips, taking the green path home on a ground fault. Synthesized in this browser on the one audio engine — no audio files, no outside service — gentle, under the master volume and mute.');
+    else logEvent('bad','Sound pressed, but the psychoacoustic layer could not start audio in this browser — the scene itself is unaffected.');
+  }
+  // ----- (3) ear leads: the doorway-question cue -----
+  var PW_CUE_SPOT={ transformer:'pole transformer', drop:'service drop', meter:'the meter', panel:'the panel', breaker:'the breaker', circuit:'white wire', vd:'flowing current', switch:'the switch', ground:'green wire', gfci:'gfci' };
+  var PW_STATION_POS={ transformer:[-2.36,1.05,0.15], drop:[-0.7,1.05,0.18], meter:[0.66,0.45,0.4], panel:[1.3,0.35,-0.8], breaker:[1.16,0.45,-0.68], circuit:[1.68,0.95,-0.3], vd:[-0.7,1.05,0.12], switch:[2.56,0.1,-0.8], ground:[1.05,-0.85,0.55], gfci:[2.56,-0.42,-0.8] };
+  function psychoCueAt(wp){
+    if(!psychoOn || !wp) return false;
+    if(!psychoEnsureCtx() || !AC) return false;
+    try{
+      var pn=psychoMakePanner(2.6, 0.55);
+      psychoSetPan(pn, wp);
+      var t0=AC.currentTime+0.01;
+      [[1174.66,0,0.085],[1760,0.09,0.05]].forEach(function(nc){
+        var o=AC.createOscillator(); o.type='sine'; o.frequency.value=nc[0];
+        var og=AC.createGain(); var st=t0+nc[1];
+        og.gain.setValueAtTime(0.0001, st);
+        og.gain.exponentialRampToValueAtTime(nc[2], st+0.025);
+        og.gain.exponentialRampToValueAtTime(0.0001, st+0.38);
+        o.connect(og); og.connect(pn); o.start(st); o.stop(st+0.45);
+      });
+      setTimeout(function(){ try{ pn.disconnect(); }catch(e){} }, 900);
+      return true;
+    }catch(e){ return false; }
+  }
+  // Called at the end of every doorway-question ask (pwTeachAsk): the
+  // station's cue sounds from its own place NOW, and its marker lights
+  // a beat later — ear first, eye second. With Sound off, the marker
+  // lights at once, exactly as before v50.
+  function psychoTeachCue(){
+    try{
+      if(!pwTeachActive || current!=='powerwalk') return;
+      var st=PW_TEACH[pwTeachIdx]; if(!st) return;
+      var spot=psychoHotspot(PW_CUE_SPOT[st.id]||'');
+      var wp=null;
+      if(spot){ wp=new THREE.Vector3(); spot.getWorldPosition(wp); }
+      else { var lp=PW_STATION_POS[st.id]; if(lp) wp=holograms.powerwalk.localToWorld(new THREE.Vector3(lp[0], lp[1], lp[2])); }
+      if(psychoOn && wp){
+        var heard=psychoCueAt(wp);
+        psychoLastCue={id:st.id, heard:heard};
+        if(spot) setTimeout(function(){ try{ spot.userData.pulse=1; }catch(e){} }, 750);
+        logEvent('ok','Psychoacoustics — ear leads the eye at '+st.title+': a soft cue sounded from the station’s own place in the room, and its marker lights a beat later (~¾ second). Walk, listen, answer — the ear digests the station first, then the eye confirms it.');
+      } else if(spot){ spot.userData.pulse=1; }
+    }catch(e){}
+  }
+  // ----- the psychoacoustic frame: listener, her place, the flow -----
+  function psychoLoop(ts){
+    requestAnimationFrame(psychoLoop);
+    try{
+      var dt=psychoLastTs? Math.min(0.1, (ts-psychoLastTs)/1000) : 0.016; psychoLastTs=ts;
+      if(AC && AC.state==='running'){
+        psychoUpdateListener();
+        if(psychoVoicePanner){
+          // v51: in the Cockpit, her recorded voice stands at HER SEAT —
+          // the pilot's seat inside the jet, where her figure sits —
+          // everywhere else it stands at her beacon, as in v50.
+          var rp=null;
+          if(current==='cockpit' && holograms.cockpit){ rp=holograms.cockpit.localToWorld(new THREE.Vector3(0,0.35,0.6)); }
+          else if(residentGrp){ rp=new THREE.Vector3(); residentGrp.getWorldPosition(rp); }
+          if(rp) psychoSetPan(psychoVoicePanner, rp);
+        }
+      }
+      if(psychoOn){
+        if(current!=='powerwalk'){ psychoStopInPlace(true); }
+        else if(AC && AC.state==='running'){
+          psychoShimPhase += dt * (pwFault? 0.5 : pwLoadFull? 0.30 : 0.16); // the same rate the visible pulses advance in the tick loop
+          if(psychoHum && psychoHum.spot){ var hp=new THREE.Vector3(); psychoHum.spot.getWorldPosition(hp); psychoSetPan(psychoHum.panner, hp); }
+          if(psychoShimmer){
+            var mode=psychoFlowMode();
+            var target = mode==='off'? 0 : mode==='gnd'? (pwLoadFull? 0.045 : 0.03) : mode==='feed'? (pwLoadFull? 0.032 : 0.02) : (pwLoadFull? 0.038 : 0.022);
+            psychoShimmer.gain.gain.setTargetAtTime(target, AC.currentTime, 0.12);
+            var sp=psychoShimmerPos();
+            if(sp) psychoSetPan(psychoShimmer.panner, sp);
+          }
+          if(psychoBusGain){
+            var duck = (residentRecEl || (('speechSynthesis' in window) && window.speechSynthesis.speaking))? 0.4 : 1;
+            psychoBusGain.gain.setTargetAtTime(duck, AC.currentTime, 0.15);
+          }
+        }
+      }
+    }catch(e){}
+  }
+  requestAnimationFrame(psychoLoop);
+
+  // ---------- COCKPIT PSYCHOACOUSTICS (v51) — the layer comes to the jet ----------
+  // Godfrey's word (Dec 26, 2026): "Will it have the acoustic and
+  // everything too?" — yes: the v50 pattern, applied to the Cockpit
+  // exactly as it was built for the Power Walk, on the same one
+  // AudioContext, under the same Sound on/off control, the same master
+  // volume and mute, and the same rule that sound stays OFF until the
+  // visitor turns it on:
+  //  (1) HER VOICE AT HER SEAT — her recorded Despina set lines already
+  //      route through the v50 voice bus (psychoRouteRecording); in
+  //      this scene psychoLoop stands that bus's panner at her SEAT
+  //      inside the jet (the pilot figure's place) instead of her
+  //      beacon, so she sounds from where she sits. The graceful
+  //      fallback is unchanged: no graph, no route — the recording
+  //      plays directly, centered, exactly as before v50.
+  //      THE HONEST LIMIT, unchanged and named on the panel: her
+  //      improvised lines — the phase narration and the radio
+  //      exchanges among them — ride the browser's system voice, and
+  //      no page can route that voice through Web Audio, so those
+  //      words stay centered. Everything RECORDED is placed.
+  //  (2) SOUND IN PLACE — synthesized here in the browser, no audio
+  //      files, no outside service:
+  //        · the ENGINE behind you: a low rumble (52 Hz + 104 Hz) and
+  //          a turbine whine (band-passed noise) whose level and pitch
+  //          follow the throttle and the N1 gauge, placed at the tail;
+  //        · the WIND at the canopy: broad filtered noise whose level
+  //          and brightness grow with airspeed, placed at the canopy;
+  //        · the RADIO at its place in the panel: when a call comes in
+  //          (Hear the radio, or her "hear the radio" command), a
+  //          click and a breath of squelch sound FROM the radio
+  //          stack's place at the panel's right side — the set itself
+  //          announcing the call; the words ride her voice, under (1).
+  //      Her voice ducks this bed briefly while she speaks, exactly as
+  //      on the Power Walk; starting a track or another scene's sound
+  //      stops it, and leaving the Cockpit stops it.
+  //  (3) EAR LEADS — the instrument teaching, digested: each flight
+  //      phase opens on ONE doorway instrument (its `focus`). On every
+  //      phase change with Sound on, that instrument gives the same
+  //      soft two-note cue as the Power Walk's stations, from its own
+  //      place on the panel, and its marker lights a beat (~¾ second)
+  //      LATER. Tapping any instrument answers the same way: cue from
+  //      its place first, marker a beat later. With Sound off, markers
+  //      light at once, as before.
+  var ckSndOn=false; // the cockpit's sounds in place are sounding
+  var ckEngine=null, ckWind=null, ckLastCue=null;
+  function ckHotspot(sub){
+    var hs=(holograms.cockpit && holograms.cockpit.userData.hotspots)||[];
+    for(var i=0;i<hs.length;i++){ var h=hs[i].userData.hot; if(h && h.title && h.title.toLowerCase().indexOf(sub)>=0) return hs[i]; }
+    return null;
+  }
+  function ckLocalWorld(x,y,z){ return holograms.cockpit.localToWorld(new THREE.Vector3(x,y,z)); }
+  function ckStartSound(){
+    if(ckSndOn) return true;
+    if(!psychoEnsureCtx()) return false;
+    try{
+      stopAmbient(); // one sounding bed at a time — the synth engine yields
+      stopMusicFile('the cockpit’s sounds in place starting'); // and a playing recording yields, as it does to any scene sound
+      if(typeof psychoOn!=='undefined' && psychoOn && typeof psychoStopInPlace==='function') psychoStopInPlace(true); // and the Power Walk's bed yields — one bed at a time
+      psychoBus();
+      // THE ENGINE — at the tail: rumble + whine, following throttle/N1.
+      var engPan=psychoMakePanner(2.2, 0.7);
+      var engGain=AC.createGain(); engGain.gain.value=0.6; engGain.connect(engPan);
+      var engNodes=[];
+      [[52,0.055],[104,0.02]].forEach(function(cfg){
+        var o=AC.createOscillator(); o.type='sine'; o.frequency.value=cfg[0];
+        var og=AC.createGain(); og.gain.value=cfg[1];
+        o.connect(og); og.connect(engGain); o.start(); engNodes.push(o, og);
+      });
+      var wsrc=AC.createBufferSource(); wsrc.buffer=noiseBuffer(AC, false); wsrc.loop=true;
+      var wbp=AC.createBiquadFilter(); wbp.type='bandpass'; wbp.frequency.value=900; wbp.Q.value=2.4;
+      var wg=AC.createGain(); wg.gain.value=0.008;
+      wsrc.connect(wbp); wbp.connect(wg); wg.connect(engGain); wsrc.start(); engNodes.push(wsrc, wbp, wg);
+      ckEngine={nodes:engNodes, panner:engPan, gain:engGain, whine:wbp, whineGain:wg};
+      // THE WIND — at the canopy: broad noise, level/brightness by speed.
+      var windPan=psychoMakePanner(3.4, 0.35);
+      var src2=AC.createBufferSource(); src2.buffer=noiseBuffer(AC, true); src2.loop=true;
+      var lp=AC.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=380;
+      var sg2=AC.createGain(); sg2.gain.value=0;
+      src2.connect(lp); lp.connect(sg2); sg2.connect(windPan); src2.start();
+      ckWind={nodes:[src2, lp, sg2], panner:windPan, gain:sg2, filter:lp};
+      ckSndOn=true;
+      soundBtn.setAttribute('aria-pressed','true');
+      refreshSoundReport(); updateAgentReport();
+      return true;
+    }catch(e){ ckStopSound(true); return false; }
+  }
+  function ckStopSound(silent){
+    [ckEngine, ckWind].forEach(function(part){
+      if(!part) return;
+      (part.nodes||[]).forEach(function(n){ try{ if(n.stop) n.stop(); }catch(e){} try{ n.disconnect(); }catch(e){} });
+      if(part.gain){ try{ part.gain.disconnect(); }catch(e){} }
+      if(part.panner){ try{ part.panner.disconnect(); }catch(e){} }
+    });
+    ckEngine=null; ckWind=null;
+    var was=ckSndOn; ckSndOn=false;
+    if(current==='cockpit' && !ambNodes) soundBtn.setAttribute('aria-pressed','false');
+    if(was){ refreshSoundReport(); updateAgentReport(); }
+  }
+  function ckToggleSound(){
+    if(ckSndOn){ ckStopSound(); logEvent('tap','Sound pressed — the cockpit’s sounds in place stopped: the engine and the wind are silent. (Her voice is governed by its own Guide voice control, as always.)'); return; }
+    if(ckStartSound()) logEvent('ok','Sound pressed — the cockpit now SOUNDS IN PLACE (psychoacoustic layer, v51): an engine rumble and turbine whine behind you that rise with the throttle and the N1 gauge, wind at the canopy that grows with airspeed, and the radio’s click and squelch from the radio stack’s place in the panel when a call comes in. Her recorded voice sounds from her seat beside you; her improvised lines ride the system voice and stay centered — the named limit of the layer. Synthesized in this browser on the one audio engine — no audio files, no outside service — gentle, under the master volume and mute.');
+    else logEvent('bad','Sound pressed, but the cockpit’s sounds in place could not start audio in this browser — the scene itself is unaffected.');
+  }
+  // The same soft two-note cue as the Power Walk's doorway cue, gated
+  // on the cockpit's own sound state.
+  function ckCueAt(wp){
+    if(!ckSndOn || !wp) return false;
+    if(!psychoEnsureCtx() || !AC) return false;
+    try{
+      var pn=psychoMakePanner(2.2, 0.6);
+      psychoSetPan(pn, wp);
+      var t0=AC.currentTime+0.01;
+      [[1174.66,0,0.085],[1760,0.09,0.05]].forEach(function(nc){
+        var o=AC.createOscillator(); o.type='sine'; o.frequency.value=nc[0];
+        var og=AC.createGain(); var st=t0+nc[1];
+        og.gain.setValueAtTime(0.0001, st);
+        og.gain.exponentialRampToValueAtTime(nc[2], st+0.025);
+        og.gain.exponentialRampToValueAtTime(0.0001, st+0.38);
+        o.connect(og); og.connect(pn); o.start(st); o.stop(st+0.45);
+      });
+      setTimeout(function(){ try{ pn.disconnect(); }catch(e){} }, 900);
+      return true;
+    }catch(e){ return false; }
+  }
+  // Called at the end of every phase change (flightSetPhase): the
+  // phase's doorway instrument cues from its own place NOW, and its
+  // marker lights a beat later — ear first, eye second. With Sound
+  // off, the marker lights at once.
+  function ckTeachCue(){
+    try{
+      if(current!=='cockpit') return;
+      var ph=FLIGHT_PHASES[flightPhaseIdx]; if(!ph || !ph.focus) return;
+      var spot=ckHotspot(ph.focus); if(!spot) return;
+      if(ckSndOn){
+        var wp=new THREE.Vector3(); spot.getWorldPosition(wp);
+        var heard=ckCueAt(wp);
+        ckLastCue={phase:flightPhaseIdx, focus:ph.focus, heard:heard};
+        setTimeout(function(){ try{ spot.userData.pulse=1; }catch(e){} }, 750);
+        logEvent('ok','Psychoacoustics — ear leads the eye in the cockpit: phase '+(flightPhaseIdx+1)+' opens on the '+ph.focus+' — a soft cue sounded from its own place on the panel, and its marker lights a beat later (~¾ second). Each phase opens on one doorway instrument: hear it first, then see it.');
+      } else { spot.userData.pulse=1; }
+    }catch(e){}
+  }
+  // The radio announcing itself, from the radio stack's place in the
+  // panel (right side, beside the moving map): a click, then a breath
+  // of squelch. Called whenever a radio exchange is read aloud.
+  function ckRadioCall(){
+    if(!ckSndOn) return false;
+    if(!psychoEnsureCtx() || !AC) return false;
+    try{
+      var pn=psychoMakePanner(2.2, 0.6);
+      psychoSetPan(pn, ckLocalWorld(0.88, 0.3, -0.55));
+      var t0=AC.currentTime+0.01;
+      var cs=AC.createBufferSource(); cs.buffer=noiseBuffer(AC, false);
+      var cf=AC.createBiquadFilter(); cf.type='bandpass'; cf.frequency.value=2400; cf.Q.value=1.2;
+      var cg=AC.createGain();
+      cg.gain.setValueAtTime(0.0001, t0);
+      cg.gain.exponentialRampToValueAtTime(0.05, t0+0.012);
+      cg.gain.exponentialRampToValueAtTime(0.0001, t0+0.07);
+      cs.connect(cf); cf.connect(cg); cg.connect(pn); cs.start(t0); cs.stop(t0+0.1);
+      var ss=AC.createBufferSource(); ss.buffer=noiseBuffer(AC, false); ss.loop=true;
+      var sf=AC.createBiquadFilter(); sf.type='bandpass'; sf.frequency.value=1500; sf.Q.value=0.7;
+      var sg3=AC.createGain();
+      sg3.gain.setValueAtTime(0.0001, t0+0.09);
+      sg3.gain.exponentialRampToValueAtTime(0.016, t0+0.16);
+      sg3.gain.exponentialRampToValueAtTime(0.0001, t0+0.55);
+      ss.connect(sf); sf.connect(sg3); sg3.connect(pn); ss.start(t0+0.09); ss.stop(t0+0.6);
+      setTimeout(function(){ try{ pn.disconnect(); }catch(e){} }, 1100);
+      return true;
+    }catch(e){ return false; }
+  }
+  // ----- the cockpit's psychoacoustic frame: the jet answers -----
+  function ckPsychoLoop(){
+    requestAnimationFrame(ckPsychoLoop);
+    try{
+      if(ckSndOn){
+        if(current!=='cockpit'){ ckStopSound(true); }
+        else if(AC && AC.state==='running'){
+          var ckU=holograms.cockpit && holograms.cockpit.userData.ck;
+          var st=ckU? ckU.state : null;
+          if(st){
+            if(ckEngine){
+              ckEngine.gain.gain.setTargetAtTime(0.4+(st.thr/100)*0.6, AC.currentTime, 0.2);
+              if(ckEngine.whine){ ckEngine.whine.frequency.setTargetAtTime(480+(st.n1||24)*11, AC.currentTime, 0.2); ckEngine.whineGain.gain.setTargetAtTime(0.006+((st.n1||24)/104)*0.03, AC.currentTime, 0.2); }
+              psychoSetPan(ckEngine.panner, ckLocalWorld(0,-0.35,2.3));
+            }
+            if(ckWind){
+              var wf=Math.max(0, Math.min(1, st.spd/520));
+              ckWind.gain.gain.setTargetAtTime(wf*0.05, AC.currentTime, 0.25);
+              if(ckWind.filter) ckWind.filter.frequency.setTargetAtTime(300+wf*750, AC.currentTime, 0.25);
+              psychoSetPan(ckWind.panner, ckLocalWorld(0,0.8,-0.4));
+            }
+          }
+          if(psychoBusGain){
+            var duck=(residentRecEl || (('speechSynthesis' in window) && window.speechSynthesis.speaking))? 0.45 : 1;
+            psychoBusGain.gain.setTargetAtTime(duck, AC.currentTime, 0.15);
+          }
+        }
+      }
+    }catch(e){}
+  }
+  requestAnimationFrame(ckPsychoLoop);
 
   // ---------- MUSIC SHELF: Godfrey's own recordings, his choice ----------
   // The synthesized guitar was always a placeholder (his words). The shelf
@@ -5986,6 +7052,8 @@
     if(musicFileEl && musicFileKey){ agentSoundText='Playing — "'+MUSIC_INFO[musicFileKey].title+'" (your recording) · from the music shelf · a file, so no synthesized voices are counted'; }
     else if(musicResumeKey && MUSIC_INFO[musicResumeKey]){ agentSoundText='Paused — "'+MUSIC_INFO[musicResumeKey].title+'" (your recording) is paused on the shelf; Play resumes it where it stopped'; }
     else if(ambNodes){ agentSoundText='Playing — '+(shelfSynthActive? 'Fingerpicked guitar (synthesized — background placeholder) · from the music shelf' : 'scene sound · '+((SOUND_LABEL[current]||'scene sound').replace(/^[^\w]+/,'')))+' · single audio engine (the live voice count is in the voices cell only)'; }
+    else if(typeof psychoOn!=='undefined' && psychoOn){ agentSoundText='Playing — the Power Walk’s sounds in place (psychoacoustic layer, v50): transformer hum at the pole + the current’s flow shimmer on the runs, synthesized in the browser and placed where they stand · the Resident’s recorded voice is placed at her beacon too'; }
+    else if(typeof ckSndOn!=='undefined' && ckSndOn){ agentSoundText='Playing — the cockpit’s sounds in place (psychoacoustic layer, v51): engine rumble + turbine whine behind you rising with throttle and N1, wind at the canopy growing with airspeed, the radio’s click and squelch at the panel — synthesized in the browser and placed where they stand · the Resident’s recorded voice is placed at her seat in this scene'; }
     else { agentSoundText='Off — nothing is playing'; }
   }
   function updateMusicUI(){
@@ -6027,6 +7095,8 @@
     var info=MUSIC_INFO[key]; if(!info) return;
     if(!TRACK_CAUSES[cause]){ logEvent('bad','Music shelf — an automatic start of “'+info.title+'” was BLOCKED (cause given: '+(cause||'none')+'). A recording starts only when you press Play yourself.'); return; }
     stopAmbient(); // one source at a time: the synth engine dies first (and bumps the generation)
+    if(typeof psychoOn!=='undefined' && psychoOn && typeof psychoStopInPlace==='function') psychoStopInPlace(true); // v50: a track starting stills the Power Walk's sounds in place too — one source at a time
+    if(typeof ckSndOn!=='undefined' && ckSndOn && typeof ckStopSound==='function') ckStopSound(true); // v51: and the cockpit's — one source at a time
     stopGuide(false); // the guide voice never overlaps a track either
     var el=document.getElementById(info.el);
     if(!el){ logEvent('bad','Music shelf: the "'+info.title+'" audio file is missing from this page — the track did not ship in this build.'); return; }
@@ -6438,6 +7508,54 @@
         var fStreakOk = fStreakCalm && residentFaults.length===fFaultsBefore+2 && residentFaults[residentFaults.length-1].kind==='missed-taps';
         residentFaults.splice(fFaultsBefore); residentNotes.splice(fNotesBefore); missStreak=fStreakBefore; renderResidentNotes(); refreshResidentState();
         result('Smart reactions — fault noticed, notebook entry, Debrief “Faults Noticed”, missed-tap streak (v49)', (fNoted && fDebriefOk && fSpokenOk && fStreakOk)?'pass':'fail', 'a muted test fault was recorded once as a fault and once as a notebook entry ('+(fNoted?'yes':'NO')+'); the built debrief carries it under FAULTS NOTICED with the honest no-live-line note ('+(fDebriefOk?'yes':'NO')+'); the muted check did not consume her one spoken naming of that kind ('+(fSpokenOk?'yes':'NO')+'); two missed taps stayed calm, a hit reset the streak, and three in a row completed it as a noticed fault ('+(fStreakOk?'yes':'NO')+'). Test fault, notebook entry and streak were all restored after the check');
+        // 1g — PSYCHOACOUSTICS (v50): sound in place on the Power Walk,
+        // exercised muted like everything else here (the master is
+        // silenced for the whole check). The Sound button at the Power
+        // Walk must start the transformer hum + flow shimmer and stop
+        // them cleanly; the sound's flow state must follow the circuit
+        // exactly as the visible pulses do (closed loop → fault's green
+        // path → breaker-tripped silence → switch-open feed-to-the-gap);
+        // the positional voice bus must exist with its panner; and a
+        // lesson start must schedule the ear-leads cue for the first
+        // station. Circuit, lesson and sound are all restored after.
+        select('powerwalk'); await delay(90);
+        if(psychoOn) psychoStopInPlace(true);
+        soundBtn.click(); await delay(150);
+        var psStart = psychoOn && !!psychoHum && !!psychoShimmer && soundBtn.getAttribute('aria-pressed')==='true';
+        var psModeLoop = psychoFlowMode()==='loop';
+        pwToggleFault('control check'); var psModeFault = psychoFlowMode()==='gnd'; pwToggleFault('control check');
+        pwToggleBreaker('control check'); var psModeOff = psychoFlowMode()==='off'; pwToggleBreaker('control check');
+        pwToggleSwitch('control check'); var psModeFeed = psychoFlowMode()==='feed'; pwToggleSwitch('control check');
+        var psVoice = !!psychoVoiceBus() && !!psychoVoicePanner && typeof psychoRouteRecording==='function';
+        var psWasAwake=guideAwake;
+        pwTeachStart('control check'); await delay(40);
+        var psCue = !!psychoLastCue && psychoLastCue.id==='transformer';
+        pwTeachStop(true); pwTeachResults=[]; pwTeachDone=false; pwTeachRender();
+        if(!psWasAwake) setGuideAwake(false,'control check');
+        soundBtn.click(); await delay(60);
+        var psStop = !psychoOn && !psychoHum && !psychoShimmer;
+        pwSwitch=true; pwBreaker=true; pwFault=false; pwLoadFull=true; pwRender(null);
+        result('Psychoacoustics — positional voice, transformer hum, flow shimmer, ear-leads cue (v50)', (psStart && psModeLoop && psModeFault && psModeOff && psModeFeed && psVoice && psCue && psStop)?'pass':'fail', 'Sound at the Power Walk started the sounds in place — hum and shimmer nodes live, button pressed-state true ('+(psStart?'yes':'NO')+'); the sound’s flow state followed the circuit exactly like the visible pulses — closed loop ('+(psModeLoop?'yes':'NO')+'), ground fault taking the green path ('+(psModeFault?'yes':'NO')+'), breaker tripped to silence ('+(psModeOff?'yes':'NO')+'), switch open running the feed to the gap ('+(psModeFeed?'yes':'NO')+'); the positional voice bus stands with its panner at her beacon and the recording router is in place ('+(psVoice?'yes':'NO')+'); starting the lesson scheduled the ear-leads cue for the transformer station ('+(psCue?'yes':'NO')+'); and Sound again stopped everything clean ('+(psStop?'yes':'NO')+') — all silent throughout: the master was muted for the whole check. Circuit and lesson were restored after the check');
+        // 1h — COCKPIT PSYCHOACOUSTICS (v51): the same layer on the
+        // Cockpit, exercised muted like everything else here. The Sound
+        // button in the cockpit must start the engine + wind bed and
+        // stop it cleanly; a phase change must schedule the ear-leads
+        // cue for that phase's doorway instrument; the radio call must
+        // sound from the panel (its synth returns true while on); and
+        // the voice bus panner must exist to stand at her seat. Flight
+        // phase is restored after.
+        select('cockpit'); await delay(90);
+        if(ckSndOn) ckStopSound(true);
+        soundBtn.click(); await delay(150);
+        var ckStartOk = ckSndOn && !!ckEngine && !!ckWind && soundBtn.getAttribute('aria-pressed')==='true';
+        flightSetPhase(3, 'control check'); await delay(60);
+        var ckCueOk = !!ckLastCue && ckLastCue.phase===3 && ckLastCue.focus==='altimeter' && ckLastCue.heard===true;
+        var ckRadioOk = ckRadioCall()===true;
+        var ckVoiceOk = !!psychoVoicePanner && typeof psychoRouteRecording==='function';
+        soundBtn.click(); await delay(60);
+        var ckStopOk = !ckSndOn && !ckEngine && !ckWind;
+        flightSetPhase(0, 'control check');
+        result('Cockpit psychoacoustics — her voice at her seat, engine + wind in place, radio at the panel, ear-leads doorway cue (v51)', (ckStartOk && ckCueOk && ckRadioOk && ckVoiceOk && ckStopOk)?'pass':'fail', 'Sound in the Cockpit started the sounds in place — engine and wind nodes live, button pressed-state true ('+(ckStartOk?'yes':'NO')+'); setting the cruise phase scheduled the ear-leads cue for its doorway instrument, the altimeter, and the cue sounded ('+(ckCueOk?'yes':'NO')+'); the radio call sounded from the panel’s radio stack while sound was on ('+(ckRadioOk?'yes':'NO')+'); the positional voice bus stands ready to sit at her seat in this scene ('+(ckVoiceOk?'yes':'NO')+'); and Sound again stopped everything clean ('+(ckStopOk?'yes':'NO')+') — all silent throughout: the master was muted for the whole check. The flight was returned to the runway after the check');
         // 2 — points-of-interest buttons + Next scene
         select(savedScene); await delay(90);
         var hotBtns=hotList.querySelectorAll('button');
@@ -7336,6 +8454,7 @@
 
   // ---------- loop (setAnimationLoop so the same loop drives WebXR) ----------
   var lastNow=performance.now();
+  var cockpitTickAcc=0;
   function tick(nowArg, xrFrameArg){
     currentXRFrame = xrFrameArg || null; // the live XRFrame while presenting (the v37 teaching controllers read grip poses from it); null on the flat view
     try{
@@ -7414,6 +8533,21 @@
         });
         if(pud.bulbMat) pud.bulbMat.color.setHex(loopClosed? (pwLoadFull? 0xffe9a8 : 0xfcd34d) : 0x475569);
         if(pud.bulbLight) pud.bulbLight.intensity = loopClosed? (pwLoadFull? 1.5 : 0.85) : 0;
+      }
+      if(current==='cockpit' && active.userData.ck){
+        // THE WORLD MOVES — the cockpit itself stays the room you sit in;
+        // what flows is everything outside the canopy: clouds drift past
+        // (faster as the airspeed builds), and the storm's lightning
+        // flickers in its heart. Panel
+        // and HUD redraw a few times a second so the gauges feel alive
+        // (and answer your own inputs while you hold the controls).
+        var ckA=active.userData.ck;
+        var driftSpd=0.05 + (ckA.state? ckA.state.spd*0.0011 : 0);
+        ckA.clouds.forEach(function(cp,ci3){ cp.position.x += Math.sin(t*0.24+ci3*1.7)*dt*0.04 - dt*driftSpd; if(cp.position.x<-3.4) cp.position.x=3.4; });
+        if(ckA.bolt) ckA.bolt.material.opacity = (Math.sin(t*13.7)>0.93 || Math.sin(t*7.3+2)>0.97)? 1 : 0.25;
+        if(ckA.outside) ckA.outside.rotation.z = Math.sin(t*0.5)*0.006;
+        cockpitTickAcc=(cockpitTickAcc||0)+dt;
+        if(cockpitTickAcc>0.25){ cockpitTickAcc=0; try{ renderFlight(null); }catch(e){} }
       }
       // hotspot pulse + beacon spin
       Object.keys(holograms).forEach(function(k){
