@@ -5805,7 +5805,14 @@
   function snapTurn(dir, source){
     if(jobArrivalActive()){ skipJobArrival(source||'a turn press'); return; } // no flick turns during the glide arrival — a turn press lands at Station 1 instead
     aboveView=false;
-    if(renderer.xr.isPresenting){ vrYaw += dir*SNAP_TURN; var okT=vrApplyOffset(); lastViewpointLabel=(dir>0?'Turn Left':'Turn Right')+' — snapped 40° (VR offset space)'; pulseTeachCtrl('both', 0xfbbf24); logEvent(okT?'ok':'bad',(dir>0?'Turn Left':'Turn Right')+' — '+(source||'VR')+': snapped 40° through an offset reference space — the tracked camera pose was never moved.'); updateAgentReport(); return; }
+    // VR SIGN (Godfrey, live in the headset, Dec 25–26, reported twice):
+    // the offset reference space INVERTS yaw — the rendered view turns
+    // by −vrYaw — so the VR branch SUBTRACTS dir·SNAP_TURN. With the old
+    // +=, a left-stick flick left (dir +1, “Turn Left”) raised vrYaw and
+    // the view snapped RIGHT; the flat branch below was always correct
+    // and is untouched. Do not “restore” the += for symmetry: in the
+    // headset the two branches must carry opposite signs to agree.
+    if(renderer.xr.isPresenting){ vrYaw -= dir*SNAP_TURN; var okT=vrApplyOffset(); lastViewpointLabel=(dir>0?'Turn Left':'Turn Right')+' — snapped 40° (VR offset space)'; pulseTeachCtrl('both', 0xfbbf24); logEvent(okT?'ok':'bad',(dir>0?'Turn Left':'Turn Right')+' — '+(source||'VR')+': snapped 40° through an offset reference space — the tracked camera pose was never moved.'); updateAgentReport(); return; }
     if(circlingHologram) setCircling(false,'snap turn took over');
     orbitStep(dir * SNAP_TURN);
     lastViewpointLabel = (dir>0? 'Turn Left':'Turn Right')+' — snapped 40° around '+INFO[current].name;
@@ -6049,7 +6056,7 @@
       }
       if(immersiveMode){ for(var mk in moveHeld){ if(moveHeld[mk]) stepMove(mk, dt*1.7); } }
       if(circlingHologram && !renderer.xr.isPresenting){ orbitStep(dt*0.55); } // ~31°/sec — a full circle in about 11 seconds, stoppable any time
-      else if(circlingHologram){ vrYaw += dt*0.55; vrApplyOffset(); } // in true VR the same circle turns you through the offset reference space (same rate, same direction convention as the snap turns) — Circle no longer goes silent while presenting
+      else if(circlingHologram){ vrYaw -= dt*0.55; vrApplyOffset(); } // in true VR the same circle turns you through the offset reference space (same rate, same direction convention as the snap turns — including the offset-space sign flip in snapTurn, so Circle and repeated snap turns rotate the same way) — Circle no longer goes silent while presenting
       if(!renderer.xr.isPresenting && !jobArrivalActive()) controls.update(); // during the glide arrival the path owns the camera — OrbitControls resumes at touchdown
       updateInSceneDwell(now);
       // dormant true-VR input polling — runs only while an immersive-vr session is presenting:
