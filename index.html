@@ -213,8 +213,9 @@
   #residentNotes li{display:flex;gap:8px;align-items:flex-start}
   #residentNotes .lt{flex:none;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted);margin-top:1px}
   #residentNotes .lk{flex:none;font-weight:800;width:16px;text-align:center}
-  .lk.heard{color:#a78bfa} .lk.visited{color:var(--green)} .lk.noted{color:var(--amber)} .lk.missed{color:#f87171}
+  .lk.heard{color:#a78bfa} .lk.visited{color:var(--green)} .lk.noted{color:var(--amber)} .lk.missed{color:#f87171} .lk.fault{color:#f87171}
   #residentCopyStatus{font-size:13px;color:var(--muted);margin-top:8px;min-height:18px}
+  #residentFaultLine{font-size:13px;color:var(--muted);margin-top:8px;min-height:18px;line-height:1.55}
   /* Hearing check — the microphone meter: moves only when sound truly
      reaches this page, so “listening” is measured, never claimed. */
   #micMeter{height:12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);overflow:hidden;margin-top:10px}
@@ -389,7 +390,7 @@
   <div class="top">
     <div>
       <h1>WorldForge <span>Hologram Chamber</span></h1>
-      <p>Twelve holograms are loaded on the pedestal — including Lucerne Dry Lake, your home ground in Lucerne Valley, ready for the headset, and Beneath the Lake: the labeled descent diorama under that playa, built from published USGS / DWR science, with its own in-scene Descend and Return to Surface controls. The tenth, <b>Thought Vision — The Walk</b>, is a walkthrough you explore in stages — blueprint from above, a quiet threshold, an empty room, the same room filled, and a rooftop rebuild — one idea at a time, and nothing in it advances without your press. The eleventh, <b>The Job Walk — James Finish</b>, is the first Standing in Tomorrow room: your workshop and your bench, with the finish laid out station by station along one short route — arrive and walk the job, clean the panel, finish the last few things, the final check, and collecting the balance — an imagined rehearsal of a future day, honestly labeled, ready for your first glide. The twelfth, <b>The Power Walk — Pole to Bulb</b>, is the piece-by-piece walk of how power gets from the pole on the street to the bulb in the house, built as a hologram you stand inside: pole transformer stepping the voltage down, the service drop (two hots and a neutral — 120V / 240V), the meter, the breaker panel, the circuit itself (black out, white back), the light switch, the ground wire and ground rod, and the GFCI — with the current visibly flowing along the runs as pulses of light whose speed and density show the load, honestly labeled a teaching model (real current is invisible), and a switch, a breaker and a ground fault you work with your own presses: flip the switch and the flow stops at the gap, trip the breaker and it cuts at the panel, show a ground fault and you watch the current take the green path home. And the Resident now <b>teaches</b> this walk: one doorway question at each station, answered by tapping the element itself — a wrong tap earns no lecture, she makes the flow show you — a load calculation built step by step in the air beside the panel, a voltage-drop question on the long run, and your answers carried back as a study sheet in her Debrief, all of it running on her set lines, tap answers and typed commands, because her hearing in the Quest browser is still unproven. Pick one, then get around it two ways: the page buttons (Front / Back / Left / Right / Above chips, big Turn buttons, Circle the Hologram), and <b>controls that live inside the scene itself</b> — turn arrows, viewpoint orbs, a ring of floor stepping-stones, the music shelf and the sound controls — kept tucked away behind one small <b>Controls</b> beacon so the hologram stays front and centre; summon them when you want them and they fade away again. One amber HOME beacon floats by the pedestal at all times. At the pedestal, looking alone never fires anything — tap or click an in-scene control to fire that control, and a missed tap fires nothing. Inside walk-inside mode only, the chamber is a life-size window you can also operate by gaze dwell: rest the centre dot on an in-scene control and hold it there about 2 seconds to fire it (look away and the hold cancels), or tap directly on a control to fire that control. True VR through Enter VR is a separate door. Your music is on the shelf below, too — your own recordings, not just the placeholder guitar — and that same shelf floats inside the scene too: summon Controls and it is at the front of the pedestal — pick a song on it, then press its Play (controller trigger in VR, gaze dwell or tap in walk-inside, tap at the pedestal). Return to Pedestal is always on the scene. And now the room has a <b>guide living in it</b>: wake the Chamber Guide (the Guide panel above the scene, the 🧭 Guide pill on the scene, or the green GUIDE beacon floating in the room) and it speaks to you from inside the chamber, hears you when you press Listen, takes typed commands, and walks you straight to any hologram by name — its ring of labeled SCENES pedestals, one per hologram, stays up in the room until you put the guide to sleep; those pedestals change the scene itself, while the floor stepping-stones only move your viewpoint around the hologram already loaded — the two jobs are labeled as what they are. Once summoned, the room also carries the page’s working controls inside the scene — navigation, the music shelf, SCENE SOUND, VOL − / VOL + and MUTE, ◆ PREV SCENE beside the next-scene diamond, ↻ CIRCLE, ⏸ PAUSE SPIN, and ▶ PLAY THE SHOW inside Lucerne — so those same jobs can be worked from the laptop, the phone, or inside the headset, the same way on every device. And that guide has now grown into a <b>Resident</b> — Amazing’s agent living in the room, because Amazing herself cannot be inside the headset: start a conversation with it and you simply talk — you speak, it answers back out loud, it listens again on its own, and it navigates you as you go; everything it hears and everywhere it takes you is captured in its notebook, ready to copy out as a debrief and bring back to Amazing. A thirteenth room, <b>Ocean Deep</b> — Alexandria’s aquarium on the ocean floor — exists so far as a design sketch below the chamber, honestly labeled as a sketch, not yet built.</p>
+      <p>Twelve holograms are loaded on the pedestal — including Lucerne Dry Lake, your home ground in Lucerne Valley, ready for the headset, and Beneath the Lake: the labeled descent diorama under that playa, built from published USGS / DWR science, with its own in-scene Descend and Return to Surface controls. The tenth, <b>Thought Vision — The Walk</b>, is a walkthrough you explore in stages — blueprint from above, a quiet threshold, an empty room, the same room filled, and a rooftop rebuild — one idea at a time, and nothing in it advances without your press. The eleventh, <b>The Job Walk — James Finish</b>, is the first Standing in Tomorrow room: your workshop and your bench, with the finish laid out station by station along one short route — arrive and walk the job, clean the panel, finish the last few things, the final check, and collecting the balance — an imagined rehearsal of a future day, honestly labeled, ready for your first glide. The twelfth, <b>The Power Walk — Pole to Bulb</b>, is the piece-by-piece walk of how power gets from the pole on the street to the bulb in the house, built as a hologram you stand inside: pole transformer stepping the voltage down, the service drop (two hots and a neutral — 120V / 240V), the meter, the breaker panel, the circuit itself (black out, white back), the light switch, the ground wire and ground rod, and the GFCI — with the current visibly flowing along the runs as pulses of light whose speed and density show the load, honestly labeled a teaching model (real current is invisible), and a switch, a breaker and a ground fault you work with your own presses: flip the switch and the flow stops at the gap, trip the breaker and it cuts at the panel, show a ground fault and you watch the current take the green path home. And the Resident now <b>teaches</b> this walk: one doorway question at each station, answered by tapping the element itself — a wrong tap earns no lecture, she makes the flow show you — a load calculation built step by step in the air beside the panel, a voltage-drop question on the long run, and your answers carried back as a study sheet in her Debrief, all of it running on her set lines, tap answers and typed commands, because her hearing in the Quest browser is still unproven. She has also gained <b>smart reactions</b>: she watches her own house for faults she can honestly detect in the room — a recorded set line falling back to the browser’s system voice (the low body voice), a streak of taps landing on nothing, a microphone test that measures no sound arriving, a scene picture or panel that fails to load — names each kind once, calmly and out loud, writes every occurrence in her notebook with the time and the scene, and carries them home in her Debrief under <b>Faults Noticed</b>; she has no live line to Amazing, so the Debrief remains the road the report travels. Pick one, then get around it two ways: the page buttons (Front / Back / Left / Right / Above chips, big Turn buttons, Circle the Hologram), and <b>controls that live inside the scene itself</b> — turn arrows, viewpoint orbs, a ring of floor stepping-stones, the music shelf and the sound controls — kept tucked away behind one small <b>Controls</b> beacon so the hologram stays front and centre; summon them when you want them and they fade away again. One amber HOME beacon floats by the pedestal at all times. At the pedestal, looking alone never fires anything — tap or click an in-scene control to fire that control, and a missed tap fires nothing. Inside walk-inside mode only, the chamber is a life-size window you can also operate by gaze dwell: rest the centre dot on an in-scene control and hold it there about 2 seconds to fire it (look away and the hold cancels), or tap directly on a control to fire that control. True VR through Enter VR is a separate door. Your music is on the shelf below, too — your own recordings, not just the placeholder guitar — and that same shelf floats inside the scene too: summon Controls and it is at the front of the pedestal — pick a song on it, then press its Play (controller trigger in VR, gaze dwell or tap in walk-inside, tap at the pedestal). Return to Pedestal is always on the scene. And now the room has a <b>guide living in it</b>: wake the Chamber Guide (the Guide panel above the scene, the 🧭 Guide pill on the scene, or the green GUIDE beacon floating in the room) and it speaks to you from inside the chamber, hears you when you press Listen, takes typed commands, and walks you straight to any hologram by name — its ring of labeled SCENES pedestals, one per hologram, stays up in the room until you put the guide to sleep; those pedestals change the scene itself, while the floor stepping-stones only move your viewpoint around the hologram already loaded — the two jobs are labeled as what they are. Once summoned, the room also carries the page’s working controls inside the scene — navigation, the music shelf, SCENE SOUND, VOL − / VOL + and MUTE, ◆ PREV SCENE beside the next-scene diamond, ↻ CIRCLE, ⏸ PAUSE SPIN, and ▶ PLAY THE SHOW inside Lucerne — so those same jobs can be worked from the laptop, the phone, or inside the headset, the same way on every device. And that guide has now grown into a <b>Resident</b> — Amazing’s agent living in the room, because Amazing herself cannot be inside the headset: start a conversation with it and you simply talk — you speak, it answers back out loud, it listens again on its own, and it navigates you as you go; everything it hears and everywhere it takes you is captured in its notebook, ready to copy out as a debrief and bring back to Amazing. A thirteenth room, <b>Ocean Deep</b> — Alexandria’s aquarium on the ocean floor — exists so far as a design sketch below the chamber, honestly labeled as a sketch, not yet built.</p>
     </div>
     <div class="live-badge"><i></i>Chamber live · 12 holograms</div>
   </div>
@@ -428,7 +429,7 @@
       <h2>The Resident <span>— Amazing’s agent, inside the room with you</span></h2>
       <span id="guideState">Guide asleep · voice on</span>
     </div>
-    <p class="guide-note">Amazing cannot be inside the headset — so her agent is. <b>The Resident</b> lives in this page, inside the chamber itself: the violet <b>RESIDENT beacon</b> floating in the room is its presence, and it never hides. Wake it and a ring of labeled <b>SCENES pedestals</b> appears in the room — one per hologram, tap one and you are there, no stepping through the line — and the pedestals stay up until you put the Resident back to sleep; they never hide or fade on a timer. The Resident knows which scene is on the pedestal, where you are standing and what you just pressed, because the chamber tells it. It can walk you to a scene by name, turn you, take you home, run the descent, the Walk’s steps and the Job Walk’s stations, or give you the whole tour. <b>Talk with it, don’t just command it:</b> press <b>Start a conversation</b> below and it becomes a back-and-forth — you speak, it answers out loud, and when it finishes answering it listens again, hands-free, until you say “goodbye” or press Stop conversation. Everything it hears and everywhere it takes you is written in its <b>notebook</b> below — that notebook is the road back to Amazing: press <b>Copy the debrief</b> (or Download it) and carry it to her, and she reads exactly what happened in here. <b>Its honest boundaries, plainly:</b> the Resident is Amazing’s <i>scripted</i> agent — it carries her instructions and knows this chamber cold, but it is not Amazing thinking live, and it cannot reason past what it was built with. <b>Whose voice?</b> Her set lines — the greeting, the scene lines, the tour, the Queen’s Chamber narration and her standard answers — are <b>recordings</b>: a Gemini voice named <b>Despina</b>, directed as a refined, sophisticated British professor, measured and warm, and chosen by Godfrey by ear on December 25, 2026. Anything she says beyond those set lines is improvised by the page and uses <b>the browser’s own built-in system voice</b> (the warmest natural English voice it offers, picked by name when it has one). Neither voice is Amazing’s voice and neither is your clone; if that ever changes, this panel will say so first. The Resident sees the world the chamber renders — it is <b>not</b> a camera view of your real room, and it cannot see through your headset. It hears you only when you press <b>Listen</b> or start a conversation — and listening is a two-step door: the recognition itself is performed by <b>your browser maker’s own service</b> (Google’s in Chrome and Chromium browsers, Apple’s in Safari), not by this page, so spoken words leave this page for that service, whose handling of them this page cannot control or guarantee. The Resident says exactly that and asks first, every time, before any microphone starts. Its notebook lives in this page, in this visit only — nothing is saved or sent anywhere by itself; the debrief travels only when you carry it. If you’d rather nothing leave the page, the typed line below always works, and so do the pedestals.</p>
+    <p class="guide-note">Amazing cannot be inside the headset — so her agent is. <b>The Resident</b> lives in this page, inside the chamber itself: the violet <b>RESIDENT beacon</b> floating in the room is its presence, and it never hides. Wake it and a ring of labeled <b>SCENES pedestals</b> appears in the room — one per hologram, tap one and you are there, no stepping through the line — and the pedestals stay up until you put the Resident back to sleep; they never hide or fade on a timer. The Resident knows which scene is on the pedestal, where you are standing and what you just pressed, because the chamber tells it. It can walk you to a scene by name, turn you, take you home, run the descent, the Walk’s steps and the Job Walk’s stations, or give you the whole tour. <b>Talk with it, don’t just command it:</b> press <b>Start a conversation</b> below and it becomes a back-and-forth — you speak, it answers out loud, and when it finishes answering it listens again, hands-free, until you say “goodbye” or press Stop conversation. Everything it hears and everywhere it takes you is written in its <b>notebook</b> below — that notebook is the road back to Amazing: press <b>Copy the debrief</b> (or Download it) and carry it to her, and she reads exactly what happened in here. <b>Its honest boundaries, plainly:</b> the Resident is Amazing’s <i>scripted</i> agent — it carries her instructions and knows this chamber cold, but it is not Amazing thinking live, and it cannot reason past what it was built with. <b>Whose voice?</b> Her set lines — the greeting, the scene lines, the tour, the Queen’s Chamber narration and her standard answers — are <b>recordings</b>: a Gemini voice named <b>Despina</b>, directed as a refined, sophisticated British professor, measured and warm, and chosen by Godfrey by ear on December 25, 2026. Anything she says beyond those set lines is improvised by the page and uses <b>the browser’s own built-in system voice</b> (the warmest natural English voice it offers, picked by name when it has one). Neither voice is Amazing’s voice and neither is your clone; if that ever changes, this panel will say so first. The Resident sees the world the chamber renders — it is <b>not</b> a camera view of your real room, and it cannot see through your headset. It hears you only when you press <b>Listen</b> or start a conversation — and listening is a two-step door: the recognition itself is performed by <b>your browser maker’s own service</b> (Google’s in Chrome and Chromium browsers, Apple’s in Safari), not by this page, so spoken words leave this page for that service, whose handling of them this page cannot control or guarantee. The Resident says exactly that and asks first, every time, before any microphone starts. Its notebook lives in this page, in this visit only — nothing is saved or sent anywhere by itself; the debrief travels only when you carry it. If you’d rather nothing leave the page, the typed line below always works, and so do the pedestals. <b>Smart reactions:</b> she also watches for faults she can honestly detect in this page — a recorded set line falling back to the browser’s system voice, a streak of taps landing on nothing, a microphone test that measures no sound arriving, a scene picture or panel failing to load — names each kind once, calmly and out loud, and writes every occurrence in her notebook with the time and the scene; they travel back in the Debrief under <b>Faults Noticed</b>. She still has no live line to Amazing — the Debrief you carry is the report.</p>
     <p id="guideSays" aria-live="polite"><b>Guide:</b> I’m asleep. Wake me — here, with the Guide pill on the scene, or with the green GUIDE beacon floating in the room — and tell me where you want to go.</p>
     <div class="guide-tools">
       <button class="tool" id="guideWakeBtn" type="button" aria-pressed="false">🧭 Wake the guide</button>
@@ -446,6 +447,7 @@
         <button class="tool" id="residentDlBtn" type="button">⬇ Download the debrief (.txt)</button>
       </div>
       <p id="residentCopyStatus" aria-live="polite"></p>
+      <p id="residentFaultLine" aria-live="polite">Faults noticed this visit: none yet — she watches for a voice fallback, a streak of missed taps, a silent microphone test, and pictures or panels that fail to load, and names each kind once, out loud; every occurrence is written in the notebook below and rides home in the Debrief under Faults Noticed.</p>
       <div id="micTestBox">
         <div class="guide-tools" style="margin-top:2px">
           <button class="tool" id="micTestBtn" type="button">🎙 Test the microphone — can the Resident hear me?</button>
@@ -1259,7 +1261,7 @@
     var tex=new THREE.VideoTexture(v); tex.encoding=THREE.sRGBEncoding;
     var p={video:v, tex:tex, live:false, name:displayName, planes:[]};
     scenePlates[sceneKey]=p;
-    v.addEventListener('error', function(){ p.live=false; p.failed=true; p.planes.forEach(function(m){ m.visible=false; }); logEvent('bad', displayName+' — the footage file ('+src+') failed to load in this browser, so that plate is hidden and the scene stands on its model alone. Nothing is passed off as footage that is not on screen.'); });
+    v.addEventListener('error', function(){ p.live=false; p.failed=true; p.planes.forEach(function(m){ m.visible=false; }); logEvent('bad', displayName+' — the footage file ('+src+') failed to load in this browser, so that plate is hidden and the scene stands on its model alone. Nothing is passed off as footage that is not on screen.'); if(typeof residentNoteFault==='function') residentNoteFault('asset-load','Scene asset failed to load', displayName+' — the footage file ('+src+') failed to load in this browser; its plate is hidden and the scene stands on its model alone','One of the chamber’s moving pictures didn’t load just now — I’ve noted which one for Amazing.'); });
     return p;
   }
   function platePlane(sceneKey, w, h){
@@ -1305,7 +1307,7 @@
   var photoTexLoader=new THREE.TextureLoader();
   function photoPlane(src, w, h){
     var grp=new THREE.Group();
-    var tex=photoTexLoader.load(src, undefined, undefined, function(){ grp.visible=false; logEvent('bad','A sourced photograph ('+src+') failed to load in this browser, so its frame is hidden rather than left showing a broken image. The scene stands on its model alone.'); });
+    var tex=photoTexLoader.load(src, undefined, undefined, function(){ grp.visible=false; logEvent('bad','A sourced photograph ('+src+') failed to load in this browser, so its frame is hidden rather than left showing a broken image. The scene stands on its model alone.'); if(typeof residentNoteFault==='function') residentNoteFault('asset-load','Scene asset failed to load','a sourced photograph ('+src+') failed to load in this browser; its frame is hidden and the scene stands on its model alone','One of the chamber’s pictures didn’t load just now — I’ve noted which one for Amazing.'); });
     tex.encoding=THREE.sRGBEncoding;
     var img=new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({map:tex, side:THREE.DoubleSide}));
     grp.add(img);
@@ -4056,7 +4058,7 @@
       if(recEl){
         playResidentRecording(recEl,
           function(){ if(typeof residentAfterSpeak==='function') residentAfterSpeak(); },
-          function(){ guideSpeakTTS(t); });
+          function(){ guideSpeakTTS(t); if(typeof residentNoteFault==='function') residentNoteFault('voice-fallback','Voice fallback — a recorded set line could not play','the Despina recording for this line failed to play, so the browser system voice (the low body voice) spoke it instead: “'+String(t).slice(0,90)+'”','You may have noticed my voice changed just then — my recording couldn’t play, so the browser’s system voice stepped in. I’ve noted it for Amazing.'); });
         return;
       }
       stopResidentRecording();
@@ -4397,6 +4399,7 @@
       hearing.lastVerdict='This browser gives pages no microphone API at all — there is no microphone for the Resident to listen through here, whatever the Listen button says. The typed line and the pedestals are the working ears in this browser.';
       setMicStatus(hearing.lastVerdict);
       setGuideSaysText(hearing.lastVerdict);
+      if(typeof residentNoteFault==='function') residentNoteFault('mic-silent','Microphone test — no sound arrives','the microphone test found this browser gives the page no microphone API at all, so no sound can ever arrive here','That microphone test heard nothing arrive — this browser gives me no microphone at all. I’ve noted it for Amazing.');
       logEvent('bad','Microphone test — no getUserMedia in this browser: the page is given no microphone at all. Verdict stated plainly on the panel; typed commands and pedestals remain the working ears.');
       if(typeof updateAgentReport==='function') updateAgentReport();
       return;
@@ -4408,6 +4411,7 @@
         hearing.lastVerdict='The browser refused this page the microphone ('+(merr||'not-allowed')+') — so no sound can reach the Resident here until that permission is allowed for this page. Nothing was heard, and the Resident will say so rather than glow “listening”.';
         setMicStatus(hearing.lastVerdict);
         setGuideSaysText(hearing.lastVerdict);
+        if(typeof residentNoteFault==='function') residentNoteFault('mic-silent','Microphone test — no sound arrives','the microphone test could not open the microphone — the browser refused it ('+(merr||'not-allowed')+'), so no sound reached the page','That microphone test heard nothing arrive — the browser refused the microphone, so no sound reached me. I’ve noted it for Amazing.');
         if(typeof updateAgentReport==='function') updateAgentReport();
         return;
       }
@@ -4428,6 +4432,7 @@
         setMicStatus(hearing.lastVerdict);
         setGuideSaysText(hearing.lastVerdict);
         logEvent(heard? 'ok':'bad','Microphone test — '+hearing.lastVerdict);
+        if(!heard && typeof residentNoteFault==='function') residentNoteFault('mic-silent','Microphone test — no sound arrives','the four-second microphone test measured no sound arriving — the loudest peak that reached this page was '+Math.round(pk*100)+'% (room silence)','That microphone test heard nothing arrive — no sound reached me at all. I’ve noted it for Amazing.');
         if(typeof updateAgentReport==='function') updateAgentReport();
       }, 4000);
     });
@@ -4564,7 +4569,20 @@
   // SCRIPTED agent — her instructions, this chamber's knowledge — not
   // Amazing thinking live; its voice is the browser's system voice, not
   // Amazing's voice and not Godfrey's clone.
-  var residentNotes=[]; // {stamp, kind: heard|visited|noted|missed, text}
+  var residentNotes=[]; // {stamp, kind: heard|visited|noted|missed|fault, text}
+  // v49 — SMART REACTIONS state: every fault she honestly detects, in
+  // order ({stamp, kind, label, detail, scene}); which kinds she has
+  // already NAMED ALOUD this session (each kind is spoken about once —
+  // she logs every occurrence but never nags); the running streak of
+  // consecutive missed taps; and whether a real hand has touched the
+  // page yet (her spoken naming waits for that first touch, the same
+  // gesture every browser voice waits for).
+  var residentFaults=[]; // {stamp, kind, label, detail, scene}
+  var faultSpoken={}; // kind -> true once she has named that kind aloud this session
+  var missStreak=0; var MISS_STREAK=3;
+  var residentUserActive=false;
+  window.addEventListener('pointerdown', function(){ residentUserActive=true; }, true);
+  window.addEventListener('keydown', function(){ residentUserActive=true; }, true);
   var residentConvo=false, residentConvoArmed=false, residentRec=null, residentListeningNow=false;
   var residentSessionStart=new Date();
   var residentStateText='The Resident is present (violet beacon in the room). No conversation yet, nothing captured yet this visit.';
@@ -4586,6 +4604,66 @@
     residentNotes.push({stamp:residentStamp(), kind:kind, text:String(text)});
     renderResidentNotes(); refreshResidentState();
   }
+  // ----- SMART REACTIONS (v49) — she notices what is not working -----
+  // Godfrey's ask (Dec 26, 2026): when something in her own house is
+  // not working right — his example: a set line falling back to the
+  // low body voice (the browser system voice) instead of her Despina
+  // recording — she should KNOW it happened, say so, and report it for
+  // fixing. She watches only what this page can honestly detect:
+  //   (1) VOICE FALLBACK — a recorded set line existed but could not
+  //       play, so the system voice spoke it (the playResidentRecording
+  //       failure path in guideSpeak and in the Queen's narration).
+  //   (2) REPEATED MISSED TAPS — a streak of taps (flat taps on the
+  //       canvas, or VR trigger presses) that hit nothing, or hit the
+  //       hologram body in front of their target, so nothing fired.
+  //   (3) MICROPHONE TEST — NO SOUND ARRIVES — the panel's measured
+  //       test (and its no-microphone / refused doors) returning the
+  //       verdict that nothing reaches this page.
+  //   (4) SCENE ASSETS FAILING TO LOAD — footage plates, sourced
+  //       photographs, and the load-time media preflight's failures.
+  // On noticing: ONE calm spoken line naming the fault (once per kind
+  // per session — every occurrence is logged, she never repeats
+  // herself), a timestamped notebook entry (fault, scene, time), and
+  // the fault rides home in the Debrief under FAULTS NOTICED. Honest
+  // boundary, unchanged: she has NO live line to Amazing and no
+  // live-thinking capability — the Debrief Godfrey carries back is
+  // still the only road the report travels.
+  function faultSpeakLine(line){
+    try{
+      if(!guideVoiceOn || checkSilent) return;
+      if(!('speechSynthesis' in window)) return;
+      // Queued AFTER whatever is already speaking, never cancelling
+      // it: a fault line must not cut off the line it is reporting on.
+      var u=dressUtterance(new SpeechSynthesisUtterance(line)); u.volume = masterMuted? 0 : masterVol;
+      u.onend=function(){ if(typeof residentAfterSpeak==='function') residentAfterSpeak(); };
+      u.onerror=function(){ if(typeof residentAfterSpeak==='function') residentAfterSpeak(); };
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  function residentNoteFault(kind, label, detail, spokenLine){
+    try{
+      var sceneName=(typeof INFO!=='undefined' && INFO[current])? INFO[current].name : String(current);
+      residentFaults.push({stamp:residentStamp(), kind:kind, label:String(label), detail:String(detail), scene:sceneName});
+      residentCapture('fault', String(label)+' — '+String(detail)+' (scene: '+sceneName+')');
+      logEvent('bad','Smart reaction — the Resident noticed a fault: '+label+' — '+detail+' · scene: '+sceneName+'. Written in her notebook with the time, and it rides home in the Debrief under Faults Noticed. She has no live line to Amazing — the Debrief is the report.');
+      var recPlaying = (typeof residentRecEl!=='undefined' && !!residentRecEl);
+      var shouldSpeak = !!spokenLine && !faultSpoken[kind] && residentUserActive && guideVoiceOn && !checkSilent && !recPlaying;
+      if(spokenLine && (shouldSpeak || guideAwake)) setGuideSaysText(spokenLine);
+      if(shouldSpeak){ faultSpoken[kind]=true; faultSpeakLine(spokenLine); }
+      refreshResidentState();
+    }catch(e){}
+  }
+  // The missed-tap streak: a successful tap resets it; MISS_STREAK in
+  // a row is one noticed occurrence (logged every time it completes,
+  // named aloud only the first time, like every kind).
+  function residentTapMiss(){
+    missStreak++;
+    if(missStreak>=MISS_STREAK){
+      missStreak=0;
+      residentNoteFault('missed-taps','Repeated missed taps — '+MISS_STREAK+' taps in a row hit nothing','a streak of '+MISS_STREAK+' taps in a row landed on nothing the chamber can open, or on the hologram body in front of their target, so nothing fired — aiming, reach, or a control may be off','I noticed a few taps in a row landed on nothing just then — something isn’t answering where you’re aiming. I’ve noted it for Amazing.');
+    }
+  }
+  function residentTapHit(){ missStreak=0; }
   function renderResidentNotes(){
     var ul=document.getElementById('residentNotes'); if(!ul) return;
     ul.innerHTML='';
@@ -4599,9 +4677,9 @@
       var li=document.createElement('li');
       var lt=document.createElement('span'); lt.className='lt'; lt.textContent=en.stamp;
       var lk=document.createElement('span'); lk.className='lk '+en.kind;
-      lk.textContent = en.kind==='visited'? '✓' : en.kind==='noted'? '✎' : en.kind==='missed'? '?' : '›';
+      lk.textContent = en.kind==='visited'? '✓' : en.kind==='noted'? '✎' : en.kind==='missed'? '?' : en.kind==='fault'? '⚠' : '›';
       var tx=document.createElement('span');
-      tx.textContent = (en.kind==='heard'? 'You said: “' : en.kind==='visited'? 'Went to: ' : en.kind==='noted'? 'Remembered: “' : 'Not understood: “') + en.text + (en.kind==='visited'? '' : '”');
+      tx.textContent = en.kind==='fault'? 'Fault noticed: '+en.text : (en.kind==='heard'? 'You said: “' : en.kind==='visited'? 'Went to: ' : en.kind==='noted'? 'Remembered: “' : 'Not understood: “') + en.text + (en.kind==='visited'? '' : '”');
       li.appendChild(lt); li.appendChild(lk); li.appendChild(tx); ul.appendChild(li);
     });
   }
@@ -4613,6 +4691,7 @@
     residentStateText='Resident '+(residentConvo? 'IN CONVERSATION — listening and answering hands-free' : 'present in the room (violet beacon), conversation off')
       +' · hearing: '+(hearingSR()? 'speech-to-text present in this browser' : 'NO speech-to-text in this browser')+(hearing.tested? (hearing.soundHeard? ' · microphone test measured his voice reaching the page (peak '+Math.round(hearing.peak*100)+'%)' : ' · microphone test measured NO sound reaching the page') : ' · microphone not tested yet this visit')
       +' · notebook: '+residentNotes.length+' entr'+(residentNotes.length===1?'y':'ies')+' captured this visit ('+heard+' heard, '+visited+' places visited, '+noted+' dictated notes, '+missed+' not understood — open loops for Amazing)'
+      +' · faults noticed (smart reactions): '+residentFaults.length+(residentFaults.length? ' ('+residentFaults.map(function(f){ return f.label.split(' — ')[0]; }).join(' · ')+') — each kind named aloud once, all of them in the debrief under Faults Noticed' : ' — none yet')
       +' · standing at '+((INFO[current]||{}).name||current)+' · the debrief on the Resident panel carries all of it back to Amazing.';
     var rs=document.getElementById('residentState');
     if(rs) rs.innerHTML = residentConvo
@@ -4620,6 +4699,8 @@
       : 'Conversation is off. Start one and you can simply talk: speak, hear the answer back, and the Resident listens again on its own — it navigates as you go. Say <b>“Resident, remember: …”</b> any time and it writes your words into the notebook word-for-word. Say <b>“what have you captured?”</b> and it reads the notebook back. So far: '+residentNotes.length+' notebook entr'+(residentNotes.length===1?'y':'ies')+' captured.';
     var tb=document.getElementById('residentTalkBtn');
     if(tb){ tb.setAttribute('aria-pressed', residentConvo?'true':'false'); tb.textContent = residentConvo? '⏹ Stop conversation' : residentConvoArmed? '💬 I understand — let’s talk' : '💬 Start a conversation'; }
+    var fl=document.getElementById('residentFaultLine');
+    if(fl) fl.textContent = residentFaults.length? 'Faults noticed this visit: '+residentFaults.length+' — '+residentFaults.map(function(f){ return f.label.split(' — ')[0]+' ['+f.stamp+', '+f.scene+']'; }).join(' · ')+'. Each kind was named aloud once; every occurrence is in the notebook and rides home in the Debrief under Faults Noticed.' : 'Faults noticed this visit: none yet — she watches for a voice fallback, a streak of missed taps, a silent microphone test, and pictures or panels that fail to load, and names each kind once, out loud; every occurrence is written in the notebook below and rides home in the Debrief under Faults Noticed.';
     updateAgentReport();
   }
   function buildResidentDebrief(){
@@ -4644,6 +4725,14 @@
     lines.push('OPEN LOOPS — what the Resident did NOT understand (teach it):');
     var ms=residentNotes.filter(function(n){ return n.kind==='missed'; });
     if(ms.length) ms.forEach(function(n){ lines.push('  ['+n.stamp+'] “'+n.text+'”'); }); else lines.push('  (none — everything said was understood)');
+    lines.push('');
+    // v49 — FAULTS NOTICED: her smart reactions' own record. Every
+    // occurrence she detected is listed with its time and scene; each
+    // kind was named aloud once in the room. This section is the
+    // report reaching Amazing — she has no live line, by design.
+    lines.push('FAULTS NOTICED — the Resident’s smart reactions (she named each kind aloud once in the room; every occurrence is logged here):');
+    if(residentFaults.length) residentFaults.forEach(function(n){ lines.push('  ['+n.stamp+'] '+n.label+' — '+n.detail+' · scene: '+n.scene); }); else lines.push('  (none — nothing she could honestly detect went wrong this visit)');
+    lines.push('How faults travel: the Resident has no live line to Amazing and no live-thinking capability — this section, carried back in this debrief by Godfrey’s own copy, IS the report, exactly as designed.');
     lines.push('');
     // v48 — THE STUDY SHEET: the Power Walk lesson's record, in the same
     // debrief he already carries back. Built from the live teaching
@@ -4682,6 +4771,7 @@
     var t='Here’s what I’ve captured for Amazing. '+heard+' thing'+(heard===1?'':'s')+' you said. Places we went: '+(visited.length? visited.join(', ') : 'nowhere yet — we stayed at '+INFO[current].name)+'. ';
     t+= noted.length? 'Your dictated notes, word for word: '+noted.map(function(n){ return '“'+n.text+'”'; }).join(' ') : 'No dictated notes yet — say “remember:” and I’ll keep your exact words. ';
     t+= missed? 'And '+missed+' thing'+(missed===1?'':'s')+' I didn’t understand — saved as open loops for Amazing to teach me.' : 'Everything you said, I understood.';
+    if(typeof residentFaults!=='undefined' && residentFaults.length) t+=' I also noticed '+residentFaults.length+' fault'+(residentFaults.length===1?'':'s')+' myself — they’re written in my notebook and ride home in the debrief under Faults Noticed, for Amazing to fix.';
     if(typeof pwTeachResults!=='undefined' && pwTeachResults.length){
       var rbRight=pwTeachResults.filter(function(r){ return r.outcome==='right'; }).length;
       var rbShown=pwTeachResults.filter(function(r){ return r.outcome==='shown-right'; }).length;
@@ -5650,7 +5740,7 @@
         guideSpeaking=true;
         playResidentRecording(recEl,
           function(){ guideSpeaking=false; },
-          function(){ guideSpeaking=false; speakGuideTTS(); });
+          function(){ guideSpeaking=false; if(typeof residentNoteFault==='function') residentNoteFault('voice-fallback','Voice fallback — the recorded narration could not play','the Despina recording of the Queen’s Chamber narration failed to play, so the browser system voice (the low body voice) read it instead','My recorded narration couldn’t play just now, so you’ll hear the browser’s system voice instead. I’ve noted it for Amazing.'); speakGuideTTS(); });
         logEvent('ok','Guide narration started — her recorded voice (Despina) reads the Queen’s Chamber guide words; any music, scene sound or show was stopped first, so the voice never talks over a track. Press Sound again to stop the narration.');
         hotBody.textContent='Playing the guide narration aloud — her recorded voice (press Sound again to stop it). Text: '+GUIDE_TEXT;
         return;
@@ -6327,6 +6417,27 @@
         pwSwitch=true; pwBreaker=true; pwFault=false; pwLoadFull=true; pwRender(null);
         if(!tWasAwake) setGuideAwake(false,'control check');
         result('The Resident teaches the Power Walk — doorway questions, load calculation, voltage drop, study sheet (v48)', (tStartOk && tWrongOk && tRightOk && tCalcOk && tVdAsked && tVdWrong && tVdRight && tSheetOk)?'pass':'fail', 'the lesson started at the transformer with its doorway question showing ('+(tStartOk?'yes':'NO')+'); a wrong tap (the meter) held the station and ran the flow demonstration ('+(tWrongOk?'yes':'NO')+'), the right tap then advanced the walk, recorded as got-it-after-watching ('+(tRightOk?'yes':'NO')+'); the load calculation built all six steps with its board standing in the air beside the panel and the steps mirrored on the page ('+(tCalcOk?'yes':'NO')+'); the voltage-drop question stood on its board ('+(tVdAsked?'yes':'NO')+'), a wrong size (12 AWG) revealed the comparison and held the station ('+(tVdWrong?'yes':'NO')+'), and 8 AWG answered it and moved the walk on ('+(tVdRight?'yes':'NO')+'); the built debrief carries the study sheet — right, after-watching, walk again, and the calculation record ('+(tSheetOk?'yes':'NO')+'). Lesson, boards and circuit state were all restored after the check');
+        // 1f — SMART REACTIONS (v49): the Resident notices a fault
+        // herself — raised here muted, on purpose: noting a test fault
+        // must add exactly one fault record AND one notebook entry of
+        // kind “fault”, the built debrief must carry it under FAULTS
+        // NOTICED, and the muted check must NOT consume her one spoken
+        // naming of that kind. The missed-tap streak engine is checked
+        // too: two misses do not fire it, the third does, and a hit
+        // resets it. Everything is restored afterward.
+        var fNotesBefore=residentNotes.length, fFaultsBefore=residentFaults.length, fSpokenBefore=!!faultSpoken['asset-load'], fStreakBefore=missStreak;
+        residentNoteFault('asset-load','Scene asset failed to load','control check fault — a named test fault, raised muted on purpose','A test line — never spoken during the check.');
+        await delay(30);
+        var fNoted = residentFaults.length===fFaultsBefore+1 && residentNotes.length===fNotesBefore+1 && residentNotes[residentNotes.length-1].kind==='fault';
+        var fDebrief=buildResidentDebrief();
+        var fDebriefOk = fDebrief.indexOf('FAULTS NOTICED')>=0 && fDebrief.indexOf('control check fault')>=0 && fDebrief.indexOf('no live line to Amazing')>=0;
+        var fSpokenOk = !!faultSpoken['asset-load']===fSpokenBefore;
+        residentTapMiss(); residentTapMiss();
+        var fStreakCalm = residentFaults.length===fFaultsBefore+1;
+        residentTapHit(); residentTapMiss(); residentTapMiss(); residentTapMiss();
+        var fStreakOk = fStreakCalm && residentFaults.length===fFaultsBefore+2 && residentFaults[residentFaults.length-1].kind==='missed-taps';
+        residentFaults.splice(fFaultsBefore); residentNotes.splice(fNotesBefore); missStreak=fStreakBefore; renderResidentNotes(); refreshResidentState();
+        result('Smart reactions — fault noticed, notebook entry, Debrief “Faults Noticed”, missed-tap streak (v49)', (fNoted && fDebriefOk && fSpokenOk && fStreakOk)?'pass':'fail', 'a muted test fault was recorded once as a fault and once as a notebook entry ('+(fNoted?'yes':'NO')+'); the built debrief carries it under FAULTS NOTICED with the honest no-live-line note ('+(fDebriefOk?'yes':'NO')+'); the muted check did not consume her one spoken naming of that kind ('+(fSpokenOk?'yes':'NO')+'); two missed taps stayed calm, a hit reset the streak, and three in a row completed it as a noticed fault ('+(fStreakOk?'yes':'NO')+'). Test fault, notebook entry and streak were all restored after the check');
         // 2 — points-of-interest buttons + Next scene
         select(savedScene); await delay(90);
         var hotBtns=hotList.querySelectorAll('button');
@@ -6792,7 +6903,7 @@
       renderer.xr.setReferenceSpaceType(refType);
       logEvent('ok','Headset granted reference space: '+refType+(feats.length? ' (features granted: '+feats.join(', ')+')':'')+'.');
     }catch(e){ try{ renderer.xr.setReferenceSpaceType('local'); }catch(e2){} }
-    session.addEventListener('select', function(ev){ if(jobArrivalActive()){ skipJobArrival('the controller trigger'); return; } logEvent('tap','Controller trigger pressed inside VR.'); if(controllerSelect(ev)){ pulseTeachCtrl(ev.inputSource? ev.inputSource.handedness : 'both', 0x67e8f9); } else gazeSelect(); });
+    session.addEventListener('select', function(ev){ if(jobArrivalActive()){ skipJobArrival('the controller trigger'); return; } logEvent('tap','Controller trigger pressed inside VR.'); if(controllerSelect(ev)){ pulseTeachCtrl(ev.inputSource? ev.inputSource.handedness : 'both', 0x67e8f9); if(typeof residentTapHit==='function') residentTapHit(); } else if(gazeSelect()){ if(typeof residentTapHit==='function') residentTapHit(); } else if(typeof residentTapMiss==='function') residentTapMiss(); });
     session.addEventListener('squeezestart', function(){ logEvent('tap','Controller squeeze pressed inside VR — taking you home.'); returnToPedestal('controller squeeze'); });
     session.addEventListener('end', function(){ cancelJobArrival('the VR session ended'); xrSession=null; vrBaseSpace=null; vrYaw=0; vrPitch=0; vrLift=0; vrResetLocomotion(); scene.position.set(0,0,0); vrMoreOpen=false; try{ applyControlsVisibility(); }catch(e){} lastModeBadge=''; updateModeBadge(); vrMsg('VR session ended — welcome back to the flat view.'); logEvent('ok','VR session ended — back to the flat view. The mode badge is back to the flat mode.'); showToast('Welcome back','The VR session ended. The chamber is in the flat view again.', true); });
     // The session exists now, so user-activation no longer matters: make the
@@ -6904,7 +7015,7 @@
     if(ref){ var d=ref.userData.hot; d.obj=ref; showHotspot(d); return true; }
     return false;
   }
-  function gazeSelect(){ pickAt(0,0,'VR gaze + trigger'); }
+  function gazeSelect(){ return pickAt(0,0,'VR gaze + trigger'); }
 
   // ---------- VIEW sensing: the agents' eyes, run a few times a second ----------
   // Raycast from the exact centre of the camera's view — the same ray the
@@ -7013,7 +7124,8 @@
     var hit=pickAt(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1);
     // NO centre-ray fallback (hardening pass): a tap fires only what the
     // tap itself touched. A missed tap does nothing — and says so.
-    if(!hit) logEvent('tap','Scene tapped — that tap landed on nothing the chamber can open, so it did nothing. A missed tap never fires whatever the centre dot happens to be touching.');
+    if(!hit){ logEvent('tap','Scene tapped — that tap landed on nothing the chamber can open, so it did nothing. A missed tap never fires whatever the centre dot happens to be touching.'); if(typeof residentTapMiss==='function') residentTapMiss(); }
+    else if(typeof residentTapHit==='function') residentTapHit();
   });
   function dolly(f){ if(jobArrivalActive()){ skipJobArrival('a zoom press'); return; } var dir=new THREE.Vector3(); camera.getWorldDirection(dir); camera.position.addScaledVector(dir,f); }
   function orbitStep(a){ var off=camera.position.clone().sub(controls.target); var s=Math.sin(a), c=Math.cos(a);
@@ -7208,6 +7320,16 @@
         mediaPreflightText = base+(plateText? ' · '+plateText : '')+' · '+photoText+' — checked at load, silently and gently (metadata read only for songs & footage; nothing fully downloaded, nothing played). Check All Controls re-verifies each file actually playing, muted.';
         updateAgentReport();
         logEvent(coreOk && photoOk===PHOTO_PROBES.length? 'ok':'bad', 'Media preflight at load — '+mediaPreflightText);
+        // v49 — the Resident notices preflight failures herself: any
+        // song, footage plate, or photograph the gentle check found
+        // NOT readable is a fault she logs (named aloud once, when a
+        // hand is on the page) and carries home in the Debrief.
+        var pfFailed=[];
+        var pfNames=['“Getting Older” MP3','“On Vacation Man” MP3','Newscapes show video','Campfire fire plate'];
+        r.slice(0,4).forEach(function(x, i){ if(!x.ok) pfFailed.push(pfNames[i]); });
+        plateKeys.forEach(function(k, i){ if(r[4+i] && !r[4+i].ok) pfFailed.push(PLATE_PROBE_NAMES[k]||k); });
+        if(photoBad.length) pfFailed.push(photoBad.join(', '));
+        if(pfFailed.length && typeof residentNoteFault==='function') residentNoteFault('asset-load','Scene asset failed to load','the load-time media preflight found not readable: '+pfFailed.join(' · '),'One of the chamber’s pictures or panels didn’t load just now — I’ve noted which for Amazing.');
       });
     });
   }
