@@ -558,7 +558,7 @@
         <li><span><b>Open this page</b> in your headset’s browser — the chamber loads as a full 3D scene, no install.</span></li>
         <li><span><b>Tap Enter VR</b> on the pedestal bar at the bottom of the scene — it sits right there with Controls, ⌂ Home and Step Inside, no scrolling needed. If this copy of the chamber is running inside a frame, Enter VR will say so plainly and offer the standalone chamber instead: this framed copy cannot do VR, so open the unframed copy and press Enter VR there. If this device has no headset, the status line below the scene will say exactly what happened, request by request — on the headset itself it starts the immersive WebXR view: you’re surrounded by the scene, and you look around by turning your head.</span></li>
         <li><span><b>Get around it — in any mode:</b> the scene starts clean, and one summon brings the controls up: the small <b>Controls</b> beacon inside the scene (or the Controls button on the scene). <b>Turn Left / Right</b> snap 40° around the hologram, <b>Circle the Hologram</b> orbits for you until you stop it, and <b>Front / Back / Left / Right / Above</b> jump you to that side in one tap. You can never be lost: <b>Return to Pedestal</b> is always showing and restores the home view in one tap.</span></li>
-        <li><span><b>Or use the controls inside the scene itself</b> — summon them with the small <b>Controls</b> beacon and they float around the pedestal in every scene: two big <b>turn arrows</b>, five <b>viewpoint orbs</b> (Front / Back / Left / Right / Above — Above is a fixed perch, never free flight), a ring of <b>floor stepping-stones</b> that step you to that side of the hologram, and one amber <b>⌂ HOME beacon</b>. The amber <b>♪ MUSIC SHELF</b> at the front of the pedestal — song picks, Play/Pause, Stop — answers the same way. In walk-inside, rest the centre dot on one and hold your gaze about two seconds — the amber ring fills, then it fires; look away and the hold cancels. At the pedestal, looking alone never fires anything. A tap fires only the control the tap itself lands on — a missed tap does nothing. In true VR the same objects answer the controller trigger, a thumbstick flick left or right snaps your turn, pushing the thumbstick forward or back glides you smoothly that way — ease off and you glide to a stop — the A/X button rises gently and B/Y lowers, and a squeeze takes you home. The page’s other jobs are in the room too: <b>SCENE SOUND</b> works the Sound button (in the Queen’s Chamber it starts and stops the guide narration), <b>VOL − / VOL +</b> and <b>MUTE</b> work the master volume, <b>◆ PREV SCENE</b> steps back one hologram (the cyan diamond steps forward), <b>↻ CIRCLE</b> orbits you in any mode — VR included — <b>⏸ PAUSE SPIN</b> stills the turntable, and inside Lucerne Dry Lake a <b>▶ PLAY THE SHOW</b> control works the show video. In true VR your controllers are drawn in the room where your hands are — hologram-styled, each with a short ray and a small label stack that teaches as you go: <b>thumbstick glides, A/X rises, B/Y lowers, a sideways flick of the stick turns</b> — and a soft ring flashes on a controller whenever a push lands, so you can see your guidance was received; while you glide, the rings brighten with your push. In VR the summoned controls also open movement-first — turn arrows, viewpoint orbs, stepping-stones and HOME — with the music shelf, sound and volume one press away behind the <b>MORE</b> chip under the Controls beacon.</span></li>
+        <li><span><b>Or use the controls inside the scene itself</b> — summon them with the small <b>Controls</b> beacon and they float around the pedestal in every scene: two big <b>turn arrows</b>, five <b>viewpoint orbs</b> (Front / Back / Left / Right / Above — Above is a fixed perch, never free flight), a ring of <b>floor stepping-stones</b> that step you to that side of the hologram, and one amber <b>⌂ HOME beacon</b>. The amber <b>♪ MUSIC SHELF</b> at the front of the pedestal — song picks, Play/Pause, Stop — answers the same way. In walk-inside, rest the centre dot on one and hold your gaze about two seconds — the amber ring fills, then it fires; look away and the hold cancels. At the pedestal, looking alone never fires anything. A tap fires only the control the tap itself lands on — a missed tap does nothing. In true VR the same objects answer the controller trigger: pushing a thumbstick forward or back glides you smoothly that way — ease off and you glide to a stop — pushing the RIGHT stick sideways slides you that way (right goes right, smooth, never a turn), a flick of the LEFT stick sideways snaps your turn, the A/X button rises gently and B/Y lowers, and a squeeze takes you home. The page’s other jobs are in the room too: <b>SCENE SOUND</b> works the Sound button (in the Queen’s Chamber it starts and stops the guide narration), <b>VOL − / VOL +</b> and <b>MUTE</b> work the master volume, <b>◆ PREV SCENE</b> steps back one hologram (the cyan diamond steps forward), <b>↻ CIRCLE</b> orbits you in any mode — VR included — <b>⏸ PAUSE SPIN</b> stills the turntable, and inside Lucerne Dry Lake a <b>▶ PLAY THE SHOW</b> control works the show video. In true VR your controllers are drawn in the room where your hands are — hologram-styled, each with a short ray and a small label stack at the controller itself that teaches as you go, then quiets down while you move: <b>thumbstick glides, the right stick sideways slides, A/X rises, B/Y lowers, a flick of the left stick sideways snap-turns</b> — and a soft ring flashes on a controller whenever a push lands, so you can see your guidance was received; while you glide, the rings brighten with your push. In VR the summoned controls also open movement-first — turn arrows, viewpoint orbs, stepping-stones and HOME — with the music shelf, sound and volume one press away behind the <b>MORE</b> chip under the Controls beacon.</span></li>
         <li><span><b>Put your music on:</b> the shelf under the scene holds your own recordings — “Getting Older” and “On Vacation Man” — beside the synthesized guitar placeholder. One source at a time; the Agent Report names exactly which one is playing. Summon Controls and the same shelf is floating inside the scene at the front of the pedestal, so you can pick a song and press Play without leaving the room.</span></li>
         <li><span><b>Do things inside:</b> look at a glowing marker and press the trigger to hear/see what it is and its honesty label. Look at the floating cyan diamond and press to step to the next scene.</span></li>
         <li><span><b>If a press seems to do nothing,</b> check the banner that appears on the scene and the chamber log below the buttons — every press is recorded there with what the chamber did back, so you can read it to Amazing and the agents can see exactly what worked.</span></li>
@@ -761,12 +761,20 @@
   // before this script runs. A press opens it as a fresh top-level
   // tab via the plain anchor alone (see the note under
   // refreshStandaloneEscape), never as a navigation of the framed
-  // copy itself. When this page was itself opened with the
-  // #thoughtwalk deep link, the escape carries that hash across,
-  // so the standalone copy opens on The Walk too.
+  // copy itself. When this page was itself opened with a scene
+  // deep link, the escape carries that hash across, so the
+  // standalone copy opens on the same scene too. v38: the carry
+  // covers EVERY scene key — v37 carried only #thoughtwalk, so a
+  // #jobwalk arrival escaped to the standalone copy with no hash
+  // and landed on the default scene (The Guitar) instead of the
+  // Job Walk the visitor had asked for.
   var STANDALONE_PUBLIC_URL='https://purposemaster.github.io/worldforge-hologram-chamber/';
   function standaloneUrl(){
-    try{ if(/(#|[?&]scene=)thoughtwalk/.test(window.location.hash+' '+window.location.search)) return STANDALONE_PUBLIC_URL+'#thoughtwalk'; }catch(e){}
+    try{
+      var want=(window.location.hash||'').replace(/^#\/?/,'').split(/[&?]/)[0].trim().toLowerCase();
+      if(!want && window.location.search){ var m=/[?&]scene=([^&]*)/i.exec(window.location.search); if(m) want=decodeURIComponent(m[1]).trim().toLowerCase(); }
+      if(want && typeof ORDER!=='undefined' && ORDER.indexOf(want)>=0) return STANDALONE_PUBLIC_URL+'#'+want;
+    }catch(e){}
     return STANDALONE_PUBLIC_URL;
   }
   function needsStandaloneEscape(){ return xrPolicyState()==='BLOCKED' || inAppFrame(); }
@@ -3203,7 +3211,11 @@
   // live drive and its clock for dropout forgiveness (A1), and the
   // edge-glow levels for fence / hover-band feedback (A5).
   var vrGlideHeading=null, vrGlideSign=0, vrLastDrive=0, vrLastDriveAge=9, vrEdgeGlowFence=0, vrEdgeGlowHover=0, vrEdgeLogAge=9, vrFenceRing=null, vrPrevHoverIn=0, vrDriveTarget=0;
-  function vrResetLocomotion(){ vrPosX=0; vrPosZ=0; vrHover=0; vrVelX=0; vrVelZ=0; vrVelY=0; vrMoveActive=false; vrGlideHeading=null; vrGlideSign=0; vrLastDrive=0; vrLastDriveAge=9; vrEdgeGlowFence=0; vrEdgeGlowHover=0; vrEdgeLogAge=9; }
+  // v38: the lateral slide's own dropout memory and heading-locked
+  // right vector (captured with the heading, so a slide never bends
+  // when the visitor looks around mid-push either).
+  var vrLastDriveL=0, vrGlideRight=null;
+  function vrResetLocomotion(){ vrPosX=0; vrPosZ=0; vrHover=0; vrVelX=0; vrVelZ=0; vrVelY=0; vrMoveActive=false; vrGlideHeading=null; vrGlideSign=0; vrLastDrive=0; vrLastDriveL=0; vrGlideRight=null; vrLastDriveAge=9; vrEdgeGlowFence=0; vrEdgeGlowHover=0; vrEdgeLogAge=9; }
   function vrEnsureFenceRing(){
     if(vrFenceRing) return vrFenceRing;
     try{
@@ -3234,9 +3246,15 @@
   // Polled once per frame from the render loop, only while presenting.
   // Stick Y (axes[3], or axes[1] on two-axis pads) glides forward/back
   // along the heading captured when the push began (v36 A4 heading
-  // lock — looking around mid-glide no longer bends the path); stick X
-  // keeps its snap-turn job in the loop (with the v36 A3 diagonal
-  // guard) and is not read here. A/X (button 4) rises, B/Y (button 5)
+  // lock — looking around mid-glide no longer bends the path). v38
+  // split-stick rule (Godfrey, live in the headset, Dec 25): stick X
+  // is read HERE only from the RIGHT controller — a smooth lateral
+  // SLIDE (strafe) along the heading-locked right vector, push right
+  // = move right, push left = move left, with the same intent-shaped
+  // curve, easing and fence as the forward glide; the right stick's
+  // sideways input never snaps and never rotates the visitor. The
+  // LEFT stick's X keeps the snap-turn job in the loop (with the v36
+  // A3 diagonal guard) — turning lives on the left hand only. A/X (button 4) rises, B/Y (button 5)
   // lowers, on either controller — the stronger single input only,
   // never the sum of both (v36 A8). Top glide speed is unchanged, a
   // gentle ~1.1 m/s; the input curve and easing are intent-shaped
@@ -3250,13 +3268,20 @@
   var VR_GLIDE_SPEED=1.1, VR_HOVER_SPEED=0.55, VR_GLIDE_RADIUS=6.0;
   function vrGlideStep(dt){
     if(!xrSession) return;
-    var fwdIn=0, hoverIn=0;
+    var fwdIn=0, hoverIn=0, latIn=0;
     try{
       xrSession.inputSources.forEach(function(src){
         var gp=src.gamepad; if(!gp) return;
         var ax=gp.axes||[];
         var yv = ax.length>3? ax[3] : (ax.length>1? ax[1] : 0);
         if(Math.abs(yv)>Math.abs(fwdIn)) fwdIn=yv;
+        // v38 — the slide belongs to the RIGHT stick: only a non-left
+        // source's X is read here (the left stick's X is the snap
+        // turn, polled in the loop, and is never read as a slide).
+        if(src.handedness!=='left'){
+          var xv = ax.length>2? ax[2] : (ax.length>0? ax[0] : 0);
+          if(Math.abs(xv)>Math.abs(latIn)) latIn=xv;
+        }
         if(gp.buttons){
           // A8 — hover takes the MAX, never the sum: each controller
           // offers -1, 0 or +1, and the strongest single offer wins,
@@ -3284,32 +3309,46 @@
     // axis, and up means forward.
     var dz=0.12, mag=Math.abs(fwdIn);
     var drive = mag>dz? Math.pow(Math.min(1,(mag-dz)/(1-dz)), 0.7) * (fwdIn<0? 1 : -1) : 0;
+    // v38 — the lateral slide is shaped by the SAME intent curve as
+    // the forward glide (same deadzone, same 0.7 power, same top
+    // speed): stick right reads positive on the axis, and positive
+    // means RIGHT — the direction is the push's own, never inverted.
+    var magL=Math.abs(latIn);
+    var driveL = magL>dz? Math.pow(Math.min(1,(magL-dz)/(1-dz)), 0.7) * (latIn>0? 1 : -1) : 0;
     // A1 — dropout forgiveness: a brief stick dropout (< 120 ms — a
     // thumb re-grip, a polling gap) holds the last live drive instead
     // of zeroing the target, so motion never stutters out mid-push.
-    if(drive!==0){ vrLastDrive=drive; vrLastDriveAge=0; }
+    // v38: the forgiveness memory is a vector — forward and slide
+    // components are held (and expire) together.
+    if(drive!==0 || driveL!==0){ vrLastDrive=drive; vrLastDriveL=driveL; vrLastDriveAge=0; }
     else {
       vrLastDriveAge+=dt;
-      if(vrLastDrive!==0 && vrLastDriveAge<0.12) drive=vrLastDrive;
-      else vrLastDrive=0;
+      if((vrLastDrive!==0 || vrLastDriveL!==0) && vrLastDriveAge<0.12){ drive=vrLastDrive; driveL=vrLastDriveL; }
+      else { vrLastDrive=0; vrLastDriveL=0; }
     }
-    vrDriveTarget=Math.abs(drive); // A10 (v37): the teaching controllers' rings brighten with this drive amount
+    vrDriveTarget=Math.min(1, Math.hypot(drive, driveL)); // A10 (v37): the teaching controllers' rings brighten with this drive amount
     var targetVX=0, targetVZ=0, targetVY=0;
-    if(drive!==0){
+    if(drive!==0 || driveL!==0){
       // A4 — heading lock while gliding: the heading is captured from
       // the visitor's facing at the moment a push begins and held for
       // that whole push, so looking around mid-glide no longer bends
       // the path. The heading re-aims only when the stick's own
       // direction changes — a fresh push, or a flip from forward to
-      // back — never from a head turn alone.
+      // back — never from a head turn alone. v38: the RIGHT vector is
+      // captured in the same instant and held with the heading, so
+      // the slide runs along it — sideways relative to where the
+      // visitor faced when the push began, easing in and out on the
+      // same velocity the forward glide uses. The slide component
+      // never touches vrYaw: sliding cannot rotate the visitor.
       var sgn = drive<0? -1 : 1;
-      if(!vrGlideHeading || sgn!==vrGlideSign){
+      if(!vrGlideHeading || (drive!==0 && sgn!==vrGlideSign)){
         var fwd=new THREE.Vector3(); camera.getWorldDirection(fwd); fwd.y=0;
         if(fwd.lengthSq()<0.001) fwd.set(0,0,-1); fwd.normalize();
-        vrGlideHeading=fwd; vrGlideSign=sgn;
+        vrGlideHeading=fwd; vrGlideRight=new THREE.Vector3(-fwd.z, 0, fwd.x);
+        if(drive!==0) vrGlideSign=sgn;
       }
-      targetVX=vrGlideHeading.x*drive*VR_GLIDE_SPEED; targetVZ=vrGlideHeading.z*drive*VR_GLIDE_SPEED;
-    } else { vrGlideHeading=null; vrGlideSign=0; }
+      targetVX=(vrGlideHeading.x*drive + vrGlideRight.x*driveL)*VR_GLIDE_SPEED; targetVZ=(vrGlideHeading.z*drive + vrGlideRight.z*driveL)*VR_GLIDE_SPEED;
+    } else { vrGlideHeading=null; vrGlideRight=null; vrGlideSign=0; }
     if(hoverIn!==0) targetVY=hoverIn*VR_HOVER_SPEED;
     // A2 — asymmetric easing: a fast attack (the glide reaches ~90% of
     // target in ~0.25 s, so a push is answered promptly) and a release
@@ -3336,7 +3375,7 @@
       var nx=vrPosX/VR_GLIDE_RADIUS, nz=vrPosZ/VR_GLIDE_RADIUS;
       var vOut=vrVelX*nx+vrVelZ*nz;
       if(vOut>0){ vrVelX-=vOut*nx; vrVelZ-=vOut*nz; }
-      if(drive!==0){ vrEdgeGlowFence=1; hitEdge='fence'; }
+      if(drive!==0 || driveL!==0){ vrEdgeGlowFence=1; hitEdge='fence'; }
     }
     if(vrHover>1.8){ vrHover=1.8; if(vrVelY>0) vrVelY=0; if(hoverIn>0){ vrEdgeGlowHover=1; hitEdge='hover'; } }
     if(vrHover<-0.5){ vrHover=-0.5; if(vrVelY<0) vrVelY=0; if(hoverIn<0){ vrEdgeGlowHover=1; hitEdge='hover'; } }
@@ -3350,7 +3389,7 @@
     if(moving && !vrMoveActive){
       vrMoveActive=true;
       pulseTeachCtrl('both', 0x67e8f9); // A10 (v37): the glide starting is shown on the controllers — recognition you can see
-      logEvent('tap','Thumbstick glide — you are moving inside the chamber: push the stick forward/back to glide, ease off to glide to a stop. A/X rises gently, B/Y lowers. Return to Pedestal (or a squeeze) brings you home.');
+      logEvent('tap','Thumbstick glide — you are moving inside the chamber: push a stick forward/back to glide, push the RIGHT stick sideways to slide (right goes right — it never turns you), ease off to glide to a stop. The LEFT stick sideways is the snap turn. A/X rises gently, B/Y lowers. Return to Pedestal (or a squeeze) brings you home.');
     } else if(!moving && vrMoveActive){
       vrMoveActive=false;
       lastViewpointLabel='Thumbstick glide — holding still inside the chamber (VR offset space)';
@@ -3367,11 +3406,20 @@
   // tracked grip pose: a grip, a head plate with two colored face
   // buttons (green = rise, amber = lower), a tracking ring, a
   // thumbstick that TILTS with the real stick, and a short quiet ray.
-  // Above each hand floats a small label stack teaching the four moves
-  // and nothing else — THUMBSTICK — GLIDE · A — RISE · B — LOWER on the
-  // right hand (X · Y on the left) · FLICK STICK SIDEWAYS — TURN —
-  // billboarded upright toward the visitor, one stack per hand, never
-  // a thicket. A10: whenever an input lands — a glide starts, a
+  // Above each hand floats a small label stack teaching the moves and
+  // nothing else — THUMBSTICK — GLIDE · A — RISE · B — LOWER on the
+  // right hand (X · Y on the left) · and the sideways line split by
+  // hand (v38): SIDEWAYS — SLIDE on the right, FLICK SIDEWAYS — SNAP
+  // TURN on the left — billboarded upright toward the visitor, one
+  // stack per hand, never a thicket. v38 sizing: the v37 plates were
+  // drawn at billboard scale (0.34–0.42 m wide) and loomed over the
+  // whole lower view in Godfrey's own captures; the plates are now
+  // controller scale (~0.23 m wide, a tight stack ~0.16 m tall, held
+  // just above the grip), and they QUIET DOWN: full presence on
+  // arrival and while the visitor is still, fading to a low, calm
+  // ~0.22 opacity once a glide or slide is actually moving, and
+  // returning gently after a few still seconds (or at once when an
+  // input lands and the pulse fires). A10: whenever an input lands — a glide starts, a
   // rise/lower press registers, a snap turn fires, the fence or the
   // hover band stops a push, a trigger press hits a control — a soft
   // ring pulses once on the controller(s); while a glide runs, the
@@ -3408,10 +3456,10 @@
     var pulse=new THREE.Mesh(new THREE.TorusGeometry(0.058,0.004,8,36), new THREE.MeshBasicMaterial({color:0x67e8f9, transparent:true, opacity:0, depthWrite:false}));
     pulse.position.copy(ring.position); pulse.rotation.x=1.15; pulse.visible=false; grp.add(pulse);
     var stack=new THREE.Group(); stack.visible=false; scene.add(stack);
-    var l1=makeDynamicLabel(0.34,0.085); l1.setText('THUMBSTICK — GLIDE'); l1.mesh.position.y=0.125; stack.add(l1.mesh);
-    var l2=makeDynamicLabel(0.37,0.085); l2.setText(hand==='left'? 'X — RISE · Y — LOWER' : 'A — RISE · B — LOWER'); l2.mesh.position.y=0.038; stack.add(l2.mesh);
-    var l3=makeDynamicLabel(0.42,0.085); l3.setText('FLICK STICK SIDEWAYS — TURN'); l3.mesh.position.y=-0.049; stack.add(l3.mesh);
-    var rec={hand:hand, grp:grp, stick:stick, ring:ring, cap:cap, pulse:pulse, stack:stack, pulseT:1};
+    var l1=makeDynamicLabel(0.23,0.056); l1.setText('THUMBSTICK — GLIDE'); l1.mesh.position.y=0.082; stack.add(l1.mesh);
+    var l2=makeDynamicLabel(0.25,0.056); l2.setText(hand==='left'? 'X — RISE · Y — LOWER' : 'A — RISE · B — LOWER'); l2.mesh.position.y=0.027; stack.add(l2.mesh);
+    var l3=makeDynamicLabel(0.26,0.056); l3.setText(hand==='left'? 'FLICK SIDEWAYS — SNAP TURN' : 'SIDEWAYS — SLIDE'); l3.mesh.position.y=-0.028; stack.add(l3.mesh);
+    var rec={hand:hand, grp:grp, stick:stick, ring:ring, cap:cap, pulse:pulse, stack:stack, pulseT:1, labels:[l1.mesh, l2.mesh, l3.mesh], fade:0.95, quietT:99};
     teachCtrls[hand]=rec; return rec;
   }
   buildTeachController('left'); buildTeachController('right');
@@ -3441,7 +3489,7 @@
         rec.grp.position.set(p.x-scene.position.x, p.y-scene.position.y, p.z-scene.position.z);
         rec.grp.quaternion.set(o.x, o.y, o.z, o.w);
         rec.grp.visible=true;
-        rec.stack.position.set(rec.grp.position.x, rec.grp.position.y+0.165, rec.grp.position.z);
+        rec.stack.position.set(rec.grp.position.x, rec.grp.position.y+0.125, rec.grp.position.z);
         rec.stack.visible=true;
         var xv=0, yv=0;
         if(src.gamepad && src.gamepad.axes){ var ax=src.gamepad.axes; xv=(ax.length>2? ax[2] : ax[0])||0; yv=(ax.length>3? ax[3] : ax[1])||0; }
@@ -3453,6 +3501,15 @@
       var r2=teachCtrls[h2]; if(!r2) continue;
       if(!seen[h2]){ r2.grp.visible=false; r2.stack.visible=false; continue; }
       r2.stack.lookAt(camera.position.x, r2.stack.position.y, camera.position.z);
+      // v38 — the plates quiet down: while a glide/slide is moving (or
+      // a pulse is landing) they hold a low, calm presence; once the
+      // visitor has been still a few seconds they return gently to
+      // full teaching presence. The fade is eased, never a blink.
+      if(vrMoveActive || vrDriveTarget>0.02 || r2.pulseT<1) r2.quietT=0; else r2.quietT+=dt;
+      var fadeTgt = (r2.pulseT<1)? 0.95 : (vrMoveActive || vrDriveTarget>0.02)? 0.22 : (r2.quietT>2.5? 0.95 : 0.55);
+      r2.fade += (fadeTgt - r2.fade) * Math.min(1, dt*3);
+      if(Math.abs(fadeTgt - r2.fade)<0.01) r2.fade=fadeTgt;
+      r2.labels.forEach(function(lm){ if(lm && lm.material) lm.material.opacity=r2.fade; });
       r2.ring.material.color.setHSL(0.52, 0.85, 0.55 + vrDriveVis*0.3);
       r2.cap.material.color.setHSL(0.52, 0.9, 0.72 + vrDriveVis*0.25);
       if(r2.pulseT<1){
@@ -3529,6 +3586,11 @@
   function nextScene(){ var i=ORDER.indexOf(current); select(ORDER[(i+1)%ORDER.length]); }
   function prevScene(source){ var i=ORDER.indexOf(current); select(ORDER[(i-1+ORDER.length)%ORDER.length]); if(source) logEvent('tap','Previous scene ('+source+') — stepped back to '+INFO[current].name+'. Together with the ◆ next-scene diamond, every hologram is reachable from inside the scene — the page picker’s reach, in the room.'); }
   function select(key){
+    // v38 routing guard: an entry that names no real hologram changes
+    // NOTHING — the scene on the pedestal stays exactly as it was. A
+    // scene entry can never silently fall back to another scene (the
+    // Job Walk entry landing on The Guitar was tonight's report).
+    if(!INFO[key] || !holograms[key]){ logEvent('bad','Scene entry refused — that entry names no hologram in this chamber, so nothing changed: '+INFO[current].name+' stays on the pedestal.'); return; }
     // Leaving The Job Walk mid-arrival ends the glide where it stands:
     // the golden light is restored exactly and nothing lands anywhere.
     if(key!=='jobwalk') cancelJobArrival('the scene changed away from The Job Walk');
@@ -4216,6 +4278,25 @@
           if(current===key && holograms[key].visible && hudName.textContent===INFO[key].name && btn.getAttribute('aria-pressed')==='true') pickerOk++;
         }
         result('Scene picker — all '+ORDER.length+' hologram buttons', pickerOk===ORDER.length?'pass':'fail', pickerOk+' of '+ORDER.length+' scenes loaded, lit their button, and updated the title');
+        // 1b — JOB WALK ROUTING (v38 fix): James's job must open the
+        // Job Walk from EVERY entry surface — its picker button,
+        // stepping forward from Thought Vision (in-scene next), stepping
+        // back from The Guitar (in-scene prev), and the standalone
+        // escape carrying #jobwalk across — never a Guitar fallback.
+        document.querySelector('.pick[data-exp="jobwalk"]').click(); await delay(90);
+        var jwPick = current==='jobwalk' && holograms.jobwalk.visible && hudName.textContent===INFO.jobwalk.name;
+        select('thoughtwalk'); await delay(60); nextScene(); await delay(90);
+        var jwNext = current==='jobwalk';
+        select('guitar'); await delay(60); prevScene('control check (Job Walk routing)'); await delay(90);
+        var jwPrev = current==='jobwalk';
+        var jwHash=false;
+        try{
+          var prevHash=window.location.hash;
+          window.location.hash='jobwalk';
+          jwHash = standaloneUrl().indexOf('#jobwalk')>0;
+          if(prevHash){ window.location.hash=prevHash; } else { history.replaceState(null,'',window.location.pathname+window.location.search); }
+        }catch(e){}
+        result('Job Walk entry routing — picker, next/prev stepping, #jobwalk escape (v38 fix)', (jwPick && jwNext && jwPrev && jwHash)?'pass':'fail', 'the Job Walk opened from its picker button ('+(jwPick?'yes':'NO')+'), by stepping forward from Thought Vision ('+(jwNext?'yes':'NO')+'), by stepping back from The Guitar ('+(jwPrev?'yes':'NO')+'), and the standalone escape carries #jobwalk across so the unframed copy opens on the Job Walk too ('+(jwHash?'yes':'NO')+') — no surface fell back to The Guitar');
         // 2 — points-of-interest buttons + Next scene
         select(savedScene); await delay(90);
         var hotBtns=hotList.querySelectorAll('button');
@@ -4697,13 +4778,13 @@
     scene.position.set(0,-0.4,-4.6);
     if(current==='jobwalk') startJobArrival('entering VR in The Job Walk', 'vr'); // the glide arrival, in the headset: above the workshop in evening light, down to Station 1 — any button press lands you there at once
     lastModeBadge=''; updateModeBadge();
-    vrMsg('You are inside the chamber. Look around — gaze at a marker and press the trigger. Push a thumbstick forward or back to glide smoothly that way; A/X rises gently, B/Y lowers. Look at your hands: your controllers are drawn in the room and labeled, and a soft ring flashes on them whenever a push lands.');
+    vrMsg('You are inside the chamber. Look around — gaze at a marker and press the trigger. Push a thumbstick forward or back to glide smoothly that way; push the RIGHT stick sideways to slide (right goes right — it never turns you); flick the LEFT stick sideways to snap-turn; A/X rises gently, B/Y lowers. Look at your hands: your controllers are drawn in the room with small labels at the controllers themselves, and a soft ring flashes on them whenever a push lands.');
     // No scrollIntoView here: the presser is now in the headset, and
     // scrolling the flat page to vrStatus would only move the pedestal
     // bar out of place for when the session ends.
-    showToast('You are in VR','Look around — gaze at a glowing marker and press the trigger for its story; gaze at the cyan diamond to change scenes. Push a thumbstick forward or back to glide; A/X rises, B/Y lowers. Your controllers are drawn and labeled — a soft flash on them means your push landed.', true);
+    showToast('You are in VR','Look around — gaze at a glowing marker and press the trigger for its story; gaze at the cyan diamond to change scenes. Push a thumbstick forward or back to glide; the right stick sideways slides, a left-stick flick snap-turns; A/X rises, B/Y lowers. Your controllers are drawn with small labels — a soft flash on them means your push landed.', true);
     logEvent('ok','Enter VR — headset session started. You are inside the chamber. The mode badge reads “VR — true immersive session” — it says VR only now, in a real session.');
-    logEvent('ok','Teaching controllers (v37) — your controllers are drawn in the room at your hands, hologram-styled and labeled (thumbstick glides · A/X rises · B/Y lowers · a sideways flick turns), each with a short ray; a soft ring pulses on them whenever a push lands, and the rings brighten while you glide. Summoned controls open movement-first in VR, with the music shelf, sound and volume behind the MORE chip.');
+    logEvent('ok','Teaching controllers (v38) — your controllers are drawn in the room at your hands, hologram-styled with small controller-scale labels (thumbstick glides · right stick sideways slides · A/X rises · B/Y lowers · a left-stick sideways flick snap-turns), each with a short ray; the labels teach at full presence on arrival, fade to a low calm presence while you move, and return gently when you are still; a soft ring pulses on them whenever a push lands, and the rings brighten while you glide. Summoned controls open movement-first in VR, with the music shelf, sound and volume behind the MORE chip.');
   }
   vrBtn.addEventListener('click', function(){
     logEvent('tap','Enter VR pressed.');
@@ -5174,8 +5255,8 @@
       if(!renderer.xr.isPresenting && !jobArrivalActive()) controls.update(); // during the glide arrival the path owns the camera — OrbitControls resumes at touchdown
       updateInSceneDwell(now);
       // dormant true-VR input polling — runs only while an immersive-vr session is presenting:
-      // capture the base reference space once, then thumbstick-X flicks (latch at ±0.7, re-arm below 0.3, and — v36 A3 diagonal guard — only on a near-pure lateral flick: |Y| must be under 0.45, so a firm forward-diagonal glide push is never answered with a snap turn) fire the same 40° snap turn,
-      // and vrGlideStep reads the same sticks' Y axis for the smooth forward/back glide (plus A/X rise · B/Y lower hover)
+      // capture the base reference space once, then LEFT-thumbstick-X flicks (latch at ±0.7, re-arm below 0.3, and — v36 A3 diagonal guard — only on a near-pure lateral flick: |Y| must be under 0.45, so a firm forward-diagonal glide push is never answered with a snap turn) fire the same 40° snap turn — v38: the flick is read from the LEFT controller ONLY; the right stick's sideways input is the smooth slide in vrGlideStep and can never reach this turn,
+      // and vrGlideStep reads the sticks' Y axis for the smooth forward/back glide and the RIGHT stick's X for the slide (plus A/X rise · B/Y lower hover)
       if(renderer.xr.isPresenting){
         if(!vrBaseSpace){ try{ vrBaseSpace=renderer.xr.getReferenceSpace(); }catch(e){} }
         if(jobArrivalActive()){
@@ -5184,7 +5265,7 @@
           // skips it instantly to Station 1, from the first moment.
           if(xrSession){ try{ xrSession.inputSources.forEach(function(src){ if(!src.gamepad || !src.gamepad.buttons) return; for(var bi=0;bi<src.gamepad.buttons.length;bi++){ if(src.gamepad.buttons[bi] && src.gamepad.buttons[bi].pressed){ skipJobArrival('a controller button'); break; } } }); }catch(e){} }
         } else {
-          if(xrSession){ try{ xrSession.inputSources.forEach(function(src){ if(!src.gamepad || !src.gamepad.axes) return; var xv=src.gamepad.axes.length>2? src.gamepad.axes[2]:0; var yv=src.gamepad.axes.length>3? src.gamepad.axes[3] : (src.gamepad.axes.length>1? src.gamepad.axes[1] : 0); var hk=src.handedness||'none'; if(Math.abs(xv)>0.7 && Math.abs(yv)<0.45 && !vrStickLatch[hk]){ vrStickLatch[hk]=true; snapTurn(xv<0?1:-1,'controller thumbstick'); } else if(Math.abs(xv)<0.3){ vrStickLatch[hk]=false; } }); }catch(e){} }
+          if(xrSession){ try{ xrSession.inputSources.forEach(function(src){ if(!src.gamepad || !src.gamepad.axes || src.handedness!=='left') return; var xv=src.gamepad.axes.length>2? src.gamepad.axes[2]:0; var yv=src.gamepad.axes.length>3? src.gamepad.axes[3] : (src.gamepad.axes.length>1? src.gamepad.axes[1] : 0); var hk=src.handedness||'none'; if(Math.abs(xv)>0.7 && Math.abs(yv)<0.45 && !vrStickLatch[hk]){ vrStickLatch[hk]=true; snapTurn(xv<0?1:-1,'left controller thumbstick flick'); } else if(Math.abs(xv)<0.3){ vrStickLatch[hk]=false; } }); }catch(e){} }
           vrGlideStep(dt); // stick forward/back: the smooth glide (and A/X · B/Y hover) — eased, clamped, same offset space
         }
       }
