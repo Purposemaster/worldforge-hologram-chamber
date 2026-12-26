@@ -215,6 +215,11 @@
   #residentNotes .lk{flex:none;font-weight:800;width:16px;text-align:center}
   .lk.heard{color:#a78bfa} .lk.visited{color:var(--green)} .lk.noted{color:var(--amber)} .lk.missed{color:#f87171}
   #residentCopyStatus{font-size:13px;color:var(--muted);margin-top:8px;min-height:18px}
+  /* Hearing check — the microphone meter: moves only when sound truly
+     reaches this page, so “listening” is measured, never claimed. */
+  #micMeter{height:12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);overflow:hidden;margin-top:10px}
+  #micMeterFill{height:100%;width:0%;background:#a78bfa;transition:width .08s linear}
+  #micTestStatus{font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.55}
   /* Ocean Deep — design sketch panel (candidate scene, not built) */
   #oceanPanel{margin-top:12px;border:1.5px solid #0369a1;border-radius:16px;background:var(--panel);padding:18px}
   #oceanPanel h2{margin:0 0 4px;font-size:22px;line-height:1.15}
@@ -391,6 +396,7 @@
       <div class="cell"><dt>Current mode</dt><dd class="plain" id="agentMode">Pedestal view</dd></div>
       <div class="cell" style="grid-column:1/-1"><dt>Chamber Guide — the guide inside the room</dt><dd class="plain" id="agentGuide">The guide is asleep — wake it from the Guide panel, the Guide pill on the scene, or the green GUIDE beacon inside the room.</dd></div>
       <div class="cell" style="grid-column:1/-1"><dt>The Resident — conversation &amp; what it captured to bring back</dt><dd class="plain" id="agentResident">The Resident is present (violet beacon in the room). No conversation yet, nothing captured yet this visit.</dd></div>
+      <div class="cell" style="grid-column:1/-1"><dt>Hearing — can the Resident actually hear?</dt><dd class="plain" id="agentHearing">Hearing not measured yet this visit — the microphone test on the Resident panel measures whether sound truly reaches this page, and every Listen pass is now checked against that meter.</dd></div>
       <div class="cell" style="grid-column:1/-1"><dt>Media preflight — gentle check (silent)</dt><dd class="plain" id="agentMedia">Checking your media files — silently, at load…</dd></div>
     </dl>
     <div id="agentTailWrap">
@@ -404,7 +410,7 @@
       <h2>The Resident <span>— Amazing’s agent, inside the room with you</span></h2>
       <span id="guideState">Guide asleep · voice on</span>
     </div>
-    <p class="guide-note">Amazing cannot be inside the headset — so her agent is. <b>The Resident</b> lives in this page, inside the chamber itself: the violet <b>RESIDENT beacon</b> floating in the room is its presence, and it never hides. Wake it and a ring of labeled <b>SCENES pedestals</b> appears in the room — one per hologram, tap one and you are there, no stepping through the line — and the pedestals stay up until you put the Resident back to sleep; they never hide or fade on a timer. The Resident knows which scene is on the pedestal, where you are standing and what you just pressed, because the chamber tells it. It can walk you to a scene by name, turn you, take you home, run the descent, the Walk’s steps and the Job Walk’s stations, or give you the whole tour. <b>Talk with it, don’t just command it:</b> press <b>Start a conversation</b> below and it becomes a back-and-forth — you speak, it answers out loud, and when it finishes answering it listens again, hands-free, until you say “goodbye” or press Stop conversation. Everything it hears and everywhere it takes you is written in its <b>notebook</b> below — that notebook is the road back to Amazing: press <b>Copy the debrief</b> (or Download it) and carry it to her, and she reads exactly what happened in here. <b>Its honest boundaries, plainly:</b> the Resident is Amazing’s <i>scripted</i> agent — it carries her instructions and knows this chamber cold, but it is not Amazing thinking live, and it cannot reason past what it was built with. <b>Whose voice?</b> The browser’s own built-in system voice — the Quest/browser voice — <b>not</b> Amazing’s voice and <b>not</b> your clone; if that ever changes, this panel will say so first. The Resident sees the world the chamber renders — it is <b>not</b> a camera view of your real room, and it cannot see through your headset. It hears you only when you press <b>Listen</b> or start a conversation — and listening is a two-step door: the recognition itself is performed by <b>your browser maker’s own service</b> (Google’s in Chrome and Chromium browsers, Apple’s in Safari), not by this page, so spoken words leave this page for that service, whose handling of them this page cannot control or guarantee. The Resident says exactly that and asks first, every time, before any microphone starts. Its notebook lives in this page, in this visit only — nothing is saved or sent anywhere by itself; the debrief travels only when you carry it. If you’d rather nothing leave the page, the typed line below always works, and so do the pedestals.</p>
+    <p class="guide-note">Amazing cannot be inside the headset — so her agent is. <b>The Resident</b> lives in this page, inside the chamber itself: the violet <b>RESIDENT beacon</b> floating in the room is its presence, and it never hides. Wake it and a ring of labeled <b>SCENES pedestals</b> appears in the room — one per hologram, tap one and you are there, no stepping through the line — and the pedestals stay up until you put the Resident back to sleep; they never hide or fade on a timer. The Resident knows which scene is on the pedestal, where you are standing and what you just pressed, because the chamber tells it. It can walk you to a scene by name, turn you, take you home, run the descent, the Walk’s steps and the Job Walk’s stations, or give you the whole tour. <b>Talk with it, don’t just command it:</b> press <b>Start a conversation</b> below and it becomes a back-and-forth — you speak, it answers out loud, and when it finishes answering it listens again, hands-free, until you say “goodbye” or press Stop conversation. Everything it hears and everywhere it takes you is written in its <b>notebook</b> below — that notebook is the road back to Amazing: press <b>Copy the debrief</b> (or Download it) and carry it to her, and she reads exactly what happened in here. <b>Its honest boundaries, plainly:</b> the Resident is Amazing’s <i>scripted</i> agent — it carries her instructions and knows this chamber cold, but it is not Amazing thinking live, and it cannot reason past what it was built with. <b>Whose voice?</b> The browser’s own built-in system voice — the Quest/browser voice — <b>not</b> Amazing’s voice and <b>not</b> your clone; if that ever changes, this panel will say so first. Within that boundary, she now speaks with the warmest natural English voice your browser offers — picked by name when it has one (a Natural or Neural voice, Google US English, Samantha, or Microsoft’s Aria or Jenny) and delivered a touch slower and warmer than the old default. The Resident sees the world the chamber renders — it is <b>not</b> a camera view of your real room, and it cannot see through your headset. It hears you only when you press <b>Listen</b> or start a conversation — and listening is a two-step door: the recognition itself is performed by <b>your browser maker’s own service</b> (Google’s in Chrome and Chromium browsers, Apple’s in Safari), not by this page, so spoken words leave this page for that service, whose handling of them this page cannot control or guarantee. The Resident says exactly that and asks first, every time, before any microphone starts. Its notebook lives in this page, in this visit only — nothing is saved or sent anywhere by itself; the debrief travels only when you carry it. If you’d rather nothing leave the page, the typed line below always works, and so do the pedestals.</p>
     <p id="guideSays" aria-live="polite"><b>Guide:</b> I’m asleep. Wake me — here, with the Guide pill on the scene, or with the green GUIDE beacon floating in the room — and tell me where you want to go.</p>
     <div class="guide-tools">
       <button class="tool" id="guideWakeBtn" type="button" aria-pressed="false">🧭 Wake the guide</button>
@@ -422,6 +428,13 @@
         <button class="tool" id="residentDlBtn" type="button">⬇ Download the debrief (.txt)</button>
       </div>
       <p id="residentCopyStatus" aria-live="polite"></p>
+      <div id="micTestBox">
+        <div class="guide-tools" style="margin-top:2px">
+          <button class="tool" id="micTestBtn" type="button">🎙 Test the microphone — can the Resident hear me?</button>
+        </div>
+        <div id="micMeter" aria-hidden="true"><div id="micMeterFill"></div></div>
+        <p id="micTestStatus" aria-live="polite">Hearing not tested yet this visit. Press the test, then say a few words out loud: the violet bar moves only if your voice is truly reaching this page. If the bar moves but your words still don’t become commands, the break is the browser’s speech-to-text service — the verdict after the test names which one it is, in plain words. And from now on, every Listen pass and every conversation pass is measured against this same meter: if no sound is arriving, the Resident says so and stops, instead of glowing like it’s listening.</p>
+      </div>
       <h3 style="margin-top:10px">The Resident’s notebook <span>— captured understanding, this visit only</span></h3>
       <ul id="residentNotes" aria-live="polite"><li><span class="lk heard">›</span><span>Nothing captured yet — talk with the Resident, tell it where to go, or say “remember: …” and it starts writing here.</span></li></ul>
     </div>
@@ -762,6 +775,7 @@
       var cp=document.getElementById('agentCopy'); if(cp) cp.textContent=copyReportText();
       var gd=document.getElementById('agentGuide'); if(gd) gd.textContent = (typeof guideStateText!=='undefined' && guideStateText)? guideStateText : 'The guide is asleep — wake it from the Guide panel, the Guide pill on the scene, or the green GUIDE beacon inside the room.';
       var ar=document.getElementById('agentResident'); if(ar) ar.textContent = (typeof residentStateText!=='undefined' && residentStateText)? residentStateText : 'The Resident is present (violet beacon in the room). No conversation yet, nothing captured yet this visit.';
+      var ah=document.getElementById('agentHearing'); if(ah && typeof hearing!=='undefined' && typeof hearingSummary==='function') ah.textContent=hearingSummary();
       var md=document.getElementById('agentMedia'); if(md) md.textContent=mediaPreflightText;
       var am=document.getElementById('agentMode'); if(am) am.textContent=currentModeText();
       var ck=document.getElementById('agentClock'); if(ck) ck.textContent='Last updated '+logStamp()+' · '+logCount+' events logged';
@@ -3185,6 +3199,48 @@
   // returnToPedestal, descendStep, the Walk and Job Walk station engines.
   // Its honest boundary, stated on its panel too: it sees the rendered
   // chamber only — never the visitor's real room, never a headset camera.
+  // ---------- the voice itself (v44 — Godfrey: “give her a better voice”) ----------
+  // Still the browser's own system voice — not Amazing's voice, not
+  // Godfrey's clone, and the Resident panel keeps saying exactly that.
+  // What changed is WHICH system voice speaks: the warmest natural
+  // English voice the browser offers is picked by name, in this
+  // preference order — a voice whose name contains “Natural”, then
+  // “Neural”, then “Google US English”, then “Samantha”, then
+  // Microsoft “Aria” or “Jenny” — among en-US / en-GB voices first,
+  // and the delivery is a touch slower and warmer (rate 0.95, pitch
+  // 1.05). Voice lists often arrive late, so the pick is refreshed on
+  // voiceschanged and re-checked at every utterance; when no named
+  // voice exists, an English system voice — or the browser default —
+  // speaks, as before. One helper dresses every utterance, so the
+  // Guide, the Resident and the Queen's Chamber narration all speak
+  // with the same picked voice.
+  var warmVoice=null;
+  function pickWarmVoice(){
+    warmVoice=null;
+    try{
+      if(!('speechSynthesis' in window)) return;
+      var vs=window.speechSynthesis.getVoices()||[];
+      var en=vs.filter(function(v){ return /^en([-_]|$)/i.test(v.lang||''); });
+      var pool=en.length? en : vs;
+      var prefs=['natural','neural','google us english','samantha','microsoft aria','microsoft jenny'];
+      for(var pi=0; pi<prefs.length && !warmVoice; pi++){
+        for(var vi=0; vi<pool.length; vi++){
+          if((pool[vi].name||'').toLowerCase().indexOf(prefs[pi])!==-1){ warmVoice=pool[vi]; break; }
+        }
+      }
+      if(!warmVoice){ for(var ei=0; ei<pool.length; ei++){ if(/en[-_]US/i.test(pool[ei].lang||'')){ warmVoice=pool[ei]; break; } } }
+      if(!warmVoice && pool.length) warmVoice=pool[0];
+    }catch(e){ warmVoice=null; }
+  }
+  if('speechSynthesis' in window){
+    try{ pickWarmVoice(); window.speechSynthesis.addEventListener('voiceschanged', pickWarmVoice); }catch(e){}
+  }
+  function dressUtterance(u){
+    if(!warmVoice) pickWarmVoice();
+    if(warmVoice){ try{ u.voice=warmVoice; u.lang=warmVoice.lang||'en-US'; }catch(e){} }
+    u.rate=0.95; u.pitch=1.05;
+    return u;
+  }
   var guideAwake=false, guideVoiceOn=true, guideListening=false, guideRec=null;
   var guideStateText='The guide is asleep — wake it from the Guide panel, the Guide pill on the scene, or the green GUIDE beacon inside the room.';
   var guideLastSpoken='';
@@ -3221,7 +3277,7 @@
       if(typeof ambNodes!=='undefined' && ambNodes) stopAmbient();
       if(typeof showVideo!=='undefined' && showVideo && !showVideo.paused){ try{ showVideo.pause(); videoBtn.textContent='▶ Play the show — with sound'; }catch(e){} }
       window.speechSynthesis.cancel();
-      var u=new SpeechSynthesisUtterance(t); u.rate=0.98; u.volume = masterMuted? 0 : masterVol;
+      var u=dressUtterance(new SpeechSynthesisUtterance(t)); u.volume = masterMuted? 0 : masterVol;
       // The Resident's conversation loop hangs on this hook: when the
       // answer finishes out loud, a live conversation listens again.
       u.onend=function(){ if(typeof residentAfterSpeak==='function') residentAfterSpeak(); };
@@ -3439,6 +3495,124 @@
     if(typeof residentCapture==='function') residentCapture('missed', (raw||'')+'  [the Resident did not understand this — an open loop for Amazing]');
     logEvent('tap','Guide — command not understood ('+(source||'guide command')+'): “'+(raw||'')+'” — nothing moved.');
   }
+  // ----- HEARING CHECK — measured ears, not claimed ears -----
+  // The fault this answers (Godfrey, in the headset, Dec 25): he pressed
+  // Listen, passed the consent door, spoke clearly — and the Resident
+  // glowed “listening” while nothing at all reached it. Two different
+  // walls can cause that, and they need different words:
+  //   (1) NO SOUND ARRIVES — the browser gives the page no microphone
+  //       feed (permission refused, no mic API, or a browser that opens
+  //       recognition with no mic behind it).
+  //   (2) SOUND ARRIVES, NO WORDS COME BACK — the microphone works, but
+  //       the browser maker's speech-to-text service is absent or not
+  //       answering from inside this browser (the Quest browser's known
+  //       wall: its recognition, where it exists at all, cannot reach
+  //       the service it depends on).
+  // So the chamber now MEASURES: a microphone monitor (getUserMedia +
+  // an analyser) runs beside every listening pass and beside the
+  // panel's microphone test, and the verdict after each pass is built
+  // from what the meter actually saw. The Resident only claims to be
+  // listening while sound is truly arriving; when it isn't, it says so
+  // and stops — it never glows on faith again. The monitor hears level
+  // only — it records nothing, keeps nothing, and its stream is closed
+  // the moment the pass ends.
+  var hearing={perm:'not tested yet', peak:0, level:0, soundHeard:false, lastError:'', serviceError:'', lastVerdict:'', tested:false};
+  var micStream=null, micCtx=null, micAnalyser=null, micRaf=0, micData=null, micTestRunning=false;
+  function hearingSR(){ return !!((window.SpeechRecognition||window.webkitSpeechRecognition)); }
+  function hearingGUM(){ return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia); }
+  function hearingSummary(){
+    var s='Speech-to-text (the browser maker’s recognition service): '+(hearingSR()? 'PRESENT in this browser' : 'ABSENT in this browser — it did not ship with speech recognition, so no Listen press can ever work here')
+      +'. Microphone API (getUserMedia): '+(hearingGUM()? 'present' : 'ABSENT — this browser gives pages no microphone at all')
+      +'. Microphone permission: '+hearing.perm+'.';
+    if(hearing.tested || hearing.peak>0) s+=' Loudest sound measured actually reaching this page: '+Math.round(hearing.peak*100)+'% — '+(hearing.soundHeard? 'real sound IS arriving at the page.' : 'nothing above room silence ever arrived.');
+    if(hearing.serviceError) s+=' Last speech-service error: '+hearing.serviceError+'.';
+    if(hearing.lastVerdict) s+=' Last hearing verdict: '+hearing.lastVerdict;
+    if(!hearing.tested && hearing.peak<=0) s+=' Not measured yet — press “Test the microphone” on the Resident panel and say a few words; the meter there moves only if your voice truly reaches this page.';
+    return s;
+  }
+  function setMicStatus(t){ var el=document.getElementById('micTestStatus'); if(el) el.textContent=t; }
+  function micSampleLoop(){
+    if(!micAnalyser || !micData) return;
+    micAnalyser.getByteTimeDomainData(micData);
+    var dev=0; for(var i=0;i<micData.length;i++){ var d=Math.abs(micData[i]-128)/128; if(d>dev) dev=d; }
+    hearing.level=dev; if(dev>hearing.peak) hearing.peak=dev; if(dev>0.06) hearing.soundHeard=true;
+    var f=document.getElementById('micMeterFill'); if(f) f.style.width=Math.round(Math.min(1, dev*1.7)*100)+'%';
+    micRaf=requestAnimationFrame(micSampleLoop);
+  }
+  function startHearingMonitor(cb){
+    if(!hearingGUM()){ hearing.perm='no microphone API in this browser'; if(cb) cb(false,'no-api'); return; }
+    if(micStream){ if(cb) cb(true); return; }
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+      micStream=stream; hearing.perm='granted';
+      try{
+        var AC=window.AudioContext||window.webkitAudioContext;
+        if(AC){
+          if(!micCtx) micCtx=new AC();
+          if(micCtx.state==='suspended') micCtx.resume();
+          var src=micCtx.createMediaStreamSource(stream);
+          micAnalyser=micCtx.createAnalyser(); micAnalyser.fftSize=512; src.connect(micAnalyser);
+          micData=new Uint8Array(micAnalyser.fftSize);
+          if(micRaf) cancelAnimationFrame(micRaf);
+          micSampleLoop();
+        }
+      }catch(e){ micAnalyser=null; }
+      if(cb) cb(true);
+    }, function(err){
+      hearing.perm='refused'; hearing.lastError=(err&&err.name)||'error';
+      logEvent('bad','Hearing check — the browser refused this page the microphone ('+hearing.lastError+'). No sound can reach the Resident that way; the refusal is the browser’s, and it is reported here instead of a silent “listening” glow.');
+      if(cb) cb(false, hearing.lastError);
+    });
+  }
+  function stopHearingMonitor(){
+    if(micRaf){ cancelAnimationFrame(micRaf); micRaf=0; }
+    if(micStream){ try{ micStream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){} micStream=null; }
+    micAnalyser=null; hearing.level=0;
+    var f=document.getElementById('micMeterFill'); if(f) f.style.width='0%';
+    if(typeof updateAgentReport==='function') updateAgentReport();
+  }
+  function runMicTest(){
+    if(micTestRunning) return;
+    if(!guideAwake) setGuideAwake(true, 'the microphone test', true);
+    if(!hearingGUM()){
+      hearing.tested=true;
+      hearing.lastVerdict='This browser gives pages no microphone API at all — there is no microphone for the Resident to listen through here, whatever the Listen button says. The typed line and the pedestals are the working ears in this browser.';
+      setMicStatus(hearing.lastVerdict);
+      setGuideSaysText(hearing.lastVerdict);
+      logEvent('bad','Microphone test — no getUserMedia in this browser: the page is given no microphone at all. Verdict stated plainly on the panel; typed commands and pedestals remain the working ears.');
+      if(typeof updateAgentReport==='function') updateAgentReport();
+      return;
+    }
+    setMicStatus('Opening the microphone… if the browser asks permission, allow it — the test can’t measure anything without it.');
+    startHearingMonitor(function(ok, merr){
+      if(!ok){
+        hearing.tested=true;
+        hearing.lastVerdict='The browser refused this page the microphone ('+(merr||'not-allowed')+') — so no sound can reach the Resident here until that permission is allowed for this page. Nothing was heard, and the Resident will say so rather than glow “listening”.';
+        setMicStatus(hearing.lastVerdict);
+        setGuideSaysText(hearing.lastVerdict);
+        if(typeof updateAgentReport==='function') updateAgentReport();
+        return;
+      }
+      micTestRunning=true;
+      hearing.peak=0; hearing.soundHeard=false;
+      setMicStatus('Microphone is open — measuring for four seconds. Say a few words out loud now, the way you would talk to the Resident — “take me to the job walk” is a good test line. Watch the violet bar.');
+      setGuideSaysText('Microphone test — measuring for four seconds. Say a few words out loud now; the violet meter on my panel moves only if your voice is truly reaching this page.');
+      setTimeout(function(){
+        micTestRunning=false;
+        var heard=hearing.soundHeard, pk=hearing.peak;
+        stopHearingMonitor();
+        hearing.tested=true;
+        if(heard){
+          hearing.lastVerdict='Your voice IS reaching this page — the meter peaked at '+Math.round(pk*100)+'%. The microphone works. '+(hearingSR()? 'So if the Resident still doesn’t answer when you talk to it, the break is downstream: the browser’s speech-to-text service isn’t turning your voice into words inside this browser (the Quest browser’s known wall) — not your voice, and not the microphone. The typed line reaches the Resident exactly the same.' : 'But this browser shipped with NO speech-to-text at all, so there is nothing here to turn your voice into words — the microphone is not the wall; the missing speech service is. The typed line is the Resident’s ears in this browser.');
+        } else {
+          hearing.lastVerdict='Four seconds with the microphone open — and nothing arrived: the loudest thing that reached this page was '+Math.round(pk*100)+'%, room silence. The microphone is not feeding this page in this browser, so the Resident truly cannot hear you here — that is the wall, measured, not guessed. The typed line on the panel and the pedestals in the room are the working way in.';
+        }
+        setMicStatus(hearing.lastVerdict);
+        setGuideSaysText(hearing.lastVerdict);
+        logEvent(heard? 'ok':'bad','Microphone test — '+hearing.lastVerdict);
+        if(typeof updateAgentReport==='function') updateAgentReport();
+      }, 4000);
+    });
+  }
   // ----- listening: a two-step door — the browser maker's recognition
   // service does the hearing, and the guide names that and asks first,
   // every time, before any microphone starts. Recognition here is the
@@ -3451,7 +3625,7 @@
     if(guideListening && guideRec){ try{ guideRec.stop(); }catch(e){} return; }
     var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
     if(!SR){
-      guideSay('Listening isn’t available in this browser — speech recognition didn’t ship with it, so I can’t hear you here. The typed line on my panel always works: type “take me to the job walk” and press Tell the guide. My pedestals in the room work too.');
+      guideSay('Listening isn’t available in this browser — speech recognition didn’t ship with it, so I can’t hear you here. The typed line on my panel always works: type “take me to the job walk” and press Tell the guide. My pedestals in the room work too. And press “Test the microphone” on the Resident panel — it measures whether your voice even reaches this page, so you can see the wall for yourself.');
       logEvent('bad','Guide Listen pressed — SpeechRecognition is not available in this browser, so the guide cannot hear here. Typed commands and the in-scene pedestals remain fully working.');
       refreshGuideState(); return;
     }
@@ -3464,22 +3638,56 @@
     }
     guideListenArmed=false;
     var lb3=document.getElementById('guideListenBtn'); if(lb3) lb3.textContent='🎤 Listen — tell the guide where to go';
-    try{
-      guideRec=new SR(); guideRec.lang='en-US'; guideRec.interimResults=false; guideRec.maxAlternatives=1;
-      guideListening=true; refreshGuideState();
-      setGuideSaysText('Listening… tell me where to go — a place name is enough.');
-      logEvent('tap','Guide Listen — second press (the opt-in): the guide is listening now, through the browser maker’s speech-recognition service named on the panel. The guide itself records and saves nothing; the words become one guide command here.');
-      guideRec.onresult=function(ev){
-        var t=''; try{ t=ev.results[0][0].transcript||''; }catch(e){}
-        if(t){ logEvent('ok','Guide — heard: “'+t+'” (your voice, via Listen).'); guideCommand(t, 'your voice (guide Listen)'); }
-      };
-      guideRec.onerror=function(ev){
-        logEvent('bad','Guide Listen — the recognition pass ended: '+(ev.error||'unknown error')+'.');
-        guideSay('I didn’t catch that — the listening pass ended ('+(ev.error||'an error')+'). The typed line on my panel always works.');
-      };
-      guideRec.onend=function(){ guideListening=false; guideRec=null; guideListenArmed=false; var lb4=document.getElementById('guideListenBtn'); if(lb4) lb4.textContent='🎤 Listen — tell the guide where to go'; refreshGuideState(); };
-      guideRec.start();
-    }catch(e){ guideListening=false; guideRec=null; logEvent('bad','Guide Listen — recognition could not start in this browser.'); refreshGuideState(); }
+    // HEARING CHECK: the microphone monitor opens FIRST and measures
+    // whether sound truly reaches this page, so this pass's verdict is
+    // measured — the guide never again glows “listening” on faith.
+    hearing.peak=0; hearing.soundHeard=false;
+    startHearingMonitor(function(mok, merr){
+      if(!mok && hearingGUM()){
+        guideSay('The browser refused the microphone ('+(merr||'not-allowed')+'), so nothing can reach me — I won’t glow like I’m listening when I’m not. Allow the microphone for this page in the browser, or use the typed line on my panel: it always works.');
+        logEvent('bad','Guide Listen — the microphone itself was refused ('+(merr||'not-allowed')+') before recognition even started, so no listening state was claimed. Typed commands still work.');
+        refreshGuideState(); return;
+      }
+      try{
+        guideRec=new SR(); guideRec.lang='en-US'; guideRec.interimResults=false; guideRec.maxAlternatives=1;
+        var gGot=false, gErr='';
+        guideListening=true; refreshGuideState();
+        setGuideSaysText('Listening… tell me where to go — a place name is enough.');
+        logEvent('tap','Guide Listen — second press (the opt-in): the guide is listening now, through the browser maker’s speech-recognition service named on the panel. A microphone monitor is running beside the pass, measuring whether sound truly reaches this page — the verdict after this pass is measured, not guessed. The guide itself records and saves nothing; the words become one guide command here.');
+        guideRec.onresult=function(ev){
+          gGot=true;
+          var t=''; try{ t=ev.results[0][0].transcript||''; }catch(e){}
+          if(t){ logEvent('ok','Guide — heard: “'+t+'” (your voice, via Listen).'); guideCommand(t, 'your voice (guide Listen)'); }
+        };
+        guideRec.onerror=function(ev){
+          gErr=(ev&&ev.error)||'unknown error'; hearing.serviceError=gErr;
+          logEvent('bad','Guide Listen — the recognition pass ended: '+gErr+'.');
+        };
+        guideRec.onend=function(){
+          guideListening=false; guideRec=null; guideListenArmed=false;
+          var lb4=document.getElementById('guideListenBtn'); if(lb4) lb4.textContent='🎤 Listen — tell the guide where to go';
+          var heardSound=hearing.soundHeard, pk=hearing.peak, monitored=!!micStream;
+          stopHearingMonitor();
+          if(!gGot){
+            if(gErr==='not-allowed' || gErr==='service-not-allowed'){
+              guideSay('The microphone was refused, so I heard nothing — nothing reached me at all. Allow the microphone for this page, or use the typed line on my panel: it always works.');
+            } else if(gErr==='audio-capture'){
+              guideSay('No microphone is feeding this page at all — the browser opened listening with no mic behind it, so I truly can’t hear you here. That is this browser’s wall, not your voice. The typed line on my panel reaches me exactly the same, and the microphone test on the Resident panel will show you the empty meter yourself.');
+            } else if(gErr==='network'){
+              guideSay('The browser’s speech-to-text service isn’t answering from inside this browser (the pass ended with “network”) — so even a perfect microphone can’t turn your words into text here. In the Quest browser that service is the known wall. The typed line on my panel reaches me exactly the same.');
+            } else if(monitored && !heardSound){
+              guideSay('I listened — and the microphone meter never moved: no sound reached this page at all, so I truly didn’t hear you. That’s measured, not guessed. The microphone test on the Resident panel shows the same meter; the typed line always reaches me.');
+            } else if(monitored && heardSound){
+              guideSay('Your voice DID reach this page — the meter peaked at '+Math.round(pk*100)+'% — but the browser’s speech-to-text turned it into no words'+(gErr? ' (the pass ended with “'+gErr+'”)':'')+'. The break is in that service, not your voice and not the microphone. The typed line on my panel always works.');
+            } else {
+              guideSay('I didn’t catch that — the listening pass ended'+(gErr? ' ('+gErr+')':'')+'. The typed line on my panel always works.');
+            }
+          }
+          refreshGuideState();
+        };
+        guideRec.start();
+      }catch(e){ guideListening=false; guideRec=null; stopHearingMonitor(); logEvent('bad','Guide Listen — recognition could not start in this browser.'); refreshGuideState(); }
+    });
   }
   // ----- panel wiring -----
   (function(){
@@ -3583,6 +3791,7 @@
     var noted=residentNotes.filter(function(n){ return n.kind==='noted'; }).length;
     var missed=residentNotes.filter(function(n){ return n.kind==='missed'; }).length;
     residentStateText='Resident '+(residentConvo? 'IN CONVERSATION — listening and answering hands-free' : 'present in the room (violet beacon), conversation off')
+      +' · hearing: '+(hearingSR()? 'speech-to-text present in this browser' : 'NO speech-to-text in this browser')+(hearing.tested? (hearing.soundHeard? ' · microphone test measured his voice reaching the page (peak '+Math.round(hearing.peak*100)+'%)' : ' · microphone test measured NO sound reaching the page') : ' · microphone not tested yet this visit')
       +' · notebook: '+residentNotes.length+' entr'+(residentNotes.length===1?'y':'ies')+' captured this visit ('+heard+' heard, '+visited+' places visited, '+noted+' dictated notes, '+missed+' not understood — open loops for Amazing)'
       +' · standing at '+((INFO[current]||{}).name||current)+' · the debrief on the Resident panel carries all of it back to Amazing.';
     var rs=document.getElementById('residentState');
@@ -3617,6 +3826,7 @@
     if(ms.length) ms.forEach(function(n){ lines.push('  ['+n.stamp+'] “'+n.text+'”'); }); else lines.push('  (none — everything said was understood)');
     lines.push('');
     lines.push('WHERE HE LEFT OFF: '+((INFO[current]||{}).name||current)+' · '+currentModeText()+' · looking at: '+agentViewTargetText);
+    lines.push('HEARING — measured this visit, not guessed: '+hearingSummary());
     lines.push('Honest note: this notebook lived in the chamber page for this visit only. Nothing was saved or sent anywhere by itself — Godfrey copied or downloaded this debrief and carried it back, which is the return pipe working as designed.');
     return lines.join('\n');
   }
@@ -3638,50 +3848,112 @@
     if(!residentConvo) return;
     setTimeout(function(){ if(residentConvo && !residentListeningNow) residentListenOnce(); }, 350);
   }
+  // HEARING CHECK counters: consecutive passes that produced no words,
+  // split by what the microphone meter saw — silence (no sound reached
+  // the page) vs deaf (sound arrived, the speech service returned
+  // nothing). Three in a row of either ends the conversation with the
+  // measured truth spoken aloud, instead of the loop glowing forever.
+  var residentSilentPasses=0, residentDeafPasses=0, residentEmptyPasses=0;
   function residentListenOnce(){
     if(!residentConvo) return;
     var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
     if(!SR){ stopResidentConvo('recognition unavailable'); guideSay('This browser has no speech recognition, so the conversation can’t hear here — but we can still talk in writing: type on my panel and I’ll answer and capture just the same.'); return; }
-    try{
-      if(residentRec){ try{ residentRec.abort(); }catch(e){} residentRec=null; }
-      var rec=new SR(); residentRec=rec;
-      rec.lang='en-US'; rec.interimResults=false; rec.maxAlternatives=1;
-      residentListeningNow=true; refreshResidentState(); refreshGuideState();
-      var gotResult=false;
-      rec.onresult=function(ev){
-        gotResult=true;
-        var t=''; try{ t=ev.results[0][0].transcript||''; }catch(e){}
-        residentListeningNow=false;
-        if(t){ logEvent('ok','Resident — heard in conversation: “'+t+'”.'); guideCommand(t, 'your voice (resident conversation)'); if(residentConvo && !(('speechSynthesis' in window) && window.speechSynthesis.speaking)) residentAfterSpeak(); }
-      };
-      rec.onerror=function(ev){
-        residentListeningNow=false;
-        if(ev && (ev.error==='not-allowed' || ev.error==='service-not-allowed')){
-          stopResidentConvo('microphone permission refused');
-          guideSay('The microphone was refused, so the conversation has to stop — nothing was heard. The typed line on my panel still reaches me, and everything already captured stays in the notebook.');
-          logEvent('bad','Resident conversation — recognition ended: microphone permission refused (not-allowed). Conversation stopped; typed commands still work.');
-          return;
-        }
-        logEvent('tap','Resident conversation — a listening pass ended ('+((ev&&ev.error)||'no speech')+'); the loop keeps listening while the conversation is live.');
-      };
-      rec.onend=function(){
-        residentListeningNow=false; if(residentRec===rec) residentRec=null;
-        refreshResidentState();
-        // Hands-free: if the pass ended with no words and no answer is
-        // speaking, listen again — the conversation stays open until
-        // “goodbye” or the Stop press.
-        if(residentConvo && !gotResult && !(('speechSynthesis' in window) && window.speechSynthesis.speaking)){
-          setTimeout(function(){ if(residentConvo && !residentListeningNow) residentListenOnce(); }, 500);
-        }
-      };
-      rec.start();
-    }catch(e){ residentListeningNow=false; logEvent('bad','Resident conversation — recognition could not start in this browser.'); }
+    hearing.peak=0; hearing.soundHeard=false;
+    startHearingMonitor(function(mok, merr){
+      if(!residentConvo) return;
+      if(!mok && hearingGUM()){
+        stopResidentConvo('microphone refused');
+        guideSay('The browser refused the microphone ('+(merr||'not-allowed')+'), so the conversation has to stop — nothing was heard, and I won’t pretend otherwise. The typed line on my panel still reaches me, and everything already captured stays in the notebook.');
+        logEvent('bad','Resident conversation — the microphone itself was refused ('+(merr||'not-allowed')+') before a listening pass could start. Conversation stopped honestly; typed commands still work.');
+        return;
+      }
+      try{
+        if(residentRec){ try{ residentRec.abort(); }catch(e){} residentRec=null; }
+        var rec=new SR(); residentRec=rec;
+        rec.lang='en-US'; rec.interimResults=false; rec.maxAlternatives=1;
+        residentListeningNow=true; refreshResidentState(); refreshGuideState();
+        var gotResult=false;
+        rec.onresult=function(ev){
+          gotResult=true;
+          var t=''; try{ t=ev.results[0][0].transcript||''; }catch(e){}
+          residentListeningNow=false;
+          if(t){ logEvent('ok','Resident — heard in conversation: “'+t+'”.'); guideCommand(t, 'your voice (resident conversation)'); if(residentConvo && !(('speechSynthesis' in window) && window.speechSynthesis.speaking)) residentAfterSpeak(); }
+        };
+        rec.onerror=function(ev){
+          residentListeningNow=false;
+          var err=(ev&&ev.error)||'unknown';
+          hearing.serviceError=err;
+          if(err==='not-allowed' || err==='service-not-allowed'){
+            stopResidentConvo('microphone permission refused');
+            stopHearingMonitor();
+            guideSay('The microphone was refused, so the conversation has to stop — nothing was heard. The typed line on my panel still reaches me, and everything already captured stays in the notebook.');
+            logEvent('bad','Resident conversation — recognition ended: microphone permission refused (not-allowed). Conversation stopped; typed commands still work.');
+            return;
+          }
+          if(err==='audio-capture'){
+            stopResidentConvo('no microphone reached the page');
+            stopHearingMonitor();
+            guideSay('No microphone is feeding this page at all — the browser opened the conversation with no mic behind it, so I truly cannot hear you here. That is this browser’s wall, not your voice, and I’m stopping rather than glowing like I’m listening. The typed line on my panel reaches me exactly the same, and my pedestals work too.');
+            logEvent('bad','Resident conversation — recognition reported audio-capture: no microphone is feeding this page. Conversation stopped honestly instead of looping in silence; typed commands still work.');
+            return;
+          }
+          if(err==='network'){
+            stopResidentConvo('the speech service did not answer');
+            stopHearingMonitor();
+            guideSay('The browser’s speech-to-text service isn’t answering from inside this browser — the pass ended with “network” — so nothing you say can turn into words here, however clear your voice is. In the Quest browser that service is the known wall. I’m stopping the conversation rather than pretending to listen; the typed line on my panel reaches me exactly the same.');
+            logEvent('bad','Resident conversation — recognition reported network: the browser maker’s speech-to-text service is not answering in this browser. Conversation stopped honestly; typed commands still work.');
+            return;
+          }
+          logEvent('tap','Resident conversation — a listening pass ended ('+err+'); the loop keeps listening while the conversation is live, and the meter is watching whether sound arrives.');
+        };
+        rec.onend=function(){
+          residentListeningNow=false; if(residentRec===rec) residentRec=null;
+          var heardSound=hearing.soundHeard, pk=hearing.peak, monitored=!!micStream;
+          stopHearingMonitor();
+          refreshResidentState();
+          if(!residentConvo) return;
+          if(gotResult){ residentSilentPasses=0; residentDeafPasses=0; residentEmptyPasses=0; }
+          else{
+            residentEmptyPasses++;
+            if(monitored && heardSound){ residentDeafPasses++; residentSilentPasses=0; }
+            else if(monitored && !heardSound){ residentSilentPasses++; }
+            if(residentDeafPasses>=3){
+              stopResidentConvo('sound arrived but no words came back');
+              guideSay('I can prove your voice is reaching this page — the microphone meter moved, peaking at '+Math.round(pk*100)+'% — but three passes in a row, the browser’s speech-to-text turned none of it into words. That service is the wall in this browser: not your voice, not the microphone. I’m stopping the conversation rather than glowing like I’m listening. The typed line on my panel reaches me exactly the same.');
+              logEvent('bad','Resident conversation — three passes where the meter PROVED sound arrived (peak '+Math.round(pk*100)+'%) yet recognition returned no words: the speech-to-text service is the wall. Conversation stopped with the measured truth; typed commands still work.');
+              return;
+            }
+            if(residentSilentPasses>=3){
+              stopResidentConvo('no sound reached the page');
+              guideSay('Three listening passes in a row, and the microphone meter never moved — no sound is reaching this page at all in this browser, so I truly can’t hear you here. I’m stopping rather than pretending to listen. The typed line on my panel reaches me exactly the same, and the microphone test on my panel will show you the empty meter yourself.');
+              logEvent('bad','Resident conversation — three passes with the microphone meter at silence: no sound reaches this page in this browser. Conversation stopped with the measured truth; typed commands still work.');
+              return;
+            }
+            if(residentEmptyPasses>=6){
+              stopResidentConvo('no words arrived');
+              guideSay('Six listening passes and not one word arrived — I’m stopping the conversation rather than glowing like I’m listening. The typed line on my panel reaches me exactly the same, and the microphone test on my panel measures what this browser is really giving me.');
+              logEvent('bad','Resident conversation — six consecutive passes produced no words; conversation stopped honestly instead of looping forever. Typed commands still work.');
+              return;
+            }
+          }
+          // Hands-free: if the pass ended with no words and no answer is
+          // speaking, listen again — the conversation stays open until
+          // “goodbye”, the Stop press, or the hearing verdicts above.
+          if(residentConvo && !gotResult && !(('speechSynthesis' in window) && window.speechSynthesis.speaking)){
+            setTimeout(function(){ if(residentConvo && !residentListeningNow) residentListenOnce(); }, 500);
+          }
+        };
+        rec.start();
+      }catch(e){ residentListeningNow=false; stopHearingMonitor(); logEvent('bad','Resident conversation — recognition could not start in this browser.'); }
+    });
   }
   function stopResidentConvo(source){
     if(!residentConvo && !residentRec) { refreshResidentState(); return; }
     residentConvo=false; residentConvoArmed=false;
+    residentSilentPasses=0; residentDeafPasses=0; residentEmptyPasses=0;
     if(residentRec){ try{ residentRec.abort(); }catch(e){} residentRec=null; }
     residentListeningNow=false;
+    stopHearingMonitor();
     logEvent('tap','Resident conversation stopped ('+(source||'a press')+') — the microphone is closed. The notebook keeps its '+residentNotes.length+' entries for the debrief.');
     refreshResidentState(); refreshGuideState();
   }
@@ -3690,7 +3962,7 @@
     if(!guideAwake) setGuideAwake(true, source||'the conversation', true);
     var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
     if(!SR){
-      guideSay('This browser didn’t ship with speech recognition, so I can’t hear you here — no conversation loop can start. But the conversation itself still works in writing: type on my panel — “take me to the Job Walk”, “remember: …”, “what have you captured?” — and I answer and capture exactly the same way. My pedestals in the room work too.');
+      guideSay('This browser didn’t ship with speech recognition, so I can’t hear you here — no conversation loop can start. But the conversation itself still works in writing: type on my panel — “take me to the Job Walk”, “remember: …”, “what have you captured?” — and I answer and capture exactly the same way. My pedestals in the room work too. And press “Test the microphone” on my panel: it measures whether your voice reaches this page at all, so the wall here is proven, not guessed.');
       logEvent('bad','Resident conversation pressed — SpeechRecognition is not available in this browser, so the spoken loop cannot start. The typed conversation through the same parser remains fully working.');
       return;
     }
@@ -3715,6 +3987,7 @@
   // ----- Resident panel wiring: conversation, readback, debrief -----
   (function(){
     var tb=document.getElementById('residentTalkBtn'); if(tb) tb.addEventListener('click', function(){ toggleResidentConvo('the Resident panel'); });
+    var mt=document.getElementById('micTestBtn'); if(mt) mt.addEventListener('click', function(){ runMicTest(); });
     var rb=document.getElementById('residentDebriefBtn'); if(rb) rb.addEventListener('click', function(){ if(!guideAwake) setGuideAwake(true,'the Resident panel',true); residentReadback(); });
     var cp=document.getElementById('residentCopyBtn');
     if(cp) cp.addEventListener('click', function(){
@@ -4009,7 +4282,23 @@
   // rides the same offset reference space as every other VR move —
   // the tracked camera pose is never moved — and Return to Pedestal,
   // the viewpoint chips and a fresh session all reset it to home.
-  var VR_GLIDE_SPEED=1.1, VR_HOVER_SPEED=0.55, VR_GLIDE_RADIUS=6.0;
+  // v44 — the Queen's Chamber invisible block (Godfrey's Dec 25
+  // headset video): the old 6.0 m fence is a disc centred on where
+  // the visitor happened to stand when the session started, NOT on
+  // the chamber — so heading from the front of the Queen's Chamber
+  // toward the back wall, where the artwork frames hang, ran him
+  // past 6 m of glide and the clamp stopped him mid-room, in open
+  // space, in front of the artwork. Nothing visible marked the stop
+  // (the only cue was a floor-level ring that faded in under a
+  // second, below his eyeline while he faced the wall) — an invisible
+  // block. The radius is now 10 m: the whole room — pedestal views
+  // sit 5.4–8.6 m out in the flat framing — is reachable from any
+  // reasonable standing start, the fence still bounds the glide so
+  // the pedestal can never be lost, and the ring is a standing
+  // proximity cue (see the render loop) so the boundary announces
+  // itself before it ever binds. Do not shrink this back toward 6:
+  // that is what put the wall inside the chamber.
+  var VR_GLIDE_SPEED=1.1, VR_HOVER_SPEED=0.55, VR_GLIDE_RADIUS=10.0;
   function vrGlideStep(dt){
     if(!xrSession) return;
     var fwdIn=0, hoverIn=0, latIn=0;
@@ -4127,7 +4416,7 @@
     if(hitEdge && vrEdgeLogAge>3){
       vrEdgeLogAge=0;
       pulseTeachCtrl('both', 0xfbbf24); // A10 (v37): the edge answers on the controllers too — one soft amber pulse, alongside the ring glow and this log line
-      logEvent('tap', hitEdge==='fence'? 'Edge reached — the glide fence (about 6 m from home): the ring at the boundary is glowing to say so. Ease off or glide another way; Return to Pedestal brings you home.' : 'Edge reached — the top (or floor) of the gentle hover band: the pedestal ring is pulsing to say so. Ease off or glide another way; Return to Pedestal brings you home.');
+      logEvent('tap', hitEdge==='fence'? 'Edge reached — the glide fence (about '+VR_GLIDE_RADIUS+' m from where you entered): the ring at the boundary is glowing to say so. Ease off or glide another way; Return to Pedestal brings you home.' : 'Edge reached — the top (or floor) of the gentle hover band: the pedestal ring is pulsing to say so. Ease off or glide another way; Return to Pedestal brings you home.');
     }
     vrApplyOffset();
     if(moving && !vrMoveActive){
@@ -4446,7 +4735,7 @@
       if(typeof ambNodes!=='undefined' && ambNodes) stopAmbient();
       if(showVideo && !showVideo.paused){ try{ showVideo.pause(); videoBtn.textContent='▶ Play the show — with sound'; }catch(e){} }
       window.speechSynthesis.cancel();
-      var u=new SpeechSynthesisUtterance(GUIDE_TEXT); u.rate=0.98; u.volume = masterMuted? 0 : masterVol;
+      var u=dressUtterance(new SpeechSynthesisUtterance(GUIDE_TEXT)); u.volume = masterMuted? 0 : masterVol;
       guideSpeaking=true;
       u.onend=function(){ guideSpeaking=false; };
       u.onerror=function(){ guideSpeaking=false; };
@@ -6048,12 +6337,24 @@
       }
       pedRing.material.color.setHSL(0.52, 0.85, 0.55 + Math.sin(t*2)*0.1 + vrEdgeGlowHover*0.3);
       pedRing.scale.setScalar(1 + vrEdgeGlowHover*0.12);
-      // A5 fence cue: the boundary ring at the glide fence fades in
-      // only while a push is being stopped there, then fades away.
-      if(vrEdgeGlowFence>0.01 || (vrFenceRing && vrFenceRing.visible)){
-        var fr5=vrEnsureFenceRing();
-        if(fr5){ fr5.visible = vrEdgeGlowFence>0.01; fr5.material.opacity = vrEdgeGlowFence*0.55; }
-      }
+      // A5 fence cue, widened (v44): the boundary ring used to fade in
+      // only while a push was being stopped, then fade away — at floor
+      // level, under a second, while the visitor faced a wall. That is
+      // how the glide fence read as an invisible block inside the
+      // Queen's Chamber (Godfrey's Dec 25 video). Now the ring is a
+      // standing proximity cue while presenting: past ~72% of the
+      // glide radius it shows faintly and brightens toward the edge,
+      // and a stopped push lights it fully — the boundary announces
+      // itself before it ever binds.
+      (function(){
+        var fr5=vrFenceRing || (renderer.xr.isPresenting? vrEnsureFenceRing() : null);
+        if(!fr5) return;
+        var rrF=Math.hypot(vrPosX, vrPosZ)/VR_GLIDE_RADIUS;
+        var prox=(renderer.xr.isPresenting && rrF>0.72)? (rrF-0.72)/0.28*0.30 : 0;
+        var op=Math.max(vrEdgeGlowFence*0.55, prox);
+        fr5.visible = op>0.01;
+        if(fr5.visible) fr5.material.opacity = op;
+      })();
       if(immersiveMode){ for(var mk in moveHeld){ if(moveHeld[mk]) stepMove(mk, dt*1.7); } }
       if(circlingHologram && !renderer.xr.isPresenting){ orbitStep(dt*0.55); } // ~31°/sec — a full circle in about 11 seconds, stoppable any time
       else if(circlingHologram){ vrYaw -= dt*0.55; vrApplyOffset(); } // in true VR the same circle turns you through the offset reference space (same rate, same direction convention as the snap turns — including the offset-space sign flip in snapTurn, so Circle and repeated snap turns rotate the same way) — Circle no longer goes silent while presenting
