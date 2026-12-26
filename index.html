@@ -180,6 +180,27 @@
   }
   #reticle{display:none}
   .stage.immersive #reticle{display:block}
+  /* Chamber Guide panel — the guide who lives inside the room */
+  #guidePanel{margin:0 0 12px;border:1.5px solid #059669;border-radius:16px;background:var(--panel);padding:14px 16px}
+  #guidePanel .guide-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between}
+  #guidePanel h2{margin:0;font-size:18px;line-height:1.2}
+  #guidePanel h2 span{color:#34d399}
+  #guideState{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--muted)}
+  #guidePanel .guide-note{margin:7px 0 0;color:var(--muted);font-size:13.5px;line-height:1.5}
+  #guideSays{margin:12px 0 0;border:1px solid #065f46;border-radius:12px;background:var(--panel2);padding:11px 13px;font-size:15px;line-height:1.55}
+  #guideSays b{color:#34d399}
+  .guide-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .guide-tools .tool[aria-pressed="true"]{background:#34d399;border-color:#34d399;color:#022c1e}
+  #guideListenBtn.listening{background:#34d399;border-color:#34d399;color:#022c1e}
+  .guide-cmd{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .guide-cmd input{flex:1 1 220px;min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);color:var(--ink);font:inherit;font-size:14.5px;padding:8px 16px}
+  .guide-cmd input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+  .guide-dests{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .guide-dest{text-align:left;border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:12px;padding:9px 11px;min-height:52px;font-size:14px;font-weight:700;line-height:1.3}
+  .guide-dest small{display:block;color:var(--muted);font-weight:400;font-size:12px;line-height:1.35;margin-top:2px}
+  .guide-dest[aria-pressed="true"]{border-color:#34d399;box-shadow:0 0 0 1px #34d399 inset}
+  .guide-dest:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+  @media (max-width:760px){ .guide-dests{grid-template-columns:1fr 1fr} }
   #agentPanel.collapsed .agent-note, #agentPanel.collapsed .agent-grid, #agentPanel.collapsed #agentTailWrap{display:none}
   #agentToggle{border:1px solid var(--line);background:var(--btn);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;min-height:44px;cursor:pointer}
   .vol-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel)}
@@ -212,6 +233,8 @@
   #summonBar button{min-height:38px;padding:0 13px;border-radius:999px;font-size:12.5px;font-weight:700;line-height:1;backdrop-filter:blur(6px);white-space:nowrap;flex:0 1 auto}
   #summonBtn{border:1px solid rgba(103,232,249,.4);background:rgba(5,15,28,.68);color:#bfe9ff}
   #summonHomeBtn{border:1px solid rgba(251,191,36,.55);background:rgba(5,15,28,.68);color:#fde68a}
+  #guideSummonBtn{border:1px solid rgba(52,211,153,.6);background:rgba(5,15,28,.68);color:#a7f3d0}
+  #guideSummonBtn[aria-pressed="true"]{background:#34d399;color:#022c1e;border-color:#34d399}
   /* Pedestal-bar move: Enter VR and Step Inside now live ON the bar as
      compact pills (their full names ride in aria-labels), so both are one
      tap from the pedestal — no scrolling down to the tools card and back. */
@@ -313,7 +336,7 @@
   <div class="top">
     <div>
       <h1>WorldForge <span>Hologram Chamber</span></h1>
-      <p>Eleven holograms are loaded on the pedestal — including Lucerne Dry Lake, your home ground in Lucerne Valley, ready for the headset, and Beneath the Lake: the labeled descent diorama under that playa, built from published USGS / DWR science, with its own in-scene Descend and Return to Surface controls. The tenth, <b>Thought Vision — The Walk</b>, is a walkthrough you explore in stages — blueprint from above, a quiet threshold, an empty room, the same room filled, and a rooftop rebuild — one idea at a time, and nothing in it advances without your press. The eleventh, <b>The Job Walk — James Finish</b>, is the first Standing in Tomorrow room: your workshop and your bench, with the finish laid out station by station along one short route — arrive and walk the job, clean the panel, finish the last few things, the final check, and collecting the balance — an imagined rehearsal of a future day, honestly labeled, ready for your first glide. Pick one, then get around it two ways: the page buttons (Front / Back / Left / Right / Above chips, big Turn buttons, Circle the Hologram), and <b>controls that live inside the scene itself</b> — turn arrows, viewpoint orbs, a ring of floor stepping-stones, the music shelf and the sound controls — kept tucked away behind one small <b>Controls</b> beacon so the hologram stays front and centre; summon them when you want them and they fade away again. One amber HOME beacon floats by the pedestal at all times. At the pedestal, looking alone never fires anything — tap or click an in-scene control to fire that control, and a missed tap fires nothing. Inside walk-inside mode only, the chamber is a life-size window you can also operate by gaze dwell: rest the centre dot on an in-scene control and hold it there about 2 seconds to fire it (look away and the hold cancels), or tap directly on a control to fire that control. True VR through Enter VR is a separate door. Your music is on the shelf below, too — your own recordings, not just the placeholder guitar — and that same shelf floats inside the scene too: summon Controls and it is at the front of the pedestal — pick a song on it, then press its Play (controller trigger in VR, gaze dwell or tap in walk-inside, tap at the pedestal). Return to Pedestal is always on the scene. Once summoned, the room also carries the page’s working controls inside the scene — navigation, the music shelf, SCENE SOUND, VOL − / VOL + and MUTE, ◆ PREV SCENE beside the next-scene diamond, ↻ CIRCLE, ⏸ PAUSE SPIN, and ▶ PLAY THE SHOW inside Lucerne — so those same jobs can be worked from the laptop, the phone, or inside the headset, the same way on every device.</p>
+      <p>Eleven holograms are loaded on the pedestal — including Lucerne Dry Lake, your home ground in Lucerne Valley, ready for the headset, and Beneath the Lake: the labeled descent diorama under that playa, built from published USGS / DWR science, with its own in-scene Descend and Return to Surface controls. The tenth, <b>Thought Vision — The Walk</b>, is a walkthrough you explore in stages — blueprint from above, a quiet threshold, an empty room, the same room filled, and a rooftop rebuild — one idea at a time, and nothing in it advances without your press. The eleventh, <b>The Job Walk — James Finish</b>, is the first Standing in Tomorrow room: your workshop and your bench, with the finish laid out station by station along one short route — arrive and walk the job, clean the panel, finish the last few things, the final check, and collecting the balance — an imagined rehearsal of a future day, honestly labeled, ready for your first glide. Pick one, then get around it two ways: the page buttons (Front / Back / Left / Right / Above chips, big Turn buttons, Circle the Hologram), and <b>controls that live inside the scene itself</b> — turn arrows, viewpoint orbs, a ring of floor stepping-stones, the music shelf and the sound controls — kept tucked away behind one small <b>Controls</b> beacon so the hologram stays front and centre; summon them when you want them and they fade away again. One amber HOME beacon floats by the pedestal at all times. At the pedestal, looking alone never fires anything — tap or click an in-scene control to fire that control, and a missed tap fires nothing. Inside walk-inside mode only, the chamber is a life-size window you can also operate by gaze dwell: rest the centre dot on an in-scene control and hold it there about 2 seconds to fire it (look away and the hold cancels), or tap directly on a control to fire that control. True VR through Enter VR is a separate door. Your music is on the shelf below, too — your own recordings, not just the placeholder guitar — and that same shelf floats inside the scene too: summon Controls and it is at the front of the pedestal — pick a song on it, then press its Play (controller trigger in VR, gaze dwell or tap in walk-inside, tap at the pedestal). Return to Pedestal is always on the scene. And now the room has a <b>guide living in it</b>: wake the Chamber Guide (the Guide panel above the scene, the 🧭 Guide pill on the scene, or the green GUIDE beacon floating in the room) and it speaks to you from inside the chamber, hears you when you press Listen, takes typed commands, and walks you straight to any hologram by name — its ring of labeled SCENES pedestals, one per hologram, stays up in the room until you put the guide to sleep; those pedestals change the scene itself, while the floor stepping-stones only move your viewpoint around the hologram already loaded — the two jobs are labeled as what they are. Once summoned, the room also carries the page’s working controls inside the scene — navigation, the music shelf, SCENE SOUND, VOL − / VOL + and MUTE, ◆ PREV SCENE beside the next-scene diamond, ↻ CIRCLE, ⏸ PAUSE SPIN, and ▶ PLAY THE SHOW inside Lucerne — so those same jobs can be worked from the laptop, the phone, or inside the headset, the same way on every device.</p>
     </div>
     <div class="live-badge"><i></i>Chamber live · 11 holograms</div>
   </div>
@@ -336,12 +359,41 @@
       <div class="cell" style="grid-column:1/-1"><dt>Last VR request — which rung, and what the headset answered</dt><dd class="plain" id="agentVRAttempt">No VR request yet this session. Press Enter VR and the exact request sent, rung by rung, plus the headset’s answer, will be written here.</dd></div>
       <div class="cell"><dt>Which copy am I in?</dt><dd class="plain" id="agentCopy">Reading this page’s own address…</dd></div>
       <div class="cell"><dt>Current mode</dt><dd class="plain" id="agentMode">Pedestal view</dd></div>
+      <div class="cell" style="grid-column:1/-1"><dt>Chamber Guide — the guide inside the room</dt><dd class="plain" id="agentGuide">The guide is asleep — wake it from the Guide panel, the Guide pill on the scene, or the green GUIDE beacon inside the room.</dd></div>
       <div class="cell" style="grid-column:1/-1"><dt>Media preflight — gentle check (silent)</dt><dd class="plain" id="agentMedia">Checking your media files — silently, at load…</dd></div>
     </dl>
     <div id="agentTailWrap">
       <h3>Most recent events — the tail of the chamber log</h3>
       <ul id="agentTail" aria-live="polite"></ul>
     </div>
+  </section>
+
+  <section id="guidePanel" aria-label="Chamber Guide — the guide inside the room">
+    <div class="guide-head">
+      <h2>Chamber Guide <span>— inside the room with you</span></h2>
+      <span id="guideState">Guide asleep · voice on</span>
+    </div>
+    <p class="guide-note">The guide lives in this page, inside the chamber itself. Wake it and a ring of labeled <b>SCENES pedestals</b> appears in the room — one per hologram, tap one and you are there, no stepping through the line — and the pedestals stay up until you put the guide back to sleep; they never hide or fade on a timer. The guide knows which scene is on the pedestal, where you are standing and what you just pressed, because the chamber tells it. It can walk you to a scene by name, turn you, take you home, run the descent, the Walk’s steps and the Job Walk’s stations, or give you the whole tour. <b>Its honest boundary:</b> the guide sees the world the chamber renders — it is <b>not</b> a camera view of your real room, and it cannot see through your headset. It hears you only when you press <b>Listen</b> — and listening is a two-step door: the recognition itself is performed by <b>your browser maker’s own service</b> (Google’s in Chrome and Chromium browsers, Apple’s in Safari), not by this page, so spoken words leave this page for that service, whose handling of them this page cannot control or guarantee. The guide says exactly that and asks first, every time, before any microphone starts; the guide itself keeps and saves nothing of what it hears. If you’d rather nothing leave the page, the typed line below always works, and so do the pedestals.</p>
+    <p id="guideSays" aria-live="polite"><b>Guide:</b> I’m asleep. Wake me — here, with the Guide pill on the scene, or with the green GUIDE beacon floating in the room — and tell me where you want to go.</p>
+    <div class="guide-tools">
+      <button class="tool" id="guideWakeBtn" type="button" aria-pressed="false">🧭 Wake the guide</button>
+      <button class="tool" id="guideVoiceBtn" type="button" aria-pressed="true">🔊 Guide voice on</button>
+      <button class="tool" id="guideListenBtn" type="button">🎤 Listen — tell the guide where to go</button>
+      <button class="tool" id="guideStopBtn" type="button">⏹ Stop talking</button>
+    </div>
+    <div class="guide-cmd">
+      <input id="guideCmdInput" type="text" autocomplete="off" placeholder="Tell the guide… try “take me to the job walk”" aria-label="Tell the guide where to go — type a command">
+      <button class="tool primary" id="guideCmdBtn" type="button">Tell the guide</button>
+    </div>
+    <div class="guide-tools" role="group" aria-label="Guide quick actions">
+      <button class="tool" id="guideWhereBtn" type="button">Where am I?</button>
+      <button class="tool" id="guideHelpBtn" type="button">What can I do here?</button>
+      <button class="tool" id="guideJobBtn" type="button">Walk me to the Job Walk</button>
+      <button class="tool" id="guideTourBtn" type="button" aria-pressed="false">Give me the tour</button>
+      <button class="tool" id="guideHomeBtn" type="button">⌂ Take me home</button>
+    </div>
+    <p class="picker-label" style="margin-top:14px">Guide destinations — one tap, straight there</p>
+    <div class="guide-dests" id="guideDests" role="group" aria-label="Guide destinations — every hologram, direct"></div>
   </section>
 
   <section class="stage" id="stage" aria-label="3D hologram chamber">
@@ -387,6 +439,7 @@
     </div>
     <div id="summonBar" role="group" aria-label="Pedestal bar — controls, home, enter VR and step inside">
       <button type="button" id="summonBtn" aria-pressed="false">Controls</button>
+      <button type="button" id="guideSummonBtn" aria-pressed="false" aria-label="Wake or dismiss the Chamber Guide">🧭 Guide</button>
       <button type="button" id="summonHomeBtn">⌂ Home</button>
       <button type="button" id="vrBtn" aria-label="Enter VR">🥽 Enter VR</button>
       <button type="button" id="immerseBtn" aria-label="Step Inside — Life-Size Window">Step Inside</button>
@@ -559,6 +612,7 @@
         <li><span><b>Tap Enter VR</b> on the pedestal bar at the bottom of the scene — it sits right there with Controls, ⌂ Home and Step Inside, no scrolling needed. If this copy of the chamber is running inside a frame, Enter VR will say so plainly and offer the standalone chamber instead: this framed copy cannot do VR, so open the unframed copy and press Enter VR there. If this device has no headset, the status line below the scene will say exactly what happened, request by request — on the headset itself it starts the immersive WebXR view: you’re surrounded by the scene, and you look around by turning your head.</span></li>
         <li><span><b>Get around it — in any mode:</b> the scene starts clean, and one summon brings the controls up: the small <b>Controls</b> beacon inside the scene (or the Controls button on the scene). <b>Turn Left / Right</b> snap 40° around the hologram, <b>Circle the Hologram</b> orbits for you until you stop it, and <b>Front / Back / Left / Right / Above</b> jump you to that side in one tap. You can never be lost: <b>Return to Pedestal</b> is always showing and restores the home view in one tap.</span></li>
         <li><span><b>Or use the controls inside the scene itself</b> — summon them with the small <b>Controls</b> beacon and they float around the pedestal in every scene: two big <b>turn arrows</b>, five <b>viewpoint orbs</b> (Front / Back / Left / Right / Above — Above is a fixed perch, never free flight), a ring of <b>floor stepping-stones</b> that step you to that side of the hologram, and one amber <b>⌂ HOME beacon</b>. The amber <b>♪ MUSIC SHELF</b> at the front of the pedestal — song picks, Play/Pause, Stop — answers the same way. In walk-inside, rest the centre dot on one and hold your gaze about two seconds — the amber ring fills, then it fires; look away and the hold cancels. At the pedestal, looking alone never fires anything. A tap fires only the control the tap itself lands on — a missed tap does nothing. In true VR the same objects answer the controller trigger: pushing a thumbstick forward or back glides you smoothly that way — ease off and you glide to a stop — pushing the RIGHT stick sideways slides you that way (right goes right, smooth, never a turn), a flick of the LEFT stick sideways snaps your turn, the A/X button rises gently and B/Y lowers, and a squeeze takes you home. The page’s other jobs are in the room too: <b>SCENE SOUND</b> works the Sound button (in the Queen’s Chamber it starts and stops the guide narration), <b>VOL − / VOL +</b> and <b>MUTE</b> work the master volume, <b>◆ PREV SCENE</b> steps back one hologram (the cyan diamond steps forward), <b>↻ CIRCLE</b> orbits you in any mode — VR included — <b>⏸ PAUSE SPIN</b> stills the turntable, and inside Lucerne Dry Lake a <b>▶ PLAY THE SHOW</b> control works the show video. In true VR your controllers are drawn in the room where your hands are — hologram-styled, each with a short ray and a small label stack at the controller itself that teaches as you go, then quiets down while you move: <b>thumbstick glides, the right stick sideways slides, A/X rises, B/Y lowers, a flick of the left stick sideways snap-turns</b> — and a soft ring flashes on a controller whenever a push lands, so you can see your guidance was received; while you glide, the rings brighten with your push. In VR the summoned controls also open movement-first — turn arrows, viewpoint orbs, stepping-stones and HOME — with the music shelf, sound and volume one press away behind the <b>MORE</b> chip under the Controls beacon.</span></li>
+        <li><span><b>Let the guide walk you:</b> wake the Chamber Guide (Guide panel above the scene, the 🧭 Guide pill on the scene, or the green GUIDE beacon in the room) and its ring of labeled <b>SCENES pedestals</b> appears in the room — one per hologram; tap one, or press Listen and say “take me to the Job Walk”, or type it on the panel — and the guide takes you straight there and tells you what you’re looking at, honesty label included. The pedestals stay up until you put the guide to sleep — they never fade on a timer. The floor stepping-stones are a different job, labeled as such: they only move your viewpoint around the hologram already loaded. Say “where am I?” any time and the guide answers from the chamber’s own senses. The guide lives in this page only: it sees the chamber, never your real room.</span></li>
         <li><span><b>Put your music on:</b> the shelf under the scene holds your own recordings — “Getting Older” and “On Vacation Man” — beside the synthesized guitar placeholder. One source at a time; the Agent Report names exactly which one is playing. Summon Controls and the same shelf is floating inside the scene at the front of the pedestal, so you can pick a song and press Play without leaving the room.</span></li>
         <li><span><b>Do things inside:</b> look at a glowing marker and press the trigger to hear/see what it is and its honesty label. Look at the floating cyan diamond and press to step to the next scene.</span></li>
         <li><span><b>If a press seems to do nothing,</b> check the banner that appears on the scene and the chamber log below the buttons — every press is recorded there with what the chamber did back, so you can read it to Amazing and the agents can see exactly what worked.</span></li>
@@ -601,6 +655,7 @@
       var vr=document.getElementById('agentVR'); if(vr) vr.textContent=xrEnvReport();
       var va=document.getElementById('agentVRAttempt'); if(va) va.textContent=lastVRAttempt;
       var cp=document.getElementById('agentCopy'); if(cp) cp.textContent=copyReportText();
+      var gd=document.getElementById('agentGuide'); if(gd) gd.textContent = (typeof guideStateText!=='undefined' && guideStateText)? guideStateText : 'The guide is asleep — wake it from the Guide panel, the Guide pill on the scene, or the green GUIDE beacon inside the room.';
       var md=document.getElementById('agentMedia'); if(md) md.textContent=mediaPreflightText;
       var am=document.getElementById('agentMode'); if(am) am.textContent=currentModeText();
       var ck=document.getElementById('agentClock'); if(ck) ck.textContent='Last updated '+logStamp()+' · '+logCount+' events logged';
@@ -2971,7 +3026,9 @@
     controlGroup.children.forEach(function(g){
       if(g===homeBeaconGrp || g===controlsBeaconGrp){ g.visible=true; return; }
       var d=g.userData && g.userData.ctrl;
-      if(d && (d.beneathOnly || d.onlyScene || d.walkOnly || d.jobOnly || d.vrOnly)) return; // scene-gated (or VR-only, like the MORE chip): their refresh functions own them (and now include the summoned state)
+      if(d && d.guideBeacon){ g.visible=true; return; } // the GUIDE beacon never hides either — it is the guide's door, like HOME is safety's
+      if(g.userData && g.userData.guideOwned) return; // the guide's SCENES pedestals + header: refreshGuideVisibility owns them — they ride the guide's awake state, never the Controls summon and never a fade timer
+      if(d && (d.beneathOnly || d.onlyScene || d.walkOnly || d.jobOnly || d.vrOnly || d.guideOnly)) return; // scene-gated (or VR-only, like the MORE chip): their refresh functions own them (and now include the summoned state)
       g.visible=controlsSummoned;
     });
     if(beacon){ beacon.visible=controlsSummoned; beaconRing.visible=controlsSummoned; }
@@ -3006,6 +3063,317 @@
     if(hb) hb.addEventListener('click', function(){ returnToPedestal('the always-visible ⌂ Home button on the scene'); });
   })();
   setControlsSummoned(false,'load');
+  // ---------- THE CHAMBER GUIDE — a guide who lives inside the room ----------
+  // Built into this page, in the same line as everything else here: the
+  // guide knows the chamber because the chamber tells it — which scene is
+  // on the pedestal (current / INFO), where the visitor stands (the Agent
+  // Report's own View senses), and what was just pressed (the chamber
+  // log). It speaks with the browser's speech synthesis under the
+  // chamber's one-source rule (starting the guide's voice stops music,
+  // scene sound and the show first), it hears only on an explicit Listen
+  // press through the browser's speech recognition where that exists,
+  // and it takes typed commands through the exact same parser — so the
+  // guide works on laptop, phone and headset alike. Its feet are the
+  // chamber's own functions: select, snapTurn, goToViewpoint,
+  // returnToPedestal, descendStep, the Walk and Job Walk station engines.
+  // Its honest boundary, stated on its panel too: it sees the rendered
+  // chamber only — never the visitor's real room, never a headset camera.
+  var guideAwake=false, guideVoiceOn=true, guideListening=false, guideRec=null;
+  var guideStateText='The guide is asleep — wake it from the Guide panel, the Guide pill on the scene, or the green GUIDE beacon inside the room.';
+  var guideLastSpoken='';
+  var GUIDE_LINES={
+    guitar:'The Guitar — the chamber’s own model of an acoustic, turning slow over the pedestal; no real instrument is claimed. Your recordings live on the music shelf — say “play my music” when you want one.',
+    earth:'Earth and Moon — a stylized planet, with real NASA photographs riding beside it as labeled reference: Earthrise, and the Galileo Earth–Moon portrait at true scale.',
+    house:'House Wiring — a teaching cutaway: service panel, glowing runs, lit rooms. A model for learning the craft — not a wiring diagram for real work.',
+    lake:'Lake Cabin — an imagined north-woods place. The real footage and the real cabin photograph beside it are labeled reference — neither is this cabin, and neither is your capture.',
+    lucerne:'Lucerne Dry Lake — your home ground, as an illustrative reconstruction built from documented material, not from your own captures. The framed photograph in the scene is the real lake, from above.',
+    queens:'The Queen’s Chamber — its location inside Khufu’s pyramid is documented; the shape and light here are reconstruction. Say “narration” and I’ll read the chamber’s guide words aloud.',
+    rain:'Rainy Rural Night — a simulated place, none specific claimed, with real rainy-road footage behind it, labeled as footage.',
+    campfire:'Campfire at Night — the flames are real CC0 footage of a real fire, over the chamber’s modeled coals. Reference footage — not your capture.',
+    beneath:'Beneath the Lake — published USGS and DWR science under Lucerne Dry Lake: the layers, the depth ruler, and the fall of the water table. Say “descend” and I’ll take you down a stop.',
+    thoughtwalk:'Thought Vision — The Walk — six stages, one idea at a time, and nothing advances without your press. Say “next step” to walk on.',
+    jobwalk:'The Job Walk — James Finish — an imagined rehearsal of a future day, honestly labeled: your workshop, your bench, and the finish in five stations. Say “next station” and I’ll walk the route with you.'
+  };
+  var GUIDE_SHORT={ guitar:'GUITAR', earth:'EARTH & MOON', house:'HOUSE WIRING', lake:'LAKE CABIN', lucerne:'LUCERNE', queens:'QUEEN’S', rain:'RAINY NIGHT', campfire:'CAMPFIRE', beneath:'BENEATH', thoughtwalk:'THE WALK', jobwalk:'JOB WALK' };
+  function setGuideSaysText(t){
+    guideLastSpoken=t;
+    var el=document.getElementById('guideSays');
+    if(el){ el.innerHTML=''; var b=document.createElement('b'); b.textContent='Guide: '; el.appendChild(b); el.appendChild(document.createTextNode(t)); }
+  }
+  function guideStopVoice(){
+    try{ if('speechSynthesis' in window) window.speechSynthesis.cancel(); }catch(e){}
+    guideSpeaking=false;
+  }
+  function guideSpeak(t){
+    if(!guideVoiceOn || checkSilent) return; // voice off, or the control check is running muted — the words still show on the panel
+    try{
+      if(!('speechSynthesis' in window)) return;
+      // ONE SOURCE AT A TIME: the guide never talks over his music, the
+      // scene sound, or the show — the same rule the Queen's narration keeps.
+      if(typeof musicFileEl!=='undefined' && musicFileEl) stopMusicFile('the chamber guide speaking');
+      if(typeof ambNodes!=='undefined' && ambNodes) stopAmbient();
+      if(typeof showVideo!=='undefined' && showVideo && !showVideo.paused){ try{ showVideo.pause(); videoBtn.textContent='▶ Play the show — with sound'; }catch(e){} }
+      window.speechSynthesis.cancel();
+      var u=new SpeechSynthesisUtterance(t); u.rate=0.98; u.volume = masterMuted? 0 : masterVol;
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  function guideSay(t, source){
+    setGuideSaysText(t);
+    guideSpeak(t);
+    if(source!=='quiet') logEvent('tap','Guide — “'+(t.length>170? t.slice(0,170)+'…' : t)+'”');
+    refreshGuideState();
+  }
+  // ----- the guide's in-scene body: beacon + SCENES pedestals -----
+  var guideBeaconGrp=null, guideBeaconDisc=null, guideHeaderGrp=null, guidePedestalGroups=[];
+  (function(){
+    var grp=new THREE.Group();
+    var orb=new THREE.Mesh(new THREE.SphereGeometry(0.19,20,16), new THREE.MeshBasicMaterial({color:0x065f46})); grp.add(orb);
+    var ringM=new THREE.Mesh(new THREE.TorusGeometry(0.3,0.025,10,40), new THREE.MeshBasicMaterial({color:0x34d399, transparent:true, opacity:0.95}));
+    ringM.position.z=-0.03; grp.add(ringM);
+    var lab=makeLabelPlane('🧭 GUIDE', 0.95, 0.28, 'rgba(4,40,28,0.92)', '#a7f3d0'); lab.position.y=0.44; grp.add(lab);
+    grp.position.set(-2.45, 3.3, 2.45);
+    registerControl(grp, {action:'guide-toggle', guideBeacon:true, label:'GUIDE beacon — wake or dismiss the Chamber Guide', dwellMs:2000, glow:ringM}, [orb, lab]);
+    billboards.push(grp); guideBeaconGrp=grp; guideBeaconDisc=orb;
+  })();
+  (function(){
+    var hg=new THREE.Group();
+    var hl=makeLabelPlane('SCENES — TAP ONE TO GO THERE', 2.3, 0.34, 'rgba(4,40,28,0.92)', '#a7f3d0');
+    hl.material.depthTest=false; hl.renderOrder=7; hg.add(hl);
+    hg.position.set(0, 1.35, 5.5);
+    hg.userData.guideOwned=true;
+    controlGroup.add(hg); billboards.push(hg); guideHeaderGrp=hg; hg.visible=false;
+  })();
+  ORDER.forEach(function(key, i){
+    var ang=(-80 + i*16)*Math.PI/180, R=5.5;
+    var grp=new THREE.Group();
+    var disc=new THREE.Mesh(new THREE.CircleGeometry(0.42,28), new THREE.MeshBasicMaterial({color:0x065f46, transparent:true, opacity:0.55, side:THREE.DoubleSide, depthWrite:false}));
+    disc.rotation.x=-Math.PI/2; disc.position.y=0.02; grp.add(disc);
+    var ring2=new THREE.Mesh(new THREE.TorusGeometry(0.46,0.03,8,40), new THREE.MeshBasicMaterial({color:0x34d399}));
+    ring2.rotation.x=Math.PI/2; ring2.position.y=0.03; grp.add(ring2);
+    var lab=makeLabelPlane(GUIDE_SHORT[key]||key.toUpperCase(), 1.05, 0.3, 'rgba(4,40,28,0.92)', '#d1fae5');
+    lab.material.depthTest=false; lab.renderOrder=7; lab.position.y=0.5; grp.add(lab);
+    grp.position.set(Math.sin(ang)*R, 0.06, Math.cos(ang)*R);
+    grp.userData.guideOwned=true;
+    registerControl(grp, {action:'guide-scene', guideScene:key, guideOnly:true, label:'SCENES pedestal — go straight to '+INFO[key].name, dwellMs:2000, glow:ring2}, [disc, lab]);
+    guidePedestalGroups.push(grp);
+    billboards.push(grp);
+    grp.visible=false;
+  });
+  function refreshGuideVisibility(){
+    guidePedestalGroups.forEach(function(g){ g.visible=guideAwake; });
+    if(guideHeaderGrp) guideHeaderGrp.visible=guideAwake;
+    if(guideBeaconDisc && guideBeaconDisc.material) guideBeaconDisc.material.color.setHex(guideAwake? 0x34d399 : 0x065f46);
+  }
+  function refreshGuideDestButtons(){
+    Array.prototype.forEach.call(document.querySelectorAll('[data-guide-scene]'), function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-guide-scene')===current?'true':'false'); });
+  }
+  function refreshGuideState(){
+    var srOk = !!((window.SpeechRecognition||window.webkitSpeechRecognition));
+    guideStateText='Guide '+(guideAwake?'AWAKE — the SCENES pedestals are up in the room and stay up until the guide is put to sleep (no fade timer)':'asleep — the green GUIDE beacon, the Guide pill and the panel can wake it')
+      +' · voice '+(guideVoiceOn?'on':'off — words show on the Guide panel instead')
+      +' · standing at '+((INFO[current]||{}).name||current)+' · mode: '+currentModeText()
+      +(guideTourActive?' · TOUR RUNNING — stop '+(guideTourIdx+1)+' of '+ORDER.length:'')
+      +' · listening: '+(guideListening?'listening now': srOk? 'available on a Listen press' : 'not available in this browser — typed commands work');
+    var gs=document.getElementById('guideState'); if(gs) gs.textContent='Guide '+(guideAwake?'awake':'asleep')+' · voice '+(guideVoiceOn?'on':'off')+(guideTourActive?' · tour running':'')+(guideListening?' · listening…':'');
+    var wb=document.getElementById('guideWakeBtn'); if(wb){ wb.setAttribute('aria-pressed', guideAwake?'true':'false'); wb.textContent = guideAwake? '🧭 Put the guide to sleep' : '🧭 Wake the guide'; }
+    var pill=document.getElementById('guideSummonBtn'); if(pill) pill.setAttribute('aria-pressed', guideAwake?'true':'false');
+    var vb=document.getElementById('guideVoiceBtn'); if(vb){ vb.setAttribute('aria-pressed', guideVoiceOn?'true':'false'); vb.textContent = guideVoiceOn? '🔊 Guide voice on' : '🔇 Guide voice off'; }
+    var lb=document.getElementById('guideListenBtn'); if(lb) lb.classList.toggle('listening', guideListening);
+    var tb=document.getElementById('guideTourBtn'); if(tb) tb.setAttribute('aria-pressed', guideTourActive?'true':'false');
+    updateAgentReport();
+  }
+  function setGuideAwake(on, source, quiet){
+    guideAwake=!!on;
+    refreshGuideVisibility();
+    if(guideAwake){
+      logEvent('ok','Chamber Guide awake ('+(source||'a press')+') — the SCENES pedestals are up in the room: eleven labeled pedestals, one per hologram, and they STAY up until the guide is put to sleep — no hiding, no fade timer. The floor stepping-stones keep their own job (viewpoint only, around the loaded hologram); the pedestals change the scene itself.');
+      if(!quiet) guideSay('I’m awake, and I’m in the room with you. You’re at '+INFO[current].name+'. Tell me where to go — tap a SCENES pedestal, press Listen and say “take me to the job walk”, or type it on my panel. Ask “where am I?” any time.', 'quiet');
+      else refreshGuideState();
+    } else {
+      stopGuideTour('the guide was put to sleep');
+      guideStopVoice();
+      logEvent('tap','Chamber Guide put to sleep ('+(source||'a press')+') — the SCENES pedestals are down and the guide’s voice is stopped. The green GUIDE beacon stays floating in the room, beside the amber HOME beacon, ready to wake it again.');
+      setGuideSaysText('I’m asleep. Wake me — here, with the Guide pill on the scene, or with the green GUIDE beacon floating in the room — and tell me where you want to go.');
+      refreshGuideState();
+    }
+    updateAgentReport();
+  }
+  function guideGoTo(key, source, fromTour){
+    if(!INFO[key] || !holograms[key]){ guideSay('That names no hologram in this chamber, so we stay at '+INFO[current].name+'. Try “the Job Walk”, “Lucerne”, “Beneath the Lake” — or tap a pedestal.'); return; }
+    if(!guideAwake) setGuideAwake(true, source||'a guide destination', true);
+    if(!fromTour) stopGuideTour('you took the lead');
+    if(key===current){
+      guideSay('You’re already at '+INFO[key].name+'. '+(GUIDE_LINES[key]||''));
+      logEvent('tap','Guide — already at '+INFO[key].name+' ('+(source||'guide command')+'), so nothing moved; the guide described it instead.');
+      refreshGuideDestButtons(); return;
+    }
+    select(key);
+    guideSay('Taking you to '+INFO[key].name+'. '+(GUIDE_LINES[key]||''), 'quiet');
+    logEvent('ok','Guide — walked you straight to '+INFO[key].name+' ('+(source||'guide command')+') — a direct jump, no stepping through the line. '+(GUIDE_LINES[key]||''));
+    refreshGuideDestButtons(); refreshGuideState();
+  }
+  // ----- the guided tour: all eleven, one stop at a time, stoppable -----
+  var guideTourActive=false, guideTourIdx=0, guideTourTimer=null;
+  function stopGuideTour(source){
+    if(!guideTourActive) return;
+    guideTourActive=false;
+    if(guideTourTimer){ clearTimeout(guideTourTimer); guideTourTimer=null; }
+    logEvent('tap','Guide — the tour stopped ('+(source||'a press')+'). You are at '+INFO[current].name+', and the room is yours.');
+    refreshGuideState();
+  }
+  function guideTourStep(){
+    if(!guideTourActive) return;
+    guideTourIdx=(guideTourIdx+1)%ORDER.length;
+    guideGoTo(ORDER[guideTourIdx], 'the guided tour', true);
+    if(guideTourIdx===ORDER.length-1){
+      guideTourActive=false;
+      logEvent('ok','Guide — the tour is complete: all eleven holograms, in order. You are at '+INFO[current].name+'.');
+      refreshGuideState(); return;
+    }
+    guideTourTimer=setTimeout(guideTourStep, 12000);
+  }
+  function startGuideTour(source){
+    if(guideTourActive){ stopGuideTour(source); guideSay('Tour stopped. You’re at '+INFO[current].name+' — tell me where you’d rather go.'); return; }
+    if(!guideAwake) setGuideAwake(true, source||'the tour', true);
+    guideTourActive=true; guideTourIdx=ORDER.indexOf(current);
+    guideSay('The tour, then — all eleven holograms, one at a time, in the chamber’s order. I’ll name each one and what’s honest about it as we land. Press Stop talking, or tell me another destination, and the tour ends where we stand.', 'quiet');
+    logEvent('ok','Guide — the guided tour started ('+(source||'a press')+'): eleven stops, starting after '+INFO[current].name+', about twelve seconds a stop, stoppable any time.');
+    refreshGuideState();
+    guideTourTimer=setTimeout(guideTourStep, 3000);
+  }
+  function guideWhere(){
+    guideSay('You’re at '+INFO[current].name+'. '+currentModeText()+'. Right now you’re looking at: '+agentViewTargetText+' And where you stand: '+agentViewPositionText);
+  }
+  function guideHelp(){
+    guideSay('Here’s what I can do. Say a place — “take me to the Job Walk”, “Lucerne”, “Beneath the Lake”, “the Walk” — and I’ll walk you straight there. Say “turn left” or “turn right”, “go to the front”, “circle”, or “take me home”. In Beneath the Lake, “descend” takes you down a stop. In the Walk, “next step”; in the Job Walk, “next station”. “Play my music” starts the shelf’s selected song; “stop” stills my voice. Or skip words entirely: my SCENES pedestals are in the room — tap one and you’re there.');
+  }
+  // ----- one parser for voice, typing and the panel's buttons -----
+  function guideCommand(raw, source){
+    var norm=' '+(raw||'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim()+' ';
+    function any(list){ for(var i=0;i<list.length;i++){ if(norm.indexOf(list[i])>=0) return true; } return false; }
+    if(!norm.trim()) return;
+    if(any(['stop talking','be quiet','quiet please']) || norm.trim()==='stop'){ stopGuideTour('a stop command'); guideStopVoice(); setGuideSaysText('Stopped. I’m still here — tell me where to go when you’re ready.'); logEvent('tap','Guide — voice stopped on command ('+(source||'guide command')+').'); refreshGuideState(); return; }
+    if(any(['stop the tour','end the tour','stop tour'])){ stopGuideTour(source); guideSay('Tour stopped. You’re at '+INFO[current].name+'.'); return; }
+    if(any(['getting older'])){ stopGuideTour('a music command'); selectMusicSource('getting-older', 'guide command'); playSelectedMusic('shelf-play'); guideSay('“Getting Older” — your recording — is on. It started because you asked, and only because you asked.'); return; }
+    if(any(['on vacation'])){ stopGuideTour('a music command'); selectMusicSource('on-vacation', 'guide command'); playSelectedMusic('shelf-play'); guideSay('“On Vacation Man” — your recording, with your spoken intro — is on.'); return; }
+    if(any(['play my music','play music','play the music'])){ stopGuideTour('a music command'); playSelectedMusic('shelf-play'); guideSay('Music started — the shelf’s selected source, started by your word. Say “stop music” when you want it off.'); return; }
+    if(any(['stop music','music off'])){ stopMusicFromShelf('guide command'); guideSay('Music stopped. The chamber is quiet.'); return; }
+    if(any(['where am i','where are we'])){ guideWhere(); return; }
+    if(any(['what can i do','what can you do','help'])){ guideHelp(); return; }
+    if(any(['tour','show me around','show me everything'])){ startGuideTour(source); return; }
+    if(any(['narration','read the guide'])){ if(current!=='queens'){ guideGoTo('queens', source); setTimeout(function(){ speakGuide(); }, 700); } else speakGuide(); return; }
+    if(any(['take me home','go home','back home','pedestal','back to the start','return to pedestal'])){ stopGuideTour('heading home'); returnToPedestal(source||'guide command'); guideSay('Home — back at the pedestal, looking at '+INFO[current].name+'.'); return; }
+    if(any(['show controls','open controls'])){ setControlsSummoned(true, 'guide command'); guideSay('Controls are up — turn arrows, viewpoint orbs, the music shelf and the rest, floating around the pedestal.'); return; }
+    if(any(['hide controls','close controls'])){ setControlsSummoned(false, 'guide command'); guideSay('Controls tucked away — the room is clean again. My pedestals stay up while I’m awake.'); return; }
+    if(any(['descend','go down','take me down'])){ stopGuideTour('a descent command'); if(current==='beneath'){ descendStep(source||'guide command'); guideSay(beneathStop>=2? 'Stop 2 — today’s measured level. Say “surface” when you want to go back up.' : 'Down a stop. The depth ruler on the left holds the scale — watch it as we fall.'); } else { guideGoTo('beneath', source); guideSay('That’s Beneath the Lake on the pedestal. Say “descend” again and I’ll take you down the first stop.'); } return; }
+    if(any(['surface','go back up','return to surface'])){ if(current==='beneath'){ returnToSurface(source||'guide command'); guideSay('Back at the surface — 0 feet, the playa.'); } else guideSay('We’re not under the lake — you’re at '+INFO[current].name+'.'); return; }
+    if(any(['next station'])){ stopGuideTour('a station command'); if(current==='jobwalk'){ advanceJobStation(source||'guide command'); guideSay('Station '+(jobStationIdx+1)+' of '+JOB_STATIONS.length+' — '+JOB_STATIONS[jobStationIdx].t.replace(/^[0-9] · /,'')+'. '+JOB_STATIONS[jobStationIdx].b); } else guideSay('The stations live in the Job Walk. Say “take me to the Job Walk” and I’ll walk you there first.'); return; }
+    if(any(['next step','next stage'])){ stopGuideTour('a step command'); if(current==='thoughtwalk'){ advanceWalk(source||'guide command'); guideSay('Stage '+(walkStageIdx+1)+' of '+WALK_STAGES.length+' — '+WALK_STAGES[walkStageIdx].name+'. Nothing in the Walk advances without a press — this one was yours.'); } else guideSay('The steps live in Thought Vision — The Walk. Say “take me to the Walk” and I’ll walk you there first.'); return; }
+    if(any(['next scene'])){ stopGuideTour('a scene command'); nextScene(); guideSay(INFO[current].name+' is on the pedestal now. '+(GUIDE_LINES[current]||'')); refreshGuideDestButtons(); return; }
+    if(any(['previous scene','prev scene','last scene'])){ stopGuideTour('a scene command'); prevScene(source||'guide command'); guideSay(INFO[current].name+' is on the pedestal now. '+(GUIDE_LINES[current]||'')); refreshGuideDestButtons(); return; }
+    if(any(['turn left'])){ snapTurn(1, source||'guide command'); guideSay('Turned left — 40 degrees around '+INFO[current].name+'.'); return; }
+    if(any(['turn right'])){ snapTurn(-1, source||'guide command'); guideSay('Turned right — 40 degrees around '+INFO[current].name+'.'); return; }
+    if(any(['stop circling','stop circle'])){ setCircling(false, source||'guide command'); guideSay('Circling stopped — you’re holding still at '+INFO[current].name+'.'); return; }
+    if(any(['circle'])){ setCircling(true, source||'guide command'); guideSay('Circling '+INFO[current].name+' — say “stop circling”, or press any turn, and it stops.'); return; }
+    if(any(['sound on'])){ if(!ambNodes) toggleAmbient(); guideSay('Scene sound is on — this scene’s own ambience, started by your word.'); return; }
+    if(any(['sound off'])){ if(ambNodes) toggleAmbient(); guideSay('Scene sound is off.'); return; }
+    // Scene names — most specific first, so “dry lake” lands on Lucerne
+    // and never on the Lake Cabin, and “under the lake” lands Beneath.
+    var DEST=[
+      ['beneath',['beneath','under the lake','underground','water table','below the lake']],
+      ['lucerne',['lucerne','dry lake','playa','desert lake','home ground']],
+      ['jobwalk',['job walk','jobwalk','james','workshop','standing in tomorrow','the job']],
+      ['thoughtwalk',['thought vision','the walk','walkthrough','thought walk']],
+      ['queens',['queen','queens','pyramid','khufu']],
+      ['campfire',['campfire','camp fire','the fire','fireplace']],
+      ['rain',['rain','rainy']],
+      ['house',['house wiring','wiring','house','panel house']],
+      ['lake',['lake cabin','cabin','the lake']],
+      ['earth',['earth','moon','planet']],
+      ['guitar',['guitar']]
+    ];
+    for(var di=0;di<DEST.length;di++){ if(any(DEST[di][1])){ guideGoTo(DEST[di][0], source); return; } }
+    if(any(['front'])){ goToViewpoint('front', source||'guide command'); guideSay('Front of '+INFO[current].name+'.'); return; }
+    if(any(['back'])){ goToViewpoint('back', source||'guide command'); guideSay('Back of '+INFO[current].name+'.'); return; }
+    if(any(['above','from above','overhead'])){ goToViewpoint('above', source||'guide command'); guideSay('Above '+INFO[current].name+' — the fixed perch, looking down.'); return; }
+    if(any(['left side','go left'])){ goToViewpoint('left', source||'guide command'); guideSay('Left side of '+INFO[current].name+'.'); return; }
+    if(any(['right side','go right'])){ goToViewpoint('right', source||'guide command'); guideSay('Right side of '+INFO[current].name+'.'); return; }
+    guideSay('I didn’t catch a destination in that. Try a place — “take me to the Job Walk”, “Lucerne”, “Beneath the Lake” — or “where am I?”, or tap one of my SCENES pedestals in the room.');
+    logEvent('tap','Guide — command not understood ('+(source||'guide command')+'): “'+(raw||'')+'” — nothing moved.');
+  }
+  // ----- listening: a two-step door — the browser maker's recognition
+  // service does the hearing, and the guide names that and asks first,
+  // every time, before any microphone starts. Recognition here is the
+  // browser vendor's own service (Google's in Chrome/Chromium, Apple's
+  // in Safari): spoken audio leaves this page for that service, whose
+  // handling of it this page cannot control or guarantee — so no copy
+  // here claims otherwise. The guide itself keeps and saves nothing.
+  var guideListenArmed=false;
+  function guideListen(){
+    if(guideListening && guideRec){ try{ guideRec.stop(); }catch(e){} return; }
+    var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR){
+      guideSay('Listening isn’t available in this browser — speech recognition didn’t ship with it, so I can’t hear you here. The typed line on my panel always works: type “take me to the job walk” and press Tell the guide. My pedestals in the room work too.');
+      logEvent('bad','Guide Listen pressed — SpeechRecognition is not available in this browser, so the guide cannot hear here. Typed commands and the in-scene pedestals remain fully working.');
+      refreshGuideState(); return;
+    }
+    if(!guideListenArmed){
+      guideListenArmed=true;
+      guideSay('Before any microphone starts, plainly: the hearing is done by your browser maker’s own speech-recognition service — Google’s in Chrome and Chromium browsers, Apple’s in Safari — not by this page. Your spoken words would leave this page for that service, and what that service keeps is theirs to say, not mine. I keep and save nothing of what I hear. If that’s alright, press Listen once more and I’ll start the microphone. If you’d rather nothing leave the page, use the typed line instead — it always works.', 'quiet');
+      logEvent('tap','Guide Listen pressed — FIRST press only asks: the panel now names the actual recognition provider (the browser maker’s service — Google in Chrome/Chromium, Apple in Safari) and states that spoken audio leaves this page for it, before any microphone has started. A second press is the opt-in that starts listening.');
+      var lb2=document.getElementById('guideListenBtn'); if(lb2) lb2.textContent='🎤 I understand — start listening';
+      refreshGuideState(); return;
+    }
+    guideListenArmed=false;
+    var lb3=document.getElementById('guideListenBtn'); if(lb3) lb3.textContent='🎤 Listen — tell the guide where to go';
+    try{
+      guideRec=new SR(); guideRec.lang='en-US'; guideRec.interimResults=false; guideRec.maxAlternatives=1;
+      guideListening=true; refreshGuideState();
+      setGuideSaysText('Listening… tell me where to go — a place name is enough.');
+      logEvent('tap','Guide Listen — second press (the opt-in): the guide is listening now, through the browser maker’s speech-recognition service named on the panel. The guide itself records and saves nothing; the words become one guide command here.');
+      guideRec.onresult=function(ev){
+        var t=''; try{ t=ev.results[0][0].transcript||''; }catch(e){}
+        if(t){ logEvent('ok','Guide — heard: “'+t+'” (your voice, via Listen).'); guideCommand(t, 'your voice (guide Listen)'); }
+      };
+      guideRec.onerror=function(ev){
+        logEvent('bad','Guide Listen — the recognition pass ended: '+(ev.error||'unknown error')+'.');
+        guideSay('I didn’t catch that — the listening pass ended ('+(ev.error||'an error')+'). The typed line on my panel always works.');
+      };
+      guideRec.onend=function(){ guideListening=false; guideRec=null; guideListenArmed=false; var lb4=document.getElementById('guideListenBtn'); if(lb4) lb4.textContent='🎤 Listen — tell the guide where to go'; refreshGuideState(); };
+      guideRec.start();
+    }catch(e){ guideListening=false; guideRec=null; logEvent('bad','Guide Listen — recognition could not start in this browser.'); refreshGuideState(); }
+  }
+  // ----- panel wiring -----
+  (function(){
+    var dests=document.getElementById('guideDests');
+    if(dests){
+      ORDER.forEach(function(key){
+        var b=document.createElement('button'); b.type='button'; b.className='guide-dest';
+        b.setAttribute('data-guide-scene', key); b.setAttribute('aria-pressed','false');
+        b.textContent=INFO[key].name;
+        var sm=document.createElement('small'); sm.textContent='Guide: straight there — one tap'; b.appendChild(sm);
+        b.addEventListener('click', function(){ guideGoTo(key, 'the Guide panel destinations'); });
+        dests.appendChild(b);
+      });
+    }
+    var wb=document.getElementById('guideWakeBtn'); if(wb) wb.addEventListener('click', function(){ setGuideAwake(!guideAwake, 'the Guide panel'); });
+    var pill=document.getElementById('guideSummonBtn'); if(pill) pill.addEventListener('click', function(){ setGuideAwake(!guideAwake, 'the Guide pill on the scene'); });
+    var vb=document.getElementById('guideVoiceBtn'); if(vb) vb.addEventListener('click', function(){ guideVoiceOn=!guideVoiceOn; if(!guideVoiceOn) guideStopVoice(); logEvent('tap','Guide voice '+(guideVoiceOn?'ON — the guide speaks aloud, under the one-source rule':'OFF — the guide’s words show on the panel only, nothing speaks')+' (Guide panel).'); if(guideVoiceOn) guideSay('Voice on. I’ll speak as I walk you.'); refreshGuideState(); });
+    var lb=document.getElementById('guideListenBtn'); if(lb) lb.addEventListener('click', guideListen);
+    var sb=document.getElementById('guideStopBtn'); if(sb) sb.addEventListener('click', function(){ stopGuideTour('the Guide panel Stop'); guideStopVoice(); setGuideSaysText('Stopped. I’m still here — tell me where to go when you’re ready.'); logEvent('tap','Guide — Stop talking pressed on the panel: voice and tour stopped.'); refreshGuideState(); });
+    var inp=document.getElementById('guideCmdInput');
+    function sendCmd(){ if(!inp) return; var v=inp.value; if(!v || !v.trim()) return; inp.value=''; guideCommand(v, 'the typed line on the Guide panel'); }
+    var cb=document.getElementById('guideCmdBtn'); if(cb) cb.addEventListener('click', sendCmd);
+    if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); sendCmd(); } });
+    var wh=document.getElementById('guideWhereBtn'); if(wh) wh.addEventListener('click', function(){ if(!guideAwake) setGuideAwake(true,'the Guide panel',true); guideWhere(); });
+    var hp=document.getElementById('guideHelpBtn'); if(hp) hp.addEventListener('click', function(){ if(!guideAwake) setGuideAwake(true,'the Guide panel',true); guideHelp(); });
+    var jb=document.getElementById('guideJobBtn'); if(jb) jb.addEventListener('click', function(){ guideGoTo('jobwalk', 'the Guide panel — Walk me to the Job Walk'); });
+    var tr=document.getElementById('guideTourBtn'); if(tr) tr.addEventListener('click', function(){ startGuideTour('the Guide panel'); });
+    var hm=document.getElementById('guideHomeBtn'); if(hm) hm.addEventListener('click', function(){ if(!guideAwake) setGuideAwake(true,'the Guide panel',true); stopGuideTour('heading home'); returnToPedestal('guide panel — Take me home'); guideSay('Home — back at the pedestal, looking at '+INFO[current].name+'.'); });
+    refreshGuideVisibility(); refreshGuideDestButtons(); refreshGuideState();
+  })();
+  logEvent('ok','Chamber Guide built into the room — asleep until woken: a green GUIDE beacon floats in the scene beside the amber HOME beacon, the Guide pill rides the pedestal bar, and the Guide panel above the scene carries Listen, the typed line and all eleven destinations. The guide sees the chamber only — never your real room.');
   function descendStep(source){
     if(current!=='beneath'){ logEvent('tap','Descend pressed — but Beneath the Lake is not on the pedestal, so nothing moved.'); return; }
     if(beneathStop>=2){
@@ -3143,6 +3511,8 @@
     // one exception: it moves no camera, so it works as usual.
     if(jobArrivalActive() && a!=='toggle-controls'){ skipJobArrival(source+' — the in-scene '+(data.label||'control')); return; }
     if(a==='toggle-controls') setControlsSummoned(!controlsSummoned, source);
+    else if(a==='guide-toggle') setGuideAwake(!guideAwake, source);
+    else if(a==='guide-scene') guideGoTo(data.guideScene, source);
     else if(a==='turnLeft') snapTurn(1, source);
     else if(a==='turnRight') snapTurn(-1, source);
     else if(a==='home') returnToPedestal(source);
@@ -3612,6 +3982,8 @@
     stopAmbient();
     aboveView=false;
     holograms[current].visible=false; current=key; agentSceneKey=key; holograms[current].visible=true; updateAgentReport();
+    if(typeof refreshGuideDestButtons==='function') refreshGuideDestButtons(); // the guide's destination buttons and state line follow EVERY scene change, whoever pressed it
+    if(typeof refreshGuideState==='function') refreshGuideState();
     if(key!=='campfire') fireLabelPinned=false; var cfS=holograms.campfire; if(cfS && cfS.userData.fireLabels) cfS.userData.fireLabels.forEach(function(m){ m.visible = controlsSummoned || fireLabelPinned; });
     // Beneath the Lake's scene-specific controls show only in their scene,
     // and leaving the scene always resets the descent to the surface.
@@ -4243,6 +4615,8 @@
           result('In-scene controls present', ccW>=15?'pass':'fail', ccW+' real hit targets registered around the pedestal (turn arrows, viewpoint orbs, stepping-stones, HOME beacon, music shelf)');
           var smW=null; for(var swi=0;swi<controlHitList.length;swi++){ var swg=controlHitList[swi].userData.ctrlRef; if(swg && swg.userData.ctrl && swg.userData.ctrl.action==='toggle-controls'){ smW=swg.userData.ctrl; break; } }
           result('Controls beacon present (declutter)', smW?'pass':'fail', smW?'the one small summon for the whole in-scene set is registered — the room can start clean inside walk-inside too, and the amber HOME beacon stays visible beside it':'the Controls beacon is missing from the hit list');
+          var gBcnW=false, gPedW=0; for(var gwi=0;gwi<controlHitList.length;gwi++){ var gwg=controlHitList[gwi].userData.ctrlRef; if(gwg && gwg.userData.ctrl){ if(gwg.userData.ctrl.action==='guide-toggle') gBcnW=true; if(gwg.userData.ctrl.guideScene) gPedW++; } }
+          result('Chamber Guide present (inside walk-inside)', (gBcnW && gPedW>=ORDER.length)?'pass':'fail', 'the green GUIDE beacon is registered ('+(gBcnW?'yes':'NO')+') with '+gPedW+' SCENES pedestal hit targets — the guide is '+(guideAwake?'AWAKE, its pedestals up in the room':'asleep, its beacon floating ready')+'; waking it and walking by command are verified in the pedestal run, not seized from inside a live walk-inside session');
           var bdCountW=0; for(var bwi=0;bwi<controlHitList.length;bwi++){ var bwg=controlHitList[bwi].userData.ctrlRef; if(bwg && bwg.userData.ctrl && bwg.userData.ctrl.beneathOnly) bdCountW++; }
           result('Beneath the Lake descent controls present', bdCountW>=4?'pass':'fail', bdCountW+' hit targets registered for the new scene’s ▼ DESCEND and ⌂ RETURN TO SURFACE controls — they show only while Beneath the Lake is on the pedestal; firing them is verified in the pedestal run, not seized from inside a live walk-inside session');
           var wkCountW=0; for(var wwi=0;wwi<controlHitList.length;wwi++){ var wwg=controlHitList[wwi].userData.ctrlRef; if(wwg && wwg.userData.ctrl && wwg.userData.ctrl.walkOnly) wkCountW++; }
@@ -4297,6 +4671,26 @@
           if(prevHash){ window.location.hash=prevHash; } else { history.replaceState(null,'',window.location.pathname+window.location.search); }
         }catch(e){}
         result('Job Walk entry routing — picker, next/prev stepping, #jobwalk escape (v38 fix)', (jwPick && jwNext && jwPrev && jwHash)?'pass':'fail', 'the Job Walk opened from its picker button ('+(jwPick?'yes':'NO')+'), by stepping forward from Thought Vision ('+(jwNext?'yes':'NO')+'), by stepping back from The Guitar ('+(jwPrev?'yes':'NO')+'), and the standalone escape carries #jobwalk across so the unframed copy opens on the Job Walk too ('+(jwHash?'yes':'NO')+') — no surface fell back to The Guitar');
+        // 1c — THE CHAMBER GUIDE (this build): the guide who lives in the
+        // room — beacon present, all eleven SCENES pedestals registered
+        // and shown while the guide is awake (and ONLY then), and the
+        // guide's own command parser walked, in words, straight to the
+        // Job Walk — the exact trip Godfrey asked the guide for. The
+        // check runs muted (checkSilent), so the guide's words show on
+        // its panel and nothing speaks.
+        var gBeaconOk=false;
+        for(var gi2=0;gi2<controlHitList.length;gi2++){ var gg2=controlHitList[gi2].userData.ctrlRef; if(gg2 && gg2.userData.ctrl && gg2.userData.ctrl.action==='guide-toggle') gBeaconOk=true; }
+        var gPedCount=0; controlGroup.children.forEach(function(g){ if(g.userData.ctrl && g.userData.ctrl.guideScene) gPedCount++; });
+        result('Chamber Guide — beacon + SCENES pedestals present', (gBeaconOk && gPedCount===ORDER.length)?'pass':'fail', 'the green GUIDE beacon is registered in the in-scene hit list ('+(gBeaconOk?'yes':'NO')+') and '+gPedCount+' of '+ORDER.length+' labeled SCENES pedestals are registered — one per hologram, direct jumps, riding the guide’s awake state only');
+        var gWasAwake=guideAwake;
+        if(!guideAwake) setGuideAwake(true,'control check',true);
+        var gPedVis = guidePedestalGroups.length===ORDER.length && guidePedestalGroups.every(function(g){ return g.visible; }) && !!guideHeaderGrp && guideHeaderGrp.visible;
+        guideCommand('take me to the job walk','control check');
+        await delay(60);
+        var gRoute = current==='jobwalk' && holograms.jobwalk.visible;
+        if(!gWasAwake) setGuideAwake(false,'control check');
+        var gPedDown = guidePedestalGroups.every(function(g){ return !g.visible; });
+        result('Chamber Guide — “take me to the job walk”, in words', (gPedVis && gRoute && (gWasAwake || gPedDown))?'pass':'fail', 'with the guide awake its pedestals and SCENES header were showing ('+(gPedVis?'yes':'NO')+'), the spoken-style command walked straight to the Job Walk with no stepping through the line ('+(gRoute?'yes':'NO')+'), and putting the guide back to sleep took the pedestals down again ('+((gWasAwake || gPedDown)?'yes':'NO')+') — the guide never fades them on a timer');
         // 2 — points-of-interest buttons + Next scene
         select(savedScene); await delay(90);
         var hotBtns=hotList.querySelectorAll('button');
@@ -5241,6 +5635,7 @@
       refreshMusicShelfVisuals();
       refreshSceneControlLabels();
       if(homeBeaconGrp && homeBeaconGrp.children[0]){ homeBeaconGrp.children[0].rotation.y += dt*1.3; var hp=1+Math.sin(t*2.6)*0.1; homeBeaconGrp.children[0].scale.setScalar(hp); }
+      if(guideBeaconGrp && guideBeaconGrp.children[0]){ guideBeaconGrp.children[0].rotation.y += dt*1.1; var gp2=1+Math.sin(t*2.2+1)*0.08; guideBeaconGrp.children[0].scale.setScalar(gp2); }
       pedRing.material.color.setHSL(0.52, 0.85, 0.55 + Math.sin(t*2)*0.1 + vrEdgeGlowHover*0.3);
       pedRing.scale.setScalar(1 + vrEdgeGlowHover*0.12);
       // A5 fence cue: the boundary ring at the glide fence fades in
