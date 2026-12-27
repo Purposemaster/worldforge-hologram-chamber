@@ -237,6 +237,32 @@
     #residentBox h3 span{color:#6d28d9} .lk.heard{color:#6d28d9}
     #oceanPanel h2 span{color:#0369a1}
   }
+  /* Preflight Qualification Board (v59) — qualifies every system BEFORE
+     a press, read-only, at load. Sits above the scene on purpose: the
+     verdict comes first, the clicking second. */
+  #preflightPanel{margin:0 0 12px;border:2px solid var(--amber);border-radius:16px;background:var(--panel);padding:14px 16px}
+  #preflightPanel .pf-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between}
+  #preflightPanel h2{margin:0;font-size:19px;line-height:1.2}
+  #preflightPanel h2 span{color:var(--amber)}
+  #pfVerdict{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:7px 12px;white-space:normal;max-width:100%;overflow-wrap:anywhere;line-height:1.4}
+  @media (max-width:760px){ #pfVerdict{border-radius:14px} }
+  #pfVerdict.ready{color:var(--green);border-color:var(--green)}
+  #pfVerdict.warn{color:var(--amber);border-color:var(--amber)}
+  #pfVerdict.blocked{color:#f87171;border-color:#f87171}
+  #preflightPanel .pf-note{margin:7px 0 0;color:var(--muted);font-size:13.5px;line-height:1.55}
+  #pfList{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}
+  #pfList li{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--panel2);font-size:14px;line-height:1.5}
+  #pfList .pf-pill{flex:none;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:800;letter-spacing:.05em;border-radius:999px;padding:3px 9px;margin-top:1px;white-space:nowrap}
+  .pf-pill.pass{background:rgba(52,211,153,.16);color:var(--green);border:1px solid var(--green)}
+  .pf-pill.warn{background:rgba(251,191,36,.14);color:var(--amber);border:1px solid var(--amber)}
+  .pf-pill.fail{background:rgba(248,113,113,.14);color:#f87171;border:1px solid #f87171}
+  #pfList b{color:var(--ink)}
+  #pfList .pf-what{color:var(--muted);font-size:13.5px}
+  .pf-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  #flightVoiceBanner{margin-top:10px;border:1.5px solid var(--amber);border-radius:10px;padding:11px 12px;background:var(--panel);font-size:14px;line-height:1.55}
+  #flightVoiceBanner.ok{border-color:var(--green)}
+  #flightVoiceBanner b{color:var(--amber)}
+  #flightVoiceBanner.ok b{color:var(--green)}
   #agentPanel.collapsed .agent-note, #agentPanel.collapsed .agent-grid, #agentPanel.collapsed #agentTailWrap{display:none}
   #agentToggle{border:1px solid var(--line);background:var(--btn);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;min-height:44px;cursor:pointer}
   .vol-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel)}
@@ -404,10 +430,25 @@
   <div class="top">
     <div>
       <h1>WorldForge <span>Hologram Chamber</span></h1>
-      <p>Thirteen holograms are loaded on the pedestal — including Lucerne Dry Lake, your home ground in Lucerne Valley, ready for the headset, and Beneath the Lake: the labeled descent diorama under that playa, built from published USGS / DWR science, with its own in-scene Descend and Return to Surface controls. The tenth, <b>Thought Vision — The Walk</b>, is a walkthrough you explore in stages — blueprint from above, a quiet threshold, an empty room, the same room filled, and a rooftop rebuild — one idea at a time, and nothing in it advances without your press. The eleventh, <b>The Job Walk — James Finish</b>, is the first Standing in Tomorrow room: your workshop and your bench, with the finish laid out station by station along one short route — arrive and walk the job, clean the panel, finish the last few things, the final check, and collecting the balance — an imagined rehearsal of a future day, honestly labeled, ready for your first glide. The twelfth, <b>The Power Walk — Pole to Bulb</b>, is the piece-by-piece walk of how power gets from the pole on the street to the bulb in the house, built as a hologram you stand inside: pole transformer stepping the voltage down, the service drop (two hots and a neutral — 120V / 240V), the meter, the breaker panel, the circuit itself (black out, white back), the light switch, the ground wire and ground rod, and the GFCI — with the current visibly flowing along the runs as pulses of light whose speed and density show the load, honestly labeled a teaching model (real current is invisible), and a switch, a breaker and a ground fault you work with your own presses: flip the switch and the flow stops at the gap, trip the breaker and it cuts at the panel, show a ground fault and you watch the current take the green path home. The thirteenth, <b>The Cockpit — Despina Flies</b>, is the one you asked for after the glider: not above the aircraft, but <b>inside</b> it — a fighter cockpit built around you, with the Resident herself in the pilot’s seat. She flies the whole profile and explains every move as she makes it: the preflight and the tower’s clearance on the runway, the takeoff roll, the climb, cruise at 40,000 feet above the weather, a storm cell worked around with Air Traffic Control talking in your ear the whole way, and the descent home to a landing. Every instrument is in front of you and labeled — airspeed, attitude, altimeter, heading, vertical speed, throttle — and when you’re ready, one press hands you the controls: throttle and stick are yours, she talks you through it, and the mystery of what the pilots are doing up front is gone. It <b>sounds in place</b> too, on the same psychoacoustic layer: press Sound in the cockpit and the engine and turbine whine rise with the throttle behind you, the wind grows with airspeed at the canopy, the radio clicks from its place in the panel, her recorded voice comes from her seat — and each phase’s doorway instrument cues from its own place on the panel a beat before it lights. And there is a seat for you in it now: the slate-blue <b>co-pilot seat</b> beside her — Step Inside and Enter VR land you in it — with a flight plate in front of your seat (next phase, take the controls, radio, back to runway, and your own throttle and stick plates), her voice speaking on entry and at every phase change, and the instrument rings sitting small on their own true gauges, so the dials she teaches stay readable. And the Resident now <b>teaches</b> this walk: one doorway question at each station, answered by tapping the element itself — a wrong tap earns no lecture, she makes the flow show you — a load calculation built step by step in the air beside the panel, a voltage-drop question on the long run, and your answers carried back as a study sheet in her Debrief, all of it running on her set lines, tap answers and typed commands, because her hearing in the Quest browser is still unproven. She has also gained <b>smart reactions</b>: she watches her own house for faults she can honestly detect in the room — a recorded set line falling back to the browser’s system voice (the low body voice), a streak of taps landing on nothing, a microphone test that measures no sound arriving, a scene picture or panel that fails to load, a page error (named in plain language, its raw text kept), a scene rendering near-black while it should be lit, a sound engine running but producing silence, and a sound test the visitor did not hear — names each kind once, calmly and out loud, writes every occurrence in her notebook with the time and the scene, and carries them home in her Debrief under <b>Faults Noticed</b>; she has no live line to Amazing, so the Debrief remains the road the report travels. The stale-session pose errors are fixed at the root — the render loop is guarded on the live headset session — and her sound can now be proven end to end: the <b>Test the sound</b> control on her panel plays a tone from her beacon (and a transformer-hum swell in the Power Walk) and asks whether you heard it, because the page can prove signal in its own graph but only your ears can prove it arrived. And the room now <b>sounds in place</b> — the <b>psychoacoustic layer</b>, digestion as the teaching method: her recorded voice comes from where her beacon stands in the room, a low transformer hum waits at the Power Walk’s pole and rises as you near it, the current’s flow shimmers audibly along the runs in step with the visible pulses (stopping at the switch’s gap, silent past a tripped breaker, taking the green path on a fault), and at each doorway question the station gives a soft cue from its own place a beat before its marker lights — ear first, then eye: walk, listen, answer. Pick one, then get around it two ways: the page buttons (Front / Back / Left / Right / Above chips, big Turn buttons, Circle the Hologram), and <b>controls that live inside the scene itself</b> — turn arrows, viewpoint orbs, a ring of floor stepping-stones, the music shelf and the sound controls — kept tucked away behind one small <b>Controls</b> beacon so the hologram stays front and centre; summon them when you want them and they fade away again. One amber HOME beacon floats by the pedestal at all times. At the pedestal, looking alone never fires anything — tap or click an in-scene control to fire that control, and a missed tap fires nothing. Inside walk-inside mode only, the chamber is a life-size window you can also operate by gaze dwell: rest the centre dot on an in-scene control and hold it there about 2 seconds to fire it (look away and the hold cancels), or tap directly on a control to fire that control. True VR through Enter VR is a separate door. Your music is on the shelf below, too — your own recordings, not just the placeholder guitar — and that same shelf floats inside the scene too: summon Controls and it is at the front of the pedestal — pick a song on it, then press its Play (controller trigger in VR, gaze dwell or tap in walk-inside, tap at the pedestal). Return to Pedestal is always on the scene. And now the room has a <b>guide living in it</b>: wake the Chamber Guide (the Guide panel above the scene, the 🧭 Guide pill on the scene, or the green GUIDE beacon floating in the room) and it speaks to you from inside the chamber, hears you when you press Listen, takes typed commands, and walks you straight to any hologram by name — its ring of labeled SCENES pedestals, one per hologram, stays up in the room until you put the guide to sleep; those pedestals change the scene itself, while the floor stepping-stones only move your viewpoint around the hologram already loaded — the two jobs are labeled as what they are. Once summoned, the room also carries the page’s working controls inside the scene — navigation, the music shelf, SCENE SOUND, VOL − / VOL + and MUTE, ◆ PREV SCENE beside the next-scene diamond, ↻ CIRCLE, ⏸ PAUSE SPIN, and ▶ PLAY THE SHOW inside Lucerne — so those same jobs can be worked from the laptop, the phone, or inside the headset, the same way on every device. And that guide has now grown into a <b>Resident</b> — Amazing’s agent living in the room, because Amazing herself cannot be inside the headset: start a conversation with it and you simply talk — you speak, it answers back out loud, it listens again on its own, and it navigates you as you go; everything it hears and everywhere it takes you is captured in its notebook, ready to copy out as a debrief and bring back to Amazing. A fourteenth room, <b>Ocean Deep</b> — Alexandria’s aquarium on the ocean floor — exists so far as a design sketch below the chamber, honestly labeled as a sketch, not yet built.</p>
+      <p>Thirteen holograms are loaded on the pedestal — including Lucerne Dry Lake, your home ground in Lucerne Valley, ready for the headset, and Beneath the Lake: the labeled descent diorama under that playa, built from published USGS / DWR science, with its own in-scene Descend and Return to Surface controls. The tenth, <b>Thought Vision — The Walk</b>, is a walkthrough you explore in stages — blueprint from above, a quiet threshold, an empty room, the same room filled, and a rooftop rebuild — one idea at a time, and nothing in it advances without your press. The eleventh, <b>The Job Walk — James Finish</b>, is the first Standing in Tomorrow room: your workshop and your bench, with the finish laid out station by station along one short route — arrive and walk the job, clean the panel, finish the last few things, the final check, and collecting the balance — an imagined rehearsal of a future day, honestly labeled, ready for your first glide. The twelfth, <b>The Power Walk — Pole to Bulb</b>, is the piece-by-piece walk of how power gets from the pole on the street to the bulb in the house, built as a hologram you stand inside: pole transformer stepping the voltage down, the service drop (two hots and a neutral — 120V / 240V), the meter, the breaker panel, the circuit itself (black out, white back), the light switch, the ground wire and ground rod, and the GFCI — with the current visibly flowing along the runs as pulses of light whose speed and density show the load, honestly labeled a teaching model (real current is invisible), and a switch, a breaker and a ground fault you work with your own presses: flip the switch and the flow stops at the gap, trip the breaker and it cuts at the panel, show a ground fault and you watch the current take the green path home. The thirteenth, <b>The Cockpit — Despina Flies</b>, is the one you asked for after the glider: not above the aircraft, but <b>inside</b> it — a fighter cockpit built around you, with the Resident herself in the pilot’s seat. She flies the whole profile and explains every move as she makes it: the preflight and the tower’s clearance on the runway, the takeoff roll, the climb, cruise at 40,000 feet above the weather, a storm cell worked around with Air Traffic Control talking in your ear the whole way, and the descent home to a landing. Every instrument is in front of you and labeled — airspeed, attitude, altimeter, heading, vertical speed, throttle — and when you’re ready, one press hands you the controls: throttle and stick are yours, she talks you through it, and the mystery of what the pilots are doing up front is gone. It <b>sounds in place</b> too, on the same psychoacoustic layer: press Sound in the cockpit and the engine and turbine whine rise with the throttle behind you, the wind grows with airspeed at the canopy, the radio clicks from its place in the panel, her recorded voice comes from her seat — and each phase’s doorway instrument cues from its own place on the panel a beat before it lights. And there is a seat for you in it now: the slate-blue <b>co-pilot seat</b> beside her — Step Inside and Enter VR land you in it — with a flight plate in front of your seat (next phase, take the controls, radio, back to runway, and your own throttle and stick plates), her voice speaking on entry and at every phase change, and the instrument rings sitting small on their own true gauges, so the dials she teaches stay readable. And the Resident now <b>teaches</b> this walk: one doorway question at each station, answered by tapping the element itself — a wrong tap earns no lecture, she makes the flow show you — a load calculation built step by step in the air beside the panel, a voltage-drop question on the long run, and your answers carried back as a study sheet in her Debrief, all of it running on her set lines, tap answers and typed commands, because her hearing in the Quest browser is still unproven. She has also gained <b>smart reactions</b>: she watches her own house for faults she can honestly detect in the room — a recorded set line falling back to the browser’s system voice (the low body voice), a streak of taps landing on nothing, a microphone test that measures no sound arriving, a scene picture or panel that fails to load, a page error (named in plain language, its raw text kept), a scene rendering near-black while it should be lit, a sound engine running but producing silence, and a sound test the visitor did not hear — names each kind once, calmly and out loud, writes every occurrence in her notebook with the time and the scene, and carries them home in her Debrief under <b>Faults Noticed</b>; she has no live line to Amazing, so the Debrief remains the road the report travels. The stale-session pose errors are fixed at the root — the render loop is guarded on the live headset session — and her sound can now be proven end to end: the <b>Test the sound</b> control on her panel plays a tone from her beacon (and a transformer-hum swell in the Power Walk) and asks whether you heard it, because the page can prove signal in its own graph but only your ears can prove it arrived. And the room now <b>sounds in place</b> — the <b>psychoacoustic layer</b>, digestion as the teaching method: her recorded voice comes from where her beacon stands in the room, a low transformer hum waits at the Power Walk’s pole and rises as you near it, the current’s flow shimmers audibly along the runs in step with the visible pulses (stopping at the switch’s gap, silent past a tripped breaker, taking the green path on a fault), and at each doorway question the station gives a soft cue from its own place a beat before its marker lights — ear first, then eye: walk, listen, answer. Pick one, then get around it two ways: the page buttons (Front / Back / Left / Right / Above chips, big Turn buttons, Circle the Hologram), and <b>controls that live inside the scene itself</b> — turn arrows, viewpoint orbs, a ring of floor stepping-stones, the music shelf and the sound controls — kept tucked away behind one small <b>Controls</b> beacon so the hologram stays front and centre; summon them when you want them and they fade away again. One amber HOME beacon floats by the pedestal at all times. At the pedestal, looking alone never fires anything — tap or click an in-scene control to fire that control, and a missed tap fires nothing. Inside walk-inside mode only, the chamber is a life-size window you can also operate by gaze dwell: rest the centre dot on an in-scene control and hold it there about 2 seconds to fire it (look away and the hold cancels), or tap directly on a control to fire that control. True VR through Enter VR is a separate door. Your music is on the shelf below, too — your own recordings, not just the placeholder guitar — and that same shelf floats inside the scene too: summon Controls and it is at the front of the pedestal — pick a song on it, then press its Play (controller trigger in VR, gaze dwell or tap in walk-inside, tap at the pedestal). Return to Pedestal is always on the scene. And now the room has a <b>guide living in it</b>: wake the Chamber Guide (the Guide panel above the scene, the 🧭 Guide pill on the scene, or the green GUIDE beacon floating in the room) and it speaks to you from inside the chamber, hears you when you press Listen, takes typed commands, and walks you straight to any hologram by name — its ring of labeled SCENES pedestals, one per hologram, stays up in the room until you put the guide to sleep; those pedestals change the scene itself, while the floor stepping-stones only move your viewpoint around the hologram already loaded — the two jobs are labeled as what they are. Once summoned, the room also carries the page’s working controls inside the scene — navigation, the music shelf, SCENE SOUND, VOL − / VOL + and MUTE, ◆ PREV SCENE beside the next-scene diamond, ↻ CIRCLE, ⏸ PAUSE SPIN, and ▶ PLAY THE SHOW inside Lucerne — so those same jobs can be worked from the laptop, the phone, or inside the headset, the same way on every device. And that guide has now grown into a <b>Resident</b> — Amazing’s agent living in the room, because Amazing herself cannot be inside the headset: start a conversation with it and you simply talk — you speak, it answers back out loud, it listens again on its own, and it navigates you as you go; everything it hears and everywhere it takes you is captured in its notebook, ready to copy out as a debrief and bring back to Amazing. And the chamber now <b>qualifies itself before you click</b>: the <b>Preflight board</b> at the top of this page runs on its own at load — pressing nothing, moving nothing — and measures every system the way your hands and ears will meet it (engine, all thirteen holograms, in-scene controls, the co-pilot seat and flight plate, her recorded voice, your media, the sound engine, her hearing, the VR door, page errors), each row reading READY, DEGRADED or BLOCKED with what you will actually experience. Its cockpit-voice row exists because of what you heard: the six flight phases have <b>no Despina recording</b>, so they ride the browser’s system voice — and where that voice is the flat robotic default (the Quest browser’s, notably), the board now says DEGRADED <i>before</i> the flight, names the exact voice, offers a five-second ground test of it, and the Cockpit panel carries a text-only switch that silences it for the flight; the voice picker itself was rebuilt to score every voice offered and shun the robotic tier, and her lines are now spoken in sentence chunks so the voice keeps its phrasing. The deep press-by-press check below the scene carries the same qualification, so it can no longer pass that cockpit blind. A fourteenth room, <b>Ocean Deep</b> — Alexandria’s aquarium on the ocean floor — exists so far as a design sketch below the chamber, honestly labeled as a sketch, not yet built.</p>
     </div>
     <div class="live-badge"><i></i>Chamber live · 13 holograms</div>
   </div>
+
+  <section id="preflightPanel" aria-label="Preflight qualification — every system checked before you press anything">
+    <div class="pf-head">
+      <h2>Preflight <span>— qualified before you click</span></h2>
+      <span id="pfVerdict" aria-live="polite">Checking every system…</span>
+    </div>
+    <p class="pf-note">This board runs <b>on its own, the moment the page opens</b> — it presses nothing, moves nothing and plays nothing. It measures each system the way your hands and ears will meet it, and says plainly what will happen <i>before</i> you click: <b>READY</b> means measured working, <b>DEGRADED</b> means it works but not the way it was promised (the cockpit voice is the standing example — see its row), and <b>BLOCKED</b> means do not bother pressing until the named cause changes. The old “Check all controls” still exists below the scene — it is the deep, press-by-press proof. This board is the qualification that comes first, so a broken or robotic system is named here, not discovered by you mid-flight. It re-checks itself when the browser’s voice list arrives (voices often load late) and any time you press Re-run.</p>
+    <ul id="pfList" aria-live="polite"><li><span class="pf-pill warn">···</span><span><b>Measuring…</b> <span class="pf-what">the chamber is qualifying its own systems.</span></span></li></ul>
+    <div class="pf-tools">
+      <button class="tool" id="pfRerunBtn" type="button">↻ Re-run preflight</button>
+      <button class="tool" id="pfVoiceTestBtn" type="button">🔊 Hear the cockpit voice — 5-second test</button>
+      <button class="tool" id="pfDeepBtn" type="button">✓ Run the deep press-by-press check</button>
+    </div>
+    <p class="pf-note" id="pfFootnote">The voice test speaks one short line from the runway phase, in exactly the voice the cockpit will use — judge it here, on the ground, not at 40,000 feet.</p>
+  </section>
 
   <div id="gearBanner" role="status" aria-live="polite"><strong>Headset browser detected.</strong>Enter VR — the large button at the bottom of the scene — steps you inside. Tap it and put the headset on.</div>
 
@@ -718,6 +759,12 @@
           <div class="fg"><dt>Throttle</dt><dd id="fgThr">Idle</dd></div>
         </dl>
         <p id="flightDespina" aria-live="polite"><b>Despina:</b> <span id="flightDespinaText"></span></p>
+        <div id="flightVoiceBanner" role="status"><b>Cockpit voice — checking…</b> <span id="flightVoiceText">The Preflight board above qualifies the voice before you fly. Cockpit phase narration has no Despina recording — it rides the browser’s system voice, and the banner will name exactly which voice that is on this device.</span>
+          <div class="tools" style="margin-top:8px">
+            <button class="tool" id="flightVoiceTestBtn" type="button">🔊 Hear her cockpit voice first</button>
+            <button class="tool" id="flightVoiceModeBtn" type="button" aria-pressed="false">Voice: spoken (tap for text-only)</button>
+          </div>
+        </div>
         <p id="flightAtc" aria-live="polite"></p>
         <div class="tools" style="margin-top:10px">
           <button class="tool" id="flightBackBtn" type="button">‹ Previous phase</button>
@@ -3816,10 +3863,25 @@
   // the panel and command paths no longer speak the line separately.
   // guideSpeak still honours the Guide voice toggle, the muted
   // control check, and Stop talking — press those and she is quiet.
+  // v59 — COCKPIT VOICE MODE: 'spoken' (best system voice, chunked) or
+  // 'text' (her lines stand on the panel and in the Guide line, nothing
+  // robotic is sounded). The Preflight board recommends 'text' when the
+  // only voice this browser offers is the robotic tier — the choice is
+  // always Godfrey's, one tap on the Cockpit panel, never automatic.
+  var cockpitVoiceMode='spoken';
   function flightSpeakPhase(){
     var ph=FLIGHT_PHASES[flightPhaseIdx];
-    if(flightYours){ guideSay('Phase '+(flightPhaseIdx+1)+' of '+FLIGHT_PHASES.length+' — '+ph.t.replace(/^[0-9] · /,'')+'. The controls are still yours, Godfrey — I am right here on the intercom. Fly her gently, and watch the instruments answer.'); return; }
-    guideSay('Phase '+(flightPhaseIdx+1)+' of '+FLIGHT_PHASES.length+' — '+ph.t.replace(/^[0-9] · /,'')+'. '+ph.d);
+    var line;
+    if(flightYours){ line='Phase '+(flightPhaseIdx+1)+' of '+FLIGHT_PHASES.length+' — '+ph.t.replace(/^[0-9] · /,'')+'. The controls are still yours, Godfrey — I am right here on the intercom. Fly her gently, and watch the instruments answer.'; }
+    else { line='Phase '+(flightPhaseIdx+1)+' of '+FLIGHT_PHASES.length+' — '+ph.t.replace(/^[0-9] · /,'')+'. '+ph.d; }
+    if(cockpitVoiceMode==='text'){
+      setGuideSaysText(line);
+      flightCoach(ph.d);
+      logEvent('tap','The Cockpit — phase line shown as TEXT only (cockpit voice mode is text-only, chosen on the Cockpit panel): no system voice was sounded for this phase.');
+      refreshGuideState();
+      return;
+    }
+    guideSay(line);
   }
   function advanceFlightPhase(source){
     if(flightPhaseIdx>=FLIGHT_PHASES.length-1){ flightSetPhase(0, source||'The Cockpit — fly the profile again'); flightSpeakPhase(); return; }
@@ -4660,38 +4722,86 @@
   // returnToPedestal, descendStep, the Walk and Job Walk station engines.
   // Its honest boundary, stated on its panel too: it sees the rendered
   // chamber only — never the visitor's real room, never a headset camera.
-  // ---------- the voice itself (v44 — Godfrey: “give her a better voice”) ----------
-  // Still the browser's own system voice — not Amazing's voice, not
-  // Godfrey's clone, and the Resident panel keeps saying exactly that.
-  // What changed is WHICH system voice speaks: the warmest natural
-  // English voice the browser offers is picked by name, in this
-  // preference order — a voice whose name contains “Natural”, then
-  // “Neural”, then “Google US English”, then “Samantha”, then
-  // Microsoft “Aria” or “Jenny” — among en-US / en-GB voices first,
-  // and the delivery is a touch slower and warmer (rate 0.95, pitch
-  // 1.05). Voice lists often arrive late, so the pick is refreshed on
-  // voiceschanged and re-checked at every utterance; when no named
-  // voice exists, an English system voice — or the browser default —
-  // speaks, as before. One helper dresses every utterance, so the
-  // Guide, the Resident and the Queen's Chamber narration all speak
-  // with the same picked voice.
-  var warmVoice=null;
+  // ---------- the voice itself (v44, rebuilt v59 — Godfrey: “the voice
+  // for Despina in the cockpit is robotic”) ----------
+  // Still the browser's own system voice for anything improvised — not
+  // Amazing's voice, not Godfrey's clone, and the Resident panel keeps
+  // saying exactly that. v44 picked by a short name list and fell back
+  // to “the first en-US voice” — which on the Quest browser and on
+  // Android is very often the flat, compact, robotic default. That
+  // fallback IS the robotic cockpit voice he reported: every cockpit
+  // phase line is improvised text (no Despina recording exists for the
+  // six phases), so the cockpit lived entirely on that fallback.
+  // v59 scores EVERY voice the browser offers instead:
+  //   + Natural / Neural in the name (the modern human-sounding tier)
+  //   + named warm voices (Google US English, Samantha, Microsoft
+  //     Aria / Jenny / Sonia / Libby, Apple premium names)
+  //   + en-GB (Despina is directed as a British professor — a British
+  //     voice suits the character and is often the warmer recording)
+  //   − names carrying the known robotic markers: “compact”,
+  //     “eloquence”, “espeak”, “pico”, “festival”, “flite”, “microsoft
+  //     david / mark” (the old flat desktop males), “zira” at default
+  //     rate, and any voice flagged as the bare system default with no
+  //     other merit.
+  // The pick, its tier and its robotic risk are MEASURED facts the
+  // Preflight board (v59) reads through voiceQualityInfo() — so a
+  // robotic cockpit is flagged BEFORE the flight, not discovered in it.
+  // Delivery also changed: long lines are spoken in sentence chunks
+  // (see guideSpeakTTS) — one unbroken 600-character utterance is where
+  // system voices sound most mechanical.
+  var warmVoice=null, warmVoiceScore=-999;
+  function scoreVoice(v){
+    var n=(v.name||'').toLowerCase(), lang=(v.lang||'').toLowerCase(), s=0;
+    if(/natural/.test(n)) s+=60;
+    if(/neural/.test(n)) s+=55;
+    if(/premium|enhanced/.test(n)) s+=35;
+    if(n.indexOf('google us english')>=0) s+=45;
+    if(n.indexOf('google uk english female')>=0) s+=48;
+    if(n.indexOf('samantha')>=0) s+=42;
+    if(/microsoft (aria|jenny|sonia|libby|emma|michelle)/.test(n)) s+=44;
+    if(/serena|kate|stephanie|allison|ava|nicky|joanna|salli/.test(n)) s+=30;
+    if(/^en[-_]gb/.test(lang)) s+=14; // Despina's directed character: refined British
+    else if(/^en[-_]us/.test(lang)) s+=10;
+    else if(/^en([-_]|$)/.test(lang)) s+=6;
+    else s-=40; // non-English voice reading English text sounds wrong, not warm
+    if(v.localService===false) s+=8; // network voices are usually the natural tier
+    if(/compact|eloquence|espeak|pico|festival|flite|whisper|cellular/.test(n)) s-=70;
+    if(/microsoft (david|mark|george)/.test(n)) s-=25;
+    if(/zira/.test(n)) s-=12;
+    if(/fred|junior|ralph|albert|bad news|bahh|bells|boing|bubbles|deranged|hysterical|trinoids|zarvox/.test(n)) s-=80; // novelty voices
+    return s;
+  }
   function pickWarmVoice(){
-    warmVoice=null;
+    warmVoice=null; warmVoiceScore=-999;
     try{
       if(!('speechSynthesis' in window)) return;
       var vs=window.speechSynthesis.getVoices()||[];
-      var en=vs.filter(function(v){ return /^en([-_]|$)/i.test(v.lang||''); });
-      var pool=en.length? en : vs;
-      var prefs=['natural','neural','google us english','samantha','microsoft aria','microsoft jenny'];
-      for(var pi=0; pi<prefs.length && !warmVoice; pi++){
-        for(var vi=0; vi<pool.length; vi++){
-          if((pool[vi].name||'').toLowerCase().indexOf(prefs[pi])!==-1){ warmVoice=pool[vi]; break; }
-        }
+      for(var vi=0; vi<vs.length; vi++){
+        var sc=scoreVoice(vs[vi]);
+        if(sc>warmVoiceScore){ warmVoiceScore=sc; warmVoice=vs[vi]; }
       }
-      if(!warmVoice){ for(var ei=0; ei<pool.length; ei++){ if(/en[-_]US/i.test(pool[ei].lang||'')){ warmVoice=pool[ei]; break; } } }
-      if(!warmVoice && pool.length) warmVoice=pool[0];
-    }catch(e){ warmVoice=null; }
+    }catch(e){ warmVoice=null; warmVoiceScore=-999; }
+  }
+  // The qualification of the system voice, as measured facts:
+  // tier 'natural' (a Natural/Neural/named-warm voice was found),
+  // 'standard' (a plain English voice), 'robotic-risk' (the best
+  // available voice carries the robotic markers or scored at/below
+  // zero — this is the voice Godfrey heard in the cockpit), or 'none'
+  // (no speech synthesis / no voices at all).
+  function voiceQualityInfo(){
+    if(!('speechSynthesis' in window)) return {tier:'none', name:'', score:-999, count:0, robotic:true, why:'this browser has no speech synthesis at all — improvised lines cannot be spoken here, only shown as text'};
+    if(!warmVoice) pickWarmVoice();
+    var vs=[]; try{ vs=window.speechSynthesis.getVoices()||[]; }catch(e){}
+    if(!warmVoice) return {tier:'none', name:'', score:-999, count:vs.length, robotic:true, why:'the browser offered no voices at all (the list is empty — common in the Quest browser until it warms up, and sometimes permanently there)'};
+    var n=(warmVoice.name||'').toLowerCase();
+    var natural = /natural|neural/.test(n) || warmVoiceScore>=40;
+    var robotic = warmVoiceScore<=5 || /compact|eloquence|espeak|pico|festival|flite/.test(n);
+    return {
+      tier: natural? 'natural' : robotic? 'robotic-risk' : 'standard',
+      name: warmVoice.name||'(unnamed voice)', lang: warmVoice.lang||'', score: warmVoiceScore, count: vs.length,
+      robotic: robotic && !natural,
+      why: natural? 'a natural-tier voice was found and picked' : robotic? 'the best voice this browser offers still carries the flat/robotic markers — this is the robotic cockpit voice, and no page setting can make this particular voice sound human' : 'a plain English system voice — intelligible, not warm'
+    };
   }
   if('speechSynthesis' in window){
     try{ pickWarmVoice(); window.speechSynthesis.addEventListener('voiceschanged', pickWarmVoice); }catch(e){}
@@ -4699,8 +4809,25 @@
   function dressUtterance(u){
     if(!warmVoice) pickWarmVoice();
     if(warmVoice){ try{ u.voice=warmVoice; u.lang=warmVoice.lang||'en-US'; }catch(e){} }
-    u.rate=0.95; u.pitch=1.05;
+    u.rate=0.92; u.pitch=1.02;
     return u;
+  }
+  // Split a long spoken line into sentence-sized chunks. System voices
+  // hold their (limited) prosody for a sentence or two, then flatten
+  // into the monotone Godfrey named “robotic”; chunking at sentence
+  // boundaries, queued in order, is the strongest delivery fix a page
+  // can make without a recording.
+  function splitSpeechChunks(t){
+    var s=String(t||'').replace(/\s+/g,' ').trim();
+    if(!s) return [];
+    var parts=s.match(/[^.!?…]+[.!?…]+["”']?\s*|[^.!?…]+$/g)||[s];
+    var out=[], cur='';
+    parts.forEach(function(p){
+      if((cur+' '+p).trim().length>170 && cur){ out.push(cur.trim()); cur=p; }
+      else cur=(cur? cur+' ' : '')+p.trim();
+    });
+    if(cur.trim()) out.push(cur.trim());
+    return out.length? out : [s];
   }
   var guideAwake=false, guideVoiceOn=true, guideListening=false, guideRec=null;
   // v58: has the visitor actually touched this page yet? Despina's
@@ -4859,14 +4986,21 @@
   function guideSpeakTTS(t){
     try{
       if(!('speechSynthesis' in window)){ if(typeof residentAfterSpeak==='function') residentAfterSpeak(); return; }
-      var u=dressUtterance(new SpeechSynthesisUtterance(t)); u.volume = masterMuted? 0 : masterVol;
-      // The Resident's conversation loop hangs on this hook: when the
-      // answer finishes out loud, a live conversation listens again.
+      // v59 — CHUNKED DELIVERY: the line is queued sentence by sentence
+      // (splitSpeechChunks). A single long utterance is where system
+      // voices flatten into the robotic monotone; per-sentence
+      // utterances keep what prosody the picked voice has, and a
+      // stalled chunk can no longer hold the whole line hostage — the
+      // finish hook fires when the LAST chunk ends (or errors), which
+      // is the same contract the conversation loop always had.
+      var chunks=splitSpeechChunks(t);
       var ttsDone=false;
       function ttsFinish(){ if(ttsDone) return; ttsDone=true; if(typeof residentAfterSpeak==='function') residentAfterSpeak(); }
-      u.onend=ttsFinish;
-      u.onerror=ttsFinish;
-      window.speechSynthesis.speak(u);
+      chunks.forEach(function(chunk, ci){
+        var u=dressUtterance(new SpeechSynthesisUtterance(chunk)); u.volume = masterMuted? 0 : masterVol;
+        if(ci===chunks.length-1){ u.onend=ttsFinish; u.onerror=ttsFinish; }
+        window.speechSynthesis.speak(u);
+      });
       // v57 — THE VOICELESS-BROWSER WATCHDOG. Some browsers (the Quest
       // browser is the suspected one) accept an utterance, never sound
       // it, and never fire end or error either. Without a watchdog her
@@ -8119,6 +8253,24 @@
         var startOk = !!reachStart && flightPhaseIdx===0;
         returnToPedestal('control check');
         result('Cockpit — co-pilot seat, gauges on their dials, flight plate reached FROM the seat (v58)', (gaugeOk && gaugeMatched===9 && seatOk && reachNext && reachSpoke && yoursOk && thrOk && startOk)?'pass':'fail', 'all nine instrument markers sit on the gauge centres computed from the panel drawing ('+(gaugeMatched===9 && gaugeOk?'yes':'NO')+' — '+gaugeRows.join(' · ')+'); the seat call seated the visitor beside Despina ('+(seatOk?'yes':'NO')+'); and FROM that seat, through the real tap path (pickAt — the function a tap, gaze dwell and controller trigger all end in): NEXT PHASE fired and advanced the flight with her phase line handed to her voice ('+((reachNext&&reachSpoke)?'yes':'NO')+'), TAKE THE CONTROLS handed over ('+(yoursOk?'yes':'NO')+'), THR + moved the throttle from '+Math.round(thrBefore)+'% to '+Math.round(flightCk().state.thr)+'% ('+(thrOk?'yes':'NO')+'), and BACK TO RUNWAY returned the flight to phase 1 ('+(startOk?'yes':'NO')+'). The camera was returned to the pedestal. Before v58 the check called the flight functions directly and never sat where the visitor sits');
+        // 1h-quater — COCKPIT VOICE QUALIFICATION (v59). The blind spot
+        // Godfrey named: the checks above proved her line was HANDED to
+        // her voice and passed, while the voice itself was the
+        // browser's flattest robotic default — nobody had asked WHAT
+        // would sound. This line asks, with the same measurement the
+        // Preflight board shows before any press: which voice, which
+        // tier, and how many of the six phase lines a Despina recording
+        // covers (zero — the lines are built dynamically, so they can
+        // never match a recording key). A natural-tier voice passes; a
+        // standard voice is noted; the robotic tier FAILS this line —
+        // not the flight, the VOICE — unless Godfrey has chosen
+        // text-only mode, in which case no voice sounds and the line
+        // passes on that fact. The verdict is identical on the
+        // Preflight board, before the flight, so it is never first
+        // learned here.
+        var vq59=voiceQualityInfo();
+        var ckVoice59 = cockpitVoiceMode==='text'? 'pass' : vq59.tier==='natural'? 'pass' : vq59.tier==='none'? 'fail' : vq59.robotic? 'fail' : 'info';
+        result('Cockpit voice qualification — WHAT will sound, not just that a line was handed over (v59)', ckVoice59, cockpitVoiceMode==='text'? 'cockpit voice mode is TEXT-ONLY by Godfrey’s choice: no system voice sounds in the cockpit, her lines stand on the panel — nothing robotic can be heard' : 'the cockpit’s six phase lines are covered by a Despina recording: 0 of 6 (the lines are built dynamically and can never match a recording key), so the flight rides the browser system voice. Picked voice: “'+vq59.name+'”'+(vq59.lang? ' ('+vq59.lang+')':'')+' — tier '+vq59.tier+', score '+vq59.score+', chosen from '+vq59.count+' voices offered: '+vq59.why+(vq59.robotic? '. THIS IS THE ROBOTIC VOICE — it fails here, in the check, the same verdict the Preflight board shows before the flight; remedies: text-only mode on the Cockpit panel, or a browser that offers a Natural/Neural voice' : '')+'. Delivery is sentence-chunked (v59) so the voice keeps what phrasing it has');
         // 1i — FAULT RECOGNITION WIDENING (v55): DARKNESS. The sampler
         // reads what the page's own canvas actually renders for EVERY
         // scene the check visits — a scene measuring near-black fails
@@ -9269,6 +9421,171 @@
       brightnessTick(now); // v55: sample the just-rendered frame — scene entry, then every few seconds
     }catch(err){ showErr(err.message||String(err)); }
   }
+  // ---------- PREFLIGHT QUALIFICATION (v59) ----------
+  // Godfrey, Dec 26: “Do you have a comprehensive checker to make sure
+  // all these things work? There has to be a better system that
+  // qualifies all these systems before I click on them.”
+  // He was right about the old shape: Check All Controls only ran
+  // AFTER his press, it pressed things to prove them, and — the exact
+  // blind spot that shipped him a robotic cockpit — it verified that
+  // Despina's phase line was HANDED to her voice without ever asking
+  // WHAT voice would sound. It passed a cockpit whose voice was the
+  // browser's flattest default, because “a line was handed over” was
+  // all it measured.
+  // This board is the qualification layer that comes FIRST:
+  //  · it runs by itself at load — no press needed, nothing pressed,
+  //    nothing moved, nothing played;
+  //  · every row is a MEASUREMENT (counts, ready-states, the actual
+  //    picked voice's name and tier, the render's measured brightness,
+  //    the VR environment report), never an assumption;
+  //  · a system that works but not as promised reads DEGRADED, in
+  //    amber, with what the visitor will actually experience — the
+  //    cockpit voice row is the standing example;
+  //  · it re-runs when the browser's voice list arrives late, and on
+  //    its Re-run press. The deep press-by-press Check All remains
+  //    below the scene as the second, heavier proof — and it now
+  //    carries a cockpit-voice qualification line of its own (v59),
+  //    so the deep check can no longer pass that cockpit blind either.
+  var pfLastRunAt=0, pfLogThrottle=0;
+  function pfRow(status, name, what){ return {status:status, name:name, what:what}; }
+  function cockpitVoiceRow(){
+    var cov=0; // cockpit phase lines covered by a Despina recording — measured: the phase lines are built dynamically (“Phase N — …” + her text), so they can never match a RESIDENT_RECORDINGS key; the count is honestly zero, not an estimate
+    var vq=voiceQualityInfo();
+    if(cockpitVoiceMode==='text') return pfRow('pass','Cockpit voice — Despina’s phase narration','TEXT-ONLY mode is on (your choice, on the Cockpit panel): no system voice will sound in the cockpit at all — her lines stand on the panel. Recordings covering the six phase lines: '+cov+' of 6.');
+    if(vq.tier==='none') return pfRow('fail','Cockpit voice — Despina’s phase narration','BLOCKED here: '+vq.why+'. Her six phase lines have no recording ('+cov+' of 6 covered), so in this browser she cannot speak the flight at all — the words still stand on the Cockpit panel. Her recorded greeting lines elsewhere in the room are unaffected.');
+    if(vq.tier==='natural') return pfRow('pass','Cockpit voice — Despina’s phase narration','She will speak with “'+vq.name+'”'+(vq.lang? ' ('+vq.lang+')':'')+' — a natural-tier system voice, picked by score from '+vq.count+' voices offered, and delivered in sentence chunks so it keeps its phrasing. Honest limit: it is still the browser’s voice, not her Despina recording — no recording of the six phase lines exists ('+cov+' of 6).');
+    if(vq.robotic) return pfRow('warn','Cockpit voice — Despina’s phase narration','DEGRADED — this is the robotic voice you reported. The best voice this browser offers is “'+vq.name+'”'+(vq.lang? ' ('+vq.lang+')':'')+', and it carries the flat/robotic markers: '+vq.why+'. Her phase lines have no Despina recording ('+cov+' of 6), so the cockpit rides this voice. Two honest remedies: judge it with the 5-second test below before flying — or tap “Voice: text-only” on the Cockpit panel and fly with her words on the panel and no robotic voice at all. On a browser that offers a Natural/Neural voice (Chrome or Edge on a laptop), this row turns READY by itself.');
+    return pfRow('warn','Cockpit voice — Despina’s phase narration','She will speak with “'+vq.name+'”'+(vq.lang? ' ('+vq.lang+')':'')+' — '+vq.why+', picked from '+vq.count+' voices offered. Not her recording (phase lines covered: '+cov+' of 6) and not the natural tier — intelligible, not warm. The 5-second test below lets you judge it before you fly.');
+  }
+  function updateFlightVoiceBanner(){
+    var b=document.getElementById('flightVoiceBanner'), tx=document.getElementById('flightVoiceText'), mb=document.getElementById('flightVoiceModeBtn');
+    if(!b||!tx) return;
+    var row=cockpitVoiceRow();
+    b.classList.toggle('ok', row.status==='pass');
+    tx.textContent=row.what;
+    var hd=b.querySelector('b'); if(hd) hd.textContent = cockpitVoiceMode==='text'? 'Cockpit voice — text-only, by your choice' : row.status==='fail'? 'Cockpit voice — BLOCKED on this browser' : row.status==='warn'? 'Cockpit voice — DEGRADED on this browser' : 'Cockpit voice — qualified';
+    if(mb){ mb.textContent = cockpitVoiceMode==='text'? 'Voice: text-only (tap for spoken)' : 'Voice: spoken (tap for text-only)'; mb.setAttribute('aria-pressed', cockpitVoiceMode==='text'?'true':'false'); }
+  }
+  function runPreflight(source){
+    var list=document.getElementById('pfList'), verdict=document.getElementById('pfVerdict');
+    if(!list||!verdict) return;
+    pfLastRunAt=Date.now();
+    var rows=[];
+    // 1 — 3D engine and the actual rendered picture
+    try{
+      var glOk = !!(renderer && renderer.domElement && scene && camera);
+      var br = (typeof lastBrightness!=='undefined' && lastBrightness)? lastBrightness : null;
+      if(!glOk) rows.push(pfRow('fail','3D engine & scene','The WebGL renderer or the scene did not build — the hologram cannot be shown. Reload the page; if this persists, this browser cannot run the chamber.'));
+      else if(br && br.center<DARK_CENTER_LUM) rows.push(pfRow('warn','3D engine & scene','The engine is running, but the current scene’s rendered centre measures near-black ('+(br.center*100).toFixed(1)+'% of full brightness) — the page’s own render, sampled by the Resident’s darkness check. Change scene and re-run; a scene that stays black is a fault, not a mood.'));
+      else rows.push(pfRow('pass','3D engine & scene','Renderer, scene and camera are live'+(br? ', and the current scene’s rendered centre measures '+(br.center*100).toFixed(1)+'% of full brightness (the page’s own render — not your eyes)' : '')+'.'));
+    }catch(e){ rows.push(pfRow('fail','3D engine & scene','Measuring the renderer threw an error: '+(e.message||e))); }
+    // 2 — every hologram built
+    try{
+      var missing=ORDER.filter(function(k){ return !holograms[k]; });
+      rows.push(missing.length? pfRow('fail','All 13 holograms built',(ORDER.length-missing.length)+' of '+ORDER.length+' built — missing: '+missing.join(', ')+'.') : pfRow('pass','All 13 holograms built','Every hologram in the line-up exists in the room: '+ORDER.map(function(k){ return INFO[k].name; }).join(' · ')+'.'));
+    }catch(e){ rows.push(pfRow('fail','All 13 holograms built','Could not count the holograms: '+(e.message||e))); }
+    // 3 — in-scene controls registered (the things his hands tap)
+    try{
+      var nCtl=(typeof controlHitList!=='undefined')? controlHitList.length : 0;
+      rows.push(nCtl>=15? pfRow('pass','In-scene controls',''+nCtl+' real hit targets are registered around the room — turn arrows, viewpoint orbs, stepping-stones, the HOME and GUIDE beacons, the music shelf. A tap has something true to land on.') : pfRow('fail','In-scene controls','Only '+nCtl+' hit targets registered (15 or more expected) — in-scene tapping would land on nothing.'));
+    }catch(e){ rows.push(pfRow('fail','In-scene controls','Could not count the in-scene controls: '+(e.message||e))); }
+    // 4 — the cockpit itself: seat + flight plate, before he enters it
+    try{
+      var need=['flight-seat','flight-next','flight-yours','flight-radio','flight-start','flight-thr-up','flight-thr-down','flight-pitch-up','flight-bank-left'];
+      var have=need.filter(function(a){ return !!cockpitCtrlByAction[a]; });
+      var seatFn = (typeof seatCopilot==='function');
+      if(seatFn && have.length===need.length) rows.push(pfRow('pass','Cockpit — co-pilot seat & flight plate','Your seat beside Despina exists and the seat call is wired; all '+need.length+' plates on the flight plate in front of it are registered (next phase, take the controls, radio, back to runway, your throttle and stick). The deep check below re-proves them by reaching them FROM the seat.'));
+      else rows.push(pfRow('fail','Cockpit — co-pilot seat & flight plate','Seat call wired: '+(seatFn?'yes':'NO')+'; flight plates registered: '+have.length+' of '+need.length+(need.filter(function(a){ return !cockpitCtrlByAction[a]; }).length? ' — missing: '+need.filter(function(a){ return !cockpitCtrlByAction[a]; }).join(', ') : '')+'.'));
+    }catch(e){ rows.push(pfRow('fail','Cockpit — co-pilot seat & flight plate','Could not measure the cockpit plate: '+(e.message||e))); }
+    // 5 — THE COCKPIT VOICE (the row this board exists for)
+    rows.push(cockpitVoiceRow());
+    // 6 — her recorded voice, elsewhere in the room
+    try{
+      var recKeys=Object.keys(RESIDENT_RECORDINGS||{});
+      var vEls=document.querySelectorAll('audio[id^="voice-"]');
+      var vReady=0; Array.prototype.forEach.call(vEls, function(el){ if(el.readyState>=1 || (isFinite(el.duration) && el.duration>0)) vReady++; });
+      if(!vEls.length) rows.push(pfRow('fail','Resident’s recorded voice (Despina)','No recorded-voice elements found in the page — her set lines would all fall back to the system voice.'));
+      else if(vReady===0) rows.push(pfRow('warn','Resident’s recorded voice (Despina)',''+vEls.length+' recording elements are in the page for '+recKeys.length+' set lines, but none has reported its metadata yet — they load gently (metadata only) so this often settles within seconds; re-run to confirm. Until one is ready, a set line may fall back to the system voice.'));
+      else rows.push(pfRow('pass','Resident’s recorded voice (Despina)',''+vReady+' of '+vEls.length+' recording elements have reported in, covering '+recKeys.length+' set lines (greetings, arrivals, the Queen’s Chamber narration, her standard answers). Those lines sound in her recorded voice — the cockpit phases are the exception, qualified in their own row above.'));
+    }catch(e){ rows.push(pfRow('warn','Resident’s recorded voice (Despina)','Could not measure the recordings: '+(e.message||e))); }
+    // 7 — music & media files (the load-time gentle preflight, read back)
+    try{
+      var mt=mediaPreflightText||'';
+      if(/Checking/.test(mt) || !mt) rows.push(pfRow('warn','Your music & the scenes’ media','The gentle load-time media check is still running — re-run this board in a few seconds for its verdict.'));
+      else if(mt.indexOf('✗')>=0) rows.push(pfRow('warn','Your music & the scenes’ media','The load-time check found media NOT readable — the Agent Report’s “Media preflight” line names each file. Scenes whose picture failed stand on their models alone, and say so.'));
+      else rows.push(pfRow('pass','Your music & the scenes’ media','The load-time check found your songs, the footage plates and the sourced photographs readable. Full wording stands in the Agent Report’s “Media preflight” line.'));
+    }catch(e){ rows.push(pfRow('warn','Your music & the scenes’ media','Could not read the media check: '+(e.message||e))); }
+    // 8 — sound engine
+    try{
+      var ACc=window.AudioContext||window.webkitAudioContext;
+      if(!ACc) rows.push(pfRow('fail','Sound engine','This browser has no Web Audio at all — scene sound, the cockpit engine and the positional voice cannot sound here.'));
+      else if(typeof AC!=='undefined' && AC && AC.state==='running') rows.push(pfRow('pass','Sound engine','The chamber’s one audio engine is built and RUNNING. Whether sound reaches your ears is still only provable by you — “Test the sound” on the Resident panel is that proof.'));
+      else rows.push(pfRow('pass','Sound engine','Web Audio is available; the engine starts on your first tap (a browser rule no page can waive — a page that sounds uninvited is a page browsers mute). “Test the sound” on the Resident panel proves the last step, through your ears.'));
+    }catch(e){ rows.push(pfRow('warn','Sound engine','Could not measure the audio engine: '+(e.message||e))); }
+    // 9 — hearing: never passed on a promise, only on a measurement
+    try{
+      if(!hearingSR()) rows.push(pfRow('warn','Resident’s hearing — voice commands','Speech recognition is ABSENT in this browser, so Listen and conversation cannot work here — typed commands and the pedestals do everything instead. This is a property of the browser, not a fault in the room.'));
+      else if(hearing.tested && hearing.soundHeard) rows.push(pfRow('pass','Resident’s hearing — voice commands','Measured this visit: the microphone test heard real sound arriving at this page (peak '+Math.round(hearing.peak*100)+'%). Whether the browser’s speech-to-text turns it into words is proven only in a live Listen — the Resident now checks every pass against that same meter.'));
+      else if(hearing.tested && !hearing.soundHeard) rows.push(pfRow('fail','Resident’s hearing — voice commands','The microphone test measured NO sound arriving at this page (peak '+Math.round(hearing.peak*100)+'%) — in the headset this is the known wall: she will look like she is listening and hear nothing. Typed commands remain fully working.'));
+      else rows.push(pfRow('warn','Resident’s hearing — voice commands','UNPROVEN — deliberately not passed. Speech recognition exists in this browser, but no microphone test has measured sound actually arriving yet, and in the Quest browser this is exactly where she has failed silently before. Run “Test the microphone” on the Resident panel: this row only turns READY on a measurement.'));
+    }catch(e){ rows.push(pfRow('warn','Resident’s hearing — voice commands','Could not measure hearing: '+(e.message||e))); }
+    // 10 — VR door
+    try{
+      if(!('xr' in navigator)) rows.push(pfRow('warn','Enter VR','This browser has no WebXR — Enter VR cannot work here (the flat chamber and Step Inside still work fully). On the headset’s own browser this row is measured again there.'));
+      else if(needsStandaloneEscape()) rows.push(pfRow('warn','Enter VR','BLOCKED in this framed copy: '+xrEnvReport()+' The standalone chamber (the escape banner on the scene) is the door — qualify VR there, not here.'));
+      else rows.push(pfRow('pass','Enter VR','WebXR is present and this copy is not policy-blocked: '+xrEnvReport()+' The headset’s final answer still comes only when Enter VR is pressed — no page can pre-grant it.'));
+    }catch(e){ rows.push(pfRow('warn','Enter VR','Could not measure the VR environment: '+(e.message||e))); }
+    // 11 — page errors so far
+    try{
+      var errs=logHistory.filter(function(en){ return en.kind==='bad' && /page error/i.test(en.msg); }).length;
+      rows.push(errs? pfRow('warn','Page errors this visit',''+errs+' page error'+(errs===1?'':'s')+' recorded so far — each stands in the chamber log and in the Resident’s notebook under Faults Noticed.') : pfRow('pass','Page errors this visit','None recorded since this page opened.'));
+    }catch(e){}
+    // render + verdict
+    list.innerHTML='';
+    var nPass=0, nWarn=0, nFail=0;
+    rows.forEach(function(r){
+      if(r.status==='pass') nPass++; else if(r.status==='warn') nWarn++; else nFail++;
+      var li=document.createElement('li');
+      var pill=document.createElement('span'); pill.className='pf-pill '+r.status; pill.textContent = r.status==='pass'? 'READY' : r.status==='warn'? 'DEGRADED' : 'BLOCKED';
+      var body=document.createElement('span');
+      var b=document.createElement('b'); b.textContent=r.name+'. '; body.appendChild(b);
+      var w=document.createElement('span'); w.className='pf-what'; w.textContent=r.what; body.appendChild(w);
+      li.appendChild(pill); li.appendChild(body); list.appendChild(li);
+    });
+    verdict.className = nFail? 'blocked' : nWarn? 'warn' : 'ready';
+    verdict.textContent = nFail? '✗ NOT QUALIFIED — '+nFail+' blocked · '+nWarn+' degraded · '+nPass+' ready' : nWarn? '⚠ QUALIFIED WITH WARNINGS — '+nWarn+' degraded · '+nPass+' ready · 0 blocked' : '✓ QUALIFIED — all '+nPass+' systems ready';
+    updateFlightVoiceBanner();
+    if(Date.now()-pfLogThrottle>15000 || source==='press'){
+      pfLogThrottle=Date.now();
+      logEvent(nFail? 'bad' : 'ok','Preflight qualification ('+(source||'auto')+') — '+verdict.textContent+'. The cockpit voice row: '+cockpitVoiceRow().what);
+    }
+    return rows;
+  }
+  function speakCockpitVoiceTest(){
+    if(cockpitVoiceMode==='text'){ showToast('Cockpit voice is text-only','You switched the cockpit voice to text-only on the Cockpit panel, so nothing will sound — her lines stand on the panel. Tap “Voice: text-only” there to switch back to spoken.', false); return; }
+    if(!guideVoiceOn){ showToast('Her voice is switched off','The Guide voice toggle on the Resident panel is off, so nothing can sound. Switch “Guide voice on” there, then press the test again.', false); return; }
+    try{ if('speechSynthesis' in window) window.speechSynthesis.cancel(); }catch(e){}
+    stopResidentRecording();
+    var vq=voiceQualityInfo();
+    guideSay('Cleared for takeoff, runway one-eight, WorldForge Seven. That readback — in this voice — is how I will sound in the cockpit, on every phase of the flight.');
+    logEvent('tap','Cockpit voice test pressed — one runway line spoken in the exact voice the cockpit will use: “'+vq.name+'” ('+vq.tier+', score '+vq.score+'). Judged here, on the ground, before the flight.');
+    var fn=document.getElementById('pfFootnote');
+    if(fn) fn.textContent='That was “'+vq.name+'” — tier: '+vq.tier+'. If it sounded robotic, it IS the robotic tier on this device: the Cockpit panel’s “Voice: text-only” switch silences it for the flight, and a browser offering a Natural or Neural voice (Chrome / Edge on a laptop) qualifies READY on the board above.';
+  }
+  (function(){
+    var rb=document.getElementById('pfRerunBtn'); if(rb) rb.addEventListener('click', function(){ runPreflight('press'); });
+    var vt=document.getElementById('pfVoiceTestBtn'); if(vt) vt.addEventListener('click', speakCockpitVoiceTest);
+    var fv=document.getElementById('flightVoiceTestBtn'); if(fv) fv.addEventListener('click', speakCockpitVoiceTest);
+    var db=document.getElementById('pfDeepBtn'); if(db) db.addEventListener('click', function(){ var tb=document.getElementById('testBtn'); if(tb){ tb.scrollIntoView({behavior:'smooth', block:'center'}); setTimeout(function(){ tb.click(); }, 450); } });
+    var mv=document.getElementById('flightVoiceModeBtn'); if(mv) mv.addEventListener('click', function(){
+      cockpitVoiceMode = cockpitVoiceMode==='text'? 'spoken' : 'text';
+      logEvent('tap','Cockpit voice mode → '+(cockpitVoiceMode==='text'? 'TEXT-ONLY: her phase lines stand on the panel, no system voice sounds in the cockpit' : 'SPOKEN: her phase lines ride the best system voice this browser offers, in sentence chunks')+' (Cockpit panel).');
+      runPreflight('press');
+      if(cockpitVoiceMode==='spoken') speakCockpitVoiceTest();
+    });
+    if('speechSynthesis' in window){ try{ window.speechSynthesis.addEventListener('voiceschanged', function(){ setTimeout(function(){ runPreflight('voices-arrived'); }, 350); }); }catch(e){} }
+  })();
+
   // ---------- deep link: open standing in a chosen scene ----------
   // A URL hash naming a scene key — e.g. #thoughtwalk — lands the chamber
   // on that hologram instead of the default first scene, so a link opened
@@ -9299,6 +9616,9 @@
   // if the browser holds it, the log says so and one tap takes over.
   if(scenePlates[current]) tryScenePlate(current, 'the chamber opened on this scene');
   runMediaPreflight();
+  runPreflight('load');
+  setTimeout(function(){ runPreflight('load + 3s — late voices & media metadata'); }, 3000);
+  setTimeout(function(){ runPreflight('load + 9s — settled'); }, 9000);
   renderer.setAnimationLoop(tick);
 })();
 </script>
