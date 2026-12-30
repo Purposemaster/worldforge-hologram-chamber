@@ -4490,7 +4490,15 @@
     var lab, dynObj=null;
     if(cfg.dyn){ dynObj=makeDynamicLabel(cfg.w, cfg.h||0.17); lab=dynObj.mesh; }
     else { lab=makeLabelPlane(cfg.text, cfg.w, cfg.h||0.17, cfg.bg||'rgba(6,24,42,0.92)', cfg.fg||'#dff3ff'); }
-    lab.material.depthTest=false; lab.renderOrder=7; lab.position.y=-(cfg.h||0.17)/2-0.075; grp.add(lab);
+    // v69 (Dec 30): the label used to be forced depthTest=false at
+    // renderOrder 7 — drawn through everything, so the back row's words
+    // bled through the front row's labels (his Dec 30 screenshots:
+    // “LOWER” ghosting under THUMBSTICK — GLIDE, “RADIO” under BANK,
+    // the stick rows doubling). The label makers already set the right
+    // state (opaque, depth-tested, depthWrite off, renderOrder 6), so
+    // the override is simply gone: each plate label now occludes and is
+    // occluded like the solid plate furniture it hangs from.
+    lab.position.y=-(cfg.h||0.17)/2-0.075; grp.add(lab);
     var proxy=hitProxy(cfg.proxy||0.19, -0.03); grp.add(proxy);
     grp.position.set(cfg.x, cfg.y, cfg.z);
     var data={action:cfg.action, label:cfg.label, dwellMs:2000, glow:ringM, flightOnly:true};
@@ -4527,10 +4535,18 @@
   function buildCockpitPlate(){
     if(cockpitPlateBuilt) return; cockpitPlateBuilt=true; // F4: the flight plate is parented to holograms.cockpit — built by ensureHologram('cockpit') on first entry, not at load
   makeCockpitControl({action:'flight-next', dyn:'next', label:'The Cockpit — next phase, from the plate in front of your seat (Despina flies and explains)', x:0.14, y:-0.74, z:-0.38, w:0.56, color:0x0369a1, ring:0x38bdf8});
+  // v69 (Dec 30): YOUR SEAT rides 0.06 higher than v61 placed it
+  // (y −0.64 → −0.58, x/z untouched, so its proven seat-ray keeps the
+  // exact x/z path that clears the right console and only flies
+  // higher). Its label's box overlapped the NEXT PHASE label's box by
+  // 0.05, so “NEXT” peeked out behind YOUR SEAT in his Dec 30
+  // screenshots; the lift opens a clean gap between the two labels.
+  // NEXT PHASE itself did not move — lowering it would sink its label
+  // into the tub floor.
   makeCockpitControl({action:'flight-yours', dyn:'yours', label:'Take the controls — the handover, from the plate in front of your seat (Despina coaches on the intercom)', x:0.40, y:-0.46, z:-0.42, w:0.66, color:0x7c3aed, ring:0xa78bfa});
   makeCockpitControl({action:'flight-radio', text:'📻 RADIO', label:'Hear the radio — this phase’s ATC exchange, from the plate in front of your seat', x:0.52, y:-0.30, z:-0.48, w:0.32, h:0.15, r:0.07, proxy:0.15, color:0x92400e, ring:0xfbbf24, fg:'#fde68a'});
   makeCockpitControl({action:'flight-start', text:'⌂ RUNWAY', label:'The Cockpit — back to Phase 1: on the runway, checks complete (from the plate in front of your seat)', x:-0.42, y:-0.60, z:-0.18, w:0.55, h:0.15, r:0.07, proxy:0.16, color:0x0e7490, ring:0x22d3ee, fg:'#a5f3fc'});
-  makeCockpitControl({action:'flight-seat', text:'🪑 YOUR SEAT', label:'The co-pilot seat — sit beside Despina (panel in front, her hands at your left, the flight plate in reach)', x:0.34, y:-0.64, z:-0.10, w:0.44, h:0.15, proxy:0.15, color:0x155e75, ring:0x22d3ee, fg:'#a5f3fc'});
+  makeCockpitControl({action:'flight-seat', text:'🪑 YOUR SEAT', label:'The co-pilot seat — sit beside Despina (panel in front, her hands at your left, the flight plate in reach)', x:0.34, y:-0.58, z:-0.10, w:0.44, h:0.15, proxy:0.15, color:0x155e75, ring:0x22d3ee, fg:'#a5f3fc'});
   // your throttle and stick, as plates over your own right console —
   // two rows of three, at your left hand in the co-pilot seat
   makeCockpitControl({action:'flight-thr-down', text:'THR −', label:'Your throttle − (live while you hold the controls)', x:0.28, y:-0.20, z:-0.10, w:0.27, h:0.12, r:0.055, proxy:0.11, color:0x334155, ring:0x94a3b8});
@@ -5892,7 +5908,7 @@
     // question was on its way to the wrong scene entirely.)
     if(norm.indexOf('do you know where')>=0){
       if(any(['lake house','lake cabin','cabin'])){ guideSay('I do — the Lake Cabin: an imagined north-woods place, with a real lakeside timelapse running from dusk into night behind it. Say “take me to the lake house” and I’ll walk you there.'); return; }
-      if(any(['lucern','lucerne'])){ guideSay('I do — Lucerne Dry Lake, your home ground in Lucerne Valley: the playa, the ranges around it, and the real photograph of the lake itself. Say “take me to Lucerne” and I’ll walk you there.'); return; }
+      if(any(['lucern','lucerne','lasern','lacern','la cern','le cern'])){ guideSay('I do — Lucerne Dry Lake, your home ground in Lucerne Valley: the playa, the ranges around it, and the real photograph of the lake itself. Say “take me to Lucerne” and I’ll walk you there.'); return; }
       guideSay('I know every place in this room — name one and ask me to take you, and I’ll walk you straight there.');
       return;
     }
@@ -5928,11 +5944,14 @@
     // the Lake Cabin and the lake row is checked BEFORE “house”, so
     // “the lake house” can no longer land on House Wiring; “job work”
     // (the recognizer's hearing of “job walk”) rides with the Job Walk.
+    // v69 (Dec 30, from the Dec 30 debrief): the recognizer's newest
+    // hearing of the same word was “lasern” — it now rides with Lucerne
+    // too, with its close cousins “lacern”, “la cern” and “le cern”.
     var DEST=[
       ['cockpit',['cockpit','fighter','airplane','aeroplane','the plane','jet','glider','flying','flight']],
       ['powerwalk',['power walk','pole to bulb','pole','transformer','service drop','the meter','electricity','power']],
       ['beneath',['beneath','under the lake','underground','water table','below the lake']],
-      ['lucerne',['lucerne','lucern','lucerne valley','dry lake','playa','desert lake','home ground']],
+      ['lucerne',['lucerne','lucern','lucerne valley','lasern','lacern','la cern','le cern','dry lake','playa','desert lake','home ground']],
       ['jobwalk',['job walk','jobwalk','job work','james','workshop','standing in tomorrow','the job']],
       ['thoughtwalk',['thought vision','the walk','walkthrough','thought walk']],
       ['queens',['queen','queens','pyramid','khufu']],
