@@ -215,7 +215,7 @@
   #residentNotes .lk{flex:none;font-weight:800;width:16px;text-align:center}
   .lk.heard{color:#a78bfa} .lk.visited{color:var(--green)} .lk.noted{color:var(--amber)} .lk.missed{color:#f87171} .lk.fault{color:#f87171}
   #residentCopyStatus{font-size:13px;color:var(--muted);margin-top:8px;min-height:18px}
-  .lk.mend{color:var(--green)}
+  .lk.mend{color:var(--green)} .lk.oversight{color:var(--cyan)}
   #residentMendLine{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.55}
   #logCopyStatus{font-size:13.5px;color:var(--muted);align-self:center}
   #residentFaultLine{font-size:13px;color:var(--muted);margin-top:8px;min-height:18px;line-height:1.55}
@@ -435,7 +435,7 @@
       <h1>WorldForge <span>Hologram Chamber</span></h1>
       <p>Thirteen holograms stand in the line-up — the starting scene is built at load, and each other scene builds the first time you step to it — including Lucerne Dry Lake, your home ground in Lucerne Valley, ready for the headset, and Beneath the Lake: the labeled descent diorama under that playa, built from published USGS / DWR science, with its own in-scene Descend and Return to Surface controls. The twelfth, <b>Thought Vision — The Walk</b>, is a walkthrough you explore in stages — blueprint from above, a quiet threshold, an empty room, the same room filled, and a rooftop rebuild — one idea at a time, and nothing in it advances without your press. The thirteenth, <b>The Job Walk — James Finish</b>, is the first Standing in Tomorrow room: your workshop and your bench, with the finish laid out station by station along one short route — arrive and walk the job, clean the panel, finish the last few things, the final check, and collecting the balance — an imagined rehearsal of a future day, honestly labeled, ready for your first glide. The tenth, <b>The Power Walk — Pole to Bulb</b>, is the piece-by-piece walk of how power gets from the pole on the street to the bulb in the house, built as a hologram you stand inside: pole transformer stepping the voltage down, the service drop (two hots and a neutral — 120V / 240V), the meter, the breaker panel, the circuit itself (black out, white back), the light switch, the ground wire and ground rod, and the GFCI — with the current visibly flowing along the runs as pulses of light whose speed and density show the load, honestly labeled a teaching model (real current is invisible), and a switch, a breaker and a ground fault you work with your own presses: flip the switch and the flow stops at the gap, trip the breaker and it cuts at the panel, show a ground fault and you watch the current take the green path home. The eleventh, <b>The Cockpit — Despina Flies</b>, is the one you asked for after the glider: not above the aircraft, but <b>inside</b> it — a fighter cockpit built around you, with the Resident herself in the pilot’s seat. She flies the whole profile and explains every move as she makes it: the preflight and the tower’s clearance on the runway, the takeoff roll, the climb, cruise at 40,000 feet above the weather, a storm cell worked around with Air Traffic Control talking in your ear the whole way, and the descent home to a landing. Every instrument is in front of you and labeled — airspeed, attitude, altimeter, heading, vertical speed, throttle — and when you’re ready, one press hands you the controls: throttle and stick are yours, she talks you through it, and the mystery of what the pilots are doing up front is gone. It <b>sounds in place</b> too, on the same psychoacoustic layer: press Sound in the cockpit and the engine and turbine whine rise with the throttle behind you, the wind grows with airspeed at the canopy, the radio clicks from its place in the panel, her recorded voice comes from her seat — and each phase’s doorway instrument cues from its own place on the panel a beat before it lights. And there is a seat for you in it now: the slate-blue <b>co-pilot seat</b> beside her — and sitting in it is <b>automatic</b>: opening the Cockpit plops you straight into it in one motion, a trigger press in the Cockpit seats you first if you are somehow standing, and Step Inside and Enter VR land in the same seat — with a flight plate in front of your seat (next phase, take the controls, radio, back to runway, and your own throttle and stick plates), her voice speaking on entry and at every phase change, and the instrument rings sitting small on their own true gauges, so the dials she teaches stay readable. The gauges themselves are <b>live</b> now — the flight state flies continuously between phases, every needle and the HUD reading it as it moves — the view <b>leans gently with the bank</b> so a turn is felt as well as seen, <b>she turns her head to you</b> when she speaks and back to the panel when she finishes, and with Sound on, each phase’s <b>radio exchange sounds from your seat</b> as part of the flight. And the Resident now <b>teaches</b> this walk: one doorway question at each station, answered by tapping the element itself — a wrong tap earns no lecture, she makes the flow show you — a load calculation built step by step in the air beside the panel, a voltage-drop question on the long run, and your answers carried back as a study sheet in her Debrief, all of it running on her set lines, tap answers and typed commands, because her hearing in the Quest browser is still unproven. She has also gained <b>smart reactions</b>: she watches her own house for faults she can honestly detect in the room — a recorded set line falling back to the browser’s system voice (the low body voice), a streak of taps landing on nothing, a microphone test that measures no sound arriving, a scene picture or panel that fails to load, a page error (named in plain language, its raw text kept), a scene rendering near-black while it should be lit, a sound engine running but producing silence, and a sound test the visitor did not hear — names each kind once, calmly and out loud, writes every occurrence in her notebook with the time and the scene, and carries them home in her Debrief under <b>Faults Noticed</b>; she has no live line to Amazing, so the Debrief remains the road the report travels. In this build (v67) she has stopped only reporting four of those kinds — a scene rendering too dark, a footage plate the browser holds, speech synthesis missing from the browser, and a streak of missed taps — and now <b>mends each one in the moment, once, inside safe bounds</b>: she lifts the dark scene’s light herself by a bounded step and re-measures, makes the one retry tap for a held plate herself, falls back quietly to her recorded lines or to on-screen text when there is no speech voice instead of raising an error, and lights the nearest real target after a streak of missed taps; every attempt and its result stands in the chamber log and in her Debrief under a new section, <b>What the Resident Mended</b>, while what she could not mend still surfaces under Faults Noticed, unchanged. And the chamber log below the scene now carries a <b>Copy the whole log</b> button — one tap puts the complete log on the clipboard, ready to paste back to Amazing. <b>New in v63:</b> the Cockpit gains <b>Snap to my seat</b> — one tap, one motion, and you are plopped beside Despina at a measured, comfortable standoff, close enough to watch her hands and the whole panel, never pressed against the Bank and Nose plates; the two beacons now carry their names and jobs where a first-time visitor sees them — the <b>green GUIDE</b> (directions and destinations, asleep until woken by her beacon or the Guide pill) and <b>Despina, the violet RESIDENT</b> (conversation, notebook, mending); the <b>microphone test answers every time</b> — a live level meter and a live line while it listens, then a plain verdict (heard you / heard nothing / permission blocked / API unavailable in this browser), with the attempt and its outcome written in the chamber log, her notebook and the Debrief, and hearing never claimed beyond what the meter measured; her render watch now tells a <b>scene that is not rendering at all</b> — pure black across the whole frame with no star-dust — apart from a scene that is merely too dark, as its own fault kind with one safe re-activation mend, and a WebGL context loss is named directly when it fires; and <b>every conversation attempt is written down</b> — its start, each step, and its failure with the reason when knowable — in the chamber log, the notebook and the Debrief, so a failed attempt never again leaves her notebook silent. The stale-session pose errors are fixed at the root — the render loop is guarded on the live headset session — and her sound can now be proven end to end: the <b>Test the sound</b> control on her panel plays a tone from her beacon (and a transformer-hum swell in the Power Walk) and asks whether you heard it, because the page can prove signal in its own graph but only your ears can prove it arrived. <b>New in v64 — the answering layer, repaired from your Dec 28 headset session</b> (the glide never missed; everything that had to ANSWER a press was intermittent): every in-scene control now carries a generous invisible tap target, because the turn arrows answered only on their label, the viewpoint orbs only on a small ball, and the stepping-stones only on their flat floor disc; the old centre-gaze fallback, which could fire a turn you never aimed at, was removed — though the trigger and its laser still read from different rays, so a press could land beside its aim, until the v67 repair below put them on the same ray; the summoned controls <b>no longer fade away mid-session</b> inside the headset; the in-scene labels turn to face your headset view instead of the flat camera; and the sound is honest about the browser’s grip on it — an engine switched on into an audio context the browser is holding is <b>torn back down within a second</b>, the Sound switch returns to OFF with the reason in the log, a trigger press asks the browser to release audio, and a music start the browser refuses no longer leaves a false “now playing” behind it (that false state is what made the shelf’s Stop look dead too), and a Stop pressed while a start is still settling stands the start down instead of being overrun by it; the single audio context is now <b>created</b> at VR entry if it does not exist yet — the master key the whole answering layer hangs on — and her silence watch now sees a held context too, not only a running one. Basics unburied, on the same steering: the <b>TURN arrows ride with the always-visible beacons</b> now; in VR the summoned set opens with <b>everything in it — music shelf, SCENE SOUND, volume — by default</b>, no MORE chip standing in front of them; Despina starts on <b>one tap</b>, her standing facts written on her panel instead of spoken through a consent door on the dead audio path; a Guide wake now raises a <b>visible toast</b> as well as a voice line, so a wake never presents as nothing; and walking or turning re-arms the flat fade clock, so the controls cannot time out from under a man mid-walk. The smart layer — her reactions and mending — is untouched in this build by design; the basics came first. <b>New in v67 — the repair kit, from your Dec 28 headset session:</b> Despina’s greeting is no longer cut off by the listen pass — when a conversation starts, the microphone now waits until her recorded line has finished sounding before it opens, so she is never talked over by her own listening; her recorded lines are wired through the room — 110 of them, up from 37 — and the flight lines are among them, so all six cockpit phases now speak in her recorded voice; the aiming laser and the trigger now read from the same ray, so a press answers exactly what the laser touches — point at GUIDE and press, and the guide opens; and the room opens lighter — only the starting hologram is built at load, each other scene builds the first time you step to it, and the heavy media waits undecoded until it is needed. The deep check below carries an answering-layer section (v64, with the v67 ray repair) that measures the tap targets and guards these rules, and the Preflight board measures the targets before you click. And the room now <b>sounds in place</b> — the <b>psychoacoustic layer</b>, digestion as the teaching method: her recorded voice comes from where her beacon stands in the room, a low transformer hum waits at the Power Walk’s pole and rises as you near it, the current’s flow shimmers audibly along the runs in step with the visible pulses (stopping at the switch’s gap, silent past a tripped breaker, taking the green path on a fault), and at each doorway question the station gives a soft cue from its own place a beat before its marker lights — ear first, then eye: walk, listen, answer. Pick one, then get around it two ways: the page buttons (Front / Back / Left / Right / Above chips, big Turn buttons, Circle the Hologram), and <b>controls that live inside the scene itself</b> — turn arrows, viewpoint orbs, a ring of floor stepping-stones, the music shelf and the sound controls — kept tucked away behind one small <b>Controls</b> beacon so the hologram stays front and centre; summon them when you want them and they fade away again. One amber HOME beacon floats by the pedestal at all times. At the pedestal, looking alone never fires anything — tap or click an in-scene control to fire that control, and a missed tap fires nothing. Inside walk-inside mode only, the chamber is a life-size window you can also operate by gaze dwell: rest the centre dot on an in-scene control and hold it there about 2 seconds to fire it (look away and the hold cancels), or tap directly on a control to fire that control. True VR through Enter VR is a separate door. Your music is on the shelf below, too — your own recordings, not just the placeholder guitar — and that same shelf floats inside the scene too: summon Controls and it is at the front of the pedestal — pick a song on it, then press its Play (controller trigger in VR, gaze dwell or tap in walk-inside, tap at the pedestal). Return to Pedestal is always on the scene. And now the room has a <b>guide living in it</b>: wake the Chamber Guide (the Guide panel above the scene, the 🧭 Guide pill on the scene, or the green GUIDE beacon floating in the room) and it speaks to you from inside the chamber, hears you when you press Listen, takes typed commands, and walks you straight to any hologram by name — its ring of labeled SCENES pedestals, one per hologram, stays up in the room until you put the guide to sleep; those pedestals change the scene itself, while the floor stepping-stones only move your viewpoint around the hologram already loaded — the two jobs are labeled as what they are. Once summoned, the room also carries the page’s working controls inside the scene — navigation, the music shelf, SCENE SOUND, VOL − / VOL + and MUTE, ◆ PREV SCENE beside the next-scene diamond, ↻ CIRCLE, ⏸ PAUSE SPIN, and ▶ PLAY THE SHOW inside Lucerne — so those same jobs can be worked from the laptop, the phone, or inside the headset, the same way on every device. And that guide has now grown into a <b>Resident</b> — Amazing’s agent living in the room, because Amazing herself cannot be inside the headset: start a conversation with it and you simply talk — you speak, it answers back out loud, it listens again on its own, and it navigates you as you go; everything it hears and everywhere it takes you is captured in its notebook, ready to copy out as a debrief and bring back to Amazing. And the chamber now <b>qualifies itself before you click</b>: the <b>Preflight board</b> at the top of this page runs on its own at load — pressing nothing, moving nothing — and measures every system the way your hands and ears will meet it (engine, all thirteen holograms, in-scene controls, the co-pilot seat and flight plate, her recorded voice, your media, the sound engine, her hearing, the VR door, page errors), each row reading READY, DEGRADED or BLOCKED with what you will actually experience. Its cockpit-voice row exists because of what you heard: the six flight phases are spoken in <b>Despina’s recorded voice</b> — her recordings cover all six, and the board measures that coverage before you fly. Only improvised or dynamic lines — the ones with no recording — fall back to the browser’s system voice, where the browser provides one; and where that voice is the flat robotic default (the Quest browser’s, notably), the board says DEGRADED <i>before</i> the flight, names the exact voice, offers a five-second ground test of it, and the Cockpit panel carries a text-only switch that silences the narration for the flight; the voice picker itself was rebuilt to score every voice offered and shun the robotic tier, and her improvised lines are spoken in sentence chunks so the voice keeps its phrasing. The deep press-by-press check below the scene carries the same qualification, so it can no longer pass that cockpit blind. A fourteenth room, <b>Ocean Deep</b> — Alexandria’s aquarium on the ocean floor — exists so far as a design sketch below the chamber, honestly labeled as a sketch, not yet built.</p>
     </div>
-    <div class="live-badge"><i></i>Chamber live · 13 holograms · v72</div>
+    <div class="live-badge"><i></i>Chamber live · 13 holograms · v73</div>
   </div>
 
   <section id="preflightPanel" aria-label="Preflight qualification — every system checked before you press anything">
@@ -511,6 +511,7 @@
       <p id="residentCopyStatus" aria-live="polite"></p>
       <p id="residentFaultLine" aria-live="polite">Faults noticed this visit: none yet — she watches for a voice fallback, a streak of missed taps, a silent microphone test, pictures or panels that fail to load, a page error, a scene rendering too dark, a scene not rendering at all (pure black across the whole frame, no star-dust), a sound engine running but producing silence, and a sound test the visitor did not hear, and names each kind once, out loud; every occurrence is written in the notebook below and rides home in the Debrief under Faults Noticed.</p>
       <p id="residentMendLine" aria-live="polite">What the Resident mended this visit: nothing yet — when she detects one of the four mendable fault kinds (a scene rendering too dark, a footage plate held by the browser, speech synthesis unavailable, a streak of missed taps) she now attempts one safe mend in the moment, and every attempt and its result is written here, in her notebook, and in the Debrief under What the Resident Mended. Faults she cannot mend still surface under Faults Noticed, unchanged.</p>
+      <p id="residentOversightLine" aria-live="polite">Oversight log (v73) — her second pair of eyes: while you are in the room she writes down what you might be missing — a preflight row changing state, a word she had to guess at, a flight event, a gauge reading outside the flight’s stated numbers, a flight ended early, a scene entered or left — each as what happened, what you might have missed, and how sure she is, labeled her reading and never fact. Every entry stands in her notebook below and rides home in the Debrief under Oversight Log — For Amazing. She records; Amazing judges; you rule.</p>
       <div id="micTestBox">
         <div class="guide-tools" style="margin-top:2px">
           <button class="tool" id="micTestBtn" type="button">🎙 Test the microphone — can the Resident hear me?</button>
@@ -4441,6 +4442,7 @@
     renderFlight(source);
     if(typeof ckTeachCue==='function') ckTeachCue(); // v51 — ear leads: this phase's doorway instrument cues from its own place on the panel; its marker lights a beat later
     if(source) logEvent('ok','The Cockpit — phase '+(flightPhaseIdx+1)+' of '+FLIGHT_PHASES.length+': '+FLIGHT_PHASES[flightPhaseIdx].t.replace(/^[0-9] · /,'')+' ('+source+'). '+(flightYours? 'You hold the controls; the phase’s story waits while you fly.' : 'Despina is flying and explaining; the panel, the HUD and the world outside the canopy all show this phase.')+' A teaching model — not flight training.');
+    if(typeof oversightFlightPhase==='function') oversightFlightPhase(source);
   }
   // v60 — THE LIVE FLIGHT ENGINE. Run every frame from the frame loop
   // while the Cockpit is up. Before this pass the gauges were redrawn
@@ -4493,6 +4495,7 @@
       ck.pilotHead.rotation.y = cur + (yawT-cur)*Math.min(1, dt*3.5);
       ck.pilotHead.rotation.x = (ck.pilotHead.rotation.x||0) + (((speaking? 0.06:0))-(ck.pilotHead.rotation.x||0))*Math.min(1, dt*3.5);
     }
+    if(typeof oversightGaugeWatch==='function') oversightGaugeWatch(ck);
   }
   // v60 — the address window: set whenever she speaks a line while the
   // Cockpit is up (guideSay stamps it), so her head stays turned to
@@ -4590,6 +4593,7 @@
     }
     renderFlight(source);
     updateAgentReport();
+    if(typeof oversightNote==='function') oversightNote('flight', flightYours? 'He took the controls — from phase '+(flightPhaseIdx+1)+' of '+FLIGHT_PHASES.length+', his throttle and stick presses move the jet; she stays on the intercom as instructor.' : 'She has the controls again — the jet eases back to the phase’s stated numbers.', '', 'A fact of the page — the handover state is the model’s own.');
   }
   function flightInput(kind, source){
     var ck=flightCk(); if(!ck) return;
@@ -6293,6 +6297,7 @@
     guideRouteStatus='confirm';
     if(typeof residentCapture==='function') residentCapture('confirm','I asked: did you mean '+INFO[key].name+'? — a sound-close match, held open for his yes or no (v70)');
     logEvent('tap','Guide — sound-close match for “'+INFO[key].name+'” — asking before travelling: a fuzzy hit never travels silently (v70).');
+    if(typeof oversightNote==='function') oversightNote('guess','Her ear caught words she could not place exactly, and she asked: “Did you mean '+INFO[key].name+'?” — a sound-close match, held open for his yes or no; she did not travel on it.', 'The guess may be wrong — the words as the recognizer wrote them stand in the notebook as captured, and they may not be the words he said.', 'Her reading of the recognizer’s alternatives — the guess is labeled a guess, and she has not acted on it.');
     guideSay('Did you mean '+INFO[key].name+'? Say “yes” and I’ll take you straight there — say “no”, or just name the place.');
   }
   // ----- one parser for voice, typing and the panel's buttons -----
@@ -6312,10 +6317,11 @@
     // A substantive answer releases the question and is parsed fresh.
     if(residentPendingConfirm){
       var cstep=residentConfirmStep(residentPendingConfirm, norm);
-      if(cstep.action==='go'){ var goKey=residentPendingConfirm.key; residentPendingConfirm=null; guideGoTo(goKey, source); return; }
-      if(cstep.action==='ask'){ residentPendingConfirm={key:cstep.key, altKey:null}; guideRouteStatus='confirm'; guideSay('Did you mean '+INFO[cstep.key].name+'? Say “yes” and I’ll take you straight there — say “no”, or just name the place.'); return; }
-      if(cstep.action==='decline'){ residentPendingConfirm=null; guideSay('No? Then tell me the place again — or tap one of my SCENES pedestals.'); return; }
+      if(cstep.action==='go'){ var goKey=residentPendingConfirm.key; residentPendingConfirm=null; guideGoTo(goKey, source); if(typeof oversightNote==='function') oversightNote('guess','He answered yes to the question she was holding — she took him to '+INFO[goKey].name+'.', '', 'A fact of the page: the confirmation and the travel both happened; the words she heard stand in the notebook as captured.'); return; }
+      if(cstep.action==='ask'){ residentPendingConfirm={key:cstep.key, altKey:null}; guideRouteStatus='confirm'; guideSay('Did you mean '+INFO[cstep.key].name+'? Say “yes” and I’ll take you straight there — say “no”, or just name the place.'); if(typeof oversightNote==='function') oversightNote('guess','His answer pointed at her other candidate — she asked again: “Did you mean '+INFO[cstep.key].name+'?”', 'Two places sounded close to his words; which one he meant stays open until he answers.', 'Her reading of the recognizer’s alternatives — a guess, labeled as one, and nothing travelled on it.'); return; }
+      if(cstep.action==='decline'){ var decKey=residentPendingConfirm.key; residentPendingConfirm=null; guideSay('No? Then tell me the place again — or tap one of my SCENES pedestals.'); if(typeof oversightNote==='function') oversightNote('guess','He said no to her guess — '+(decKey? INFO[decKey].name : 'the place she named')+' was not it. The question closed; nothing travelled.', 'The place he actually meant is still unspoken — it may be a scene in this room under words she did not match.', 'A fact of the page: the guess was declined. What he meant instead is not known to her.'); return; }
       residentPendingConfirm=null; // 'release' — parse the words fresh below
+      if(typeof oversightNote==='function') oversightNote('guess','He answered her held question with new words instead of yes or no — she released the question and read the new words fresh.', '', 'A fact of the page: the held question closed without travel.');
     }
     // v70 — a bare yes/no with no question pending gets a graceful
     // recovery line, not "I didn't catch that".
@@ -6499,9 +6505,11 @@
       // question, not the generic paragraph (v70 recovery line).
       guideSay('I heard “take me” — where to? Name the place: the Job Walk, Lucerne, the Lake Cabin, the Cockpit — or tap one of my SCENES pedestals.');
       if(typeof residentCapture==='function') residentCapture('missed', (raw||'')+'  [heard the travel words but no destination — an open loop for Amazing]');
+      if(typeof oversightNote==='function') oversightNote('miss','She heard the travel words but no destination in “'+(raw||'')+'” — she asked where to, naming places, and nothing moved.', 'The place he named may have been swallowed on the way to her — his words as the recognizer wrote them stand in the notebook, and they may not be the words he said.', 'Her reading of the browser service’s transcript — the transcript is not his voice, and she knows it.');
     } else {
       guideSay('I didn’t catch a destination in that. Try a place — “take me to the Job Walk”, “Lucerne”, “Beneath the Lake” — or “where am I?”, or tap one of my SCENES pedestals in the room. And I’ve written what you said into my notebook as something I didn’t understand — it goes back to Amazing in the debrief as an open loop, so she can teach me.');
       if(typeof residentCapture==='function') residentCapture('missed', (raw||'')+'  [the Resident did not understand this — an open loop for Amazing]');
+      if(typeof oversightNote==='function') oversightNote('miss','She did not understand “'+(raw||'')+'” — she said so plainly, and nothing moved.', 'If he asked for something this room can do, the words as heard may differ from the words he said — the request itself may be sitting inside this miss.', 'Her reading of the browser service’s transcript — the transcript is not his voice, and she knows it.');
     }
     logEvent('tap','Guide — command not understood ('+(source||'guide command')+'): “'+(raw||'')+'” — nothing moved.');
   }
@@ -7067,6 +7075,144 @@
       refreshResidentState();
     }catch(e){}
   }
+  // ----- v73 — THE OVERSIGHT CHANNEL: HER NOTEBOOK, LIVE -----
+  // Godfrey's direction (Dec 31, 2026, ~05:37–05:41 ET), the design
+  // chosen by Amazing under his trust: Despina is his second pair of
+  // eyes INSIDE the room. While he is in the chamber, whatever she
+  // registers that he might be missing — a preflight row changing
+  // state, a recognition miss and the guess she made about it, a
+  // flight starting / changing phase / ending, a gauge reading
+  // outside the flight engine's stated numbers, a flight ended early
+  // (the comfort doctrine's abort — brain pack §6.1), a scene
+  // entered or left — is written into this log as it happens, in the
+  // shape: WHAT HAPPENED · WHAT HE MIGHT HAVE MISSED · HER
+  // CERTAINTY, and her certainty is always labeled her reading of
+  // the page's own measurements — never a fact about him, his
+  // intent, or his reasons. Delivery is the road that already
+  // exists: every entry also lands in her notebook (kind
+  // 'oversight'), and the whole log rides home in the Debrief under
+  // OVERSIGHT LOG — FOR AMAZING, which he copies or downloads from
+  // this panel. This page sends nothing anywhere by itself, and
+  // this log pretends otherwise nowhere. Scripted stage only: no
+  // intent inference, no live thinking — she records events and
+  // labels her readings; Amazing judges; Godfrey rules.
+  var oversightLog=[]; // {stamp, kind, what, missed, certainty}
+  function oversightNote(kind, what, missed, certainty){
+    try{
+      var en={stamp:residentStamp(), kind:String(kind||'event'), what:String(what||''), missed:String(missed||''), certainty:String(certainty||'Her reading of the page’s own record — labeled as her reading, never fact.')};
+      oversightLog.push(en);
+      if(typeof residentCapture==='function') residentCapture('oversight', en.what+(en.missed? ' · What he might have missed: '+en.missed : '')+' · Her certainty: '+en.certainty);
+      logEvent('tap','Oversight (v73) — '+en.kind+': '+en.what+(en.missed? ' · might have missed: '+en.missed : '')+' · certainty: '+en.certainty);
+    }catch(e){}
+  }
+  // ----- preflight board state changes -----
+  // The board re-runs on its own (load, +3s, +9s, voices arriving)
+  // and on his press. The first run is the baseline; every later run
+  // is diffed row by row, and a row that changed state is written
+  // down — a board he read at load may not be the board that stands
+  // when he reaches the scene.
+  var oversightPfPrev=null; // row name -> status, from the previous run
+  function oversightPreflightDiff(rows, source){
+    try{
+      if(!rows || !rows.length) return;
+      var cur={}; rows.forEach(function(r){ cur[r.name]=r.status; });
+      var word=function(st){ return st==='pass'? 'READY' : st==='warn'? 'DEGRADED' : 'BLOCKED'; };
+      if(!oversightPfPrev){
+        var nPass=rows.filter(function(r){ return r.status==='pass'; }).length;
+        var nWarn=rows.filter(function(r){ return r.status==='warn'; }).length;
+        var nFail=rows.filter(function(r){ return r.status==='fail'; }).length;
+        var bad=rows.filter(function(r){ return r.status!=='pass'; });
+        oversightNote('preflight','Preflight board’s first reading this visit ('+(source||'auto')+'): '+nPass+' ready · '+nWarn+' degraded · '+nFail+' blocked'+(bad.length? ' — not fully ready: '+bad.map(function(r){ return r.name+' ('+word(r.status)+')'; }).join(' · ') : ' — every row ready')+'.',
+          bad.length? 'The board qualified the room before he pressed anything; a degraded or blocked row is easy to walk past on the way to the scene.' : '',
+          'Measured by the board itself, from the page’s own systems — a fact of the page.');
+      } else {
+        rows.forEach(function(r){
+          var was=oversightPfPrev[r.name];
+          if(was && was!==r.status){
+            oversightNote('preflight','Preflight row changed — “'+r.name+'”: '+word(was)+' → '+word(r.status)+' (board re-run: '+(source||'auto')+'). The board’s words now: '+r.what,
+              'The board he may have read earlier said something different about this row.', 'Measured by the board itself — a fact of the page; that he missed the change is her reading.');
+          }
+        });
+      }
+      oversightPfPrev=cur;
+    }catch(e){}
+  }
+  // ----- the flight, watched -----
+  // Flight events (phase changes, the controls handover, a profile
+  // completed or ended early) are hooked where they happen —
+  // flightSetPhase, flightToggleYours, select(), the VR session end
+  // — and the gauge watch runs on the flight tick itself.
+  var oversightFlight={phaseAt:0, latched:{}, leftLogged:false, lastCheck:0};
+  function oversightFlightPhase(source){
+    try{
+      if(!source || /check/i.test(source)) return; // the automated control check flies the phases too — its presses are not his flight, and they are not written as if they were
+      oversightFlight.phaseAt=performance.now();
+      oversightFlight.leftLogged=false;
+      for(var lk in oversightFlight.latched) oversightFlight.latched[lk]=false; // a new phase re-arms the gauge watch
+      var ph=FLIGHT_PHASES[flightPhaseIdx];
+      if(flightPhaseIdx===0) oversightNote('flight','Flight profile at phase 1 of '+FLIGHT_PHASES.length+' — on the runway, checks complete. The profile starts (or restarts) here.', '', 'A fact of the page — the phase and its stated numbers are the model’s own.');
+      else oversightNote('flight','Flight phase '+(flightPhaseIdx+1)+' of '+FLIGHT_PHASES.length+' — '+ph.t.replace(/^[0-9] · /,'')+'. '+(flightYours? 'He holds the controls this phase; she coaches from the intercom.' : 'Despina is flying, easing the gauges to the phase’s stated numbers.'), '', 'A fact of the page — the phase change and who holds the controls are the model’s own record.');
+      if(flightPhaseIdx===FLIGHT_PHASES.length-1) oversightNote('flight','The profile reached its final phase — descent, approach and landing: the flight’s story is complete.', '', 'A fact of the page.');
+    }catch(e){}
+  }
+  function oversightFlightLeft(prevKey, how){
+    try{
+      if(prevKey!=='cockpit' || oversightFlight.leftLogged) return;
+      if(flightPhaseIdx>=FLIGHT_PHASES.length-1){
+        oversightFlight.leftLogged=true;
+        oversightNote('flight','He left the Cockpit after the final phase — the flight was complete ('+how+').', '', 'A fact of the page.');
+      } else if(flightPhaseIdx>0 || flightYours){
+        oversightFlight.leftLogged=true;
+        oversightNote('comfort','The flight ended early — he left the Cockpit at phase '+(flightPhaseIdx+1)+' of '+FLIGHT_PHASES.length+' ('+how+'), before the profile landed. Under the comfort doctrine (brain pack §6.1) an early end is recorded as a possible comfort abort.', 'If comfort was the reason, this is the moment to know about; if he was simply done, nothing is owed. Either way the flight did not finish, and the room did not ask him why.', 'The exit is a fact of the page. The reason is NOT known to her — this entry is her reading, labeled as one, never a claim about him.');
+      }
+    }catch(e){}
+  }
+  // THE GAUGE WATCH: the flight engine's STATED numbers are the six
+  // phases' own targets (FLIGHT_PHASES st values) and the model's
+  // physical ends — altitude from the runway (0) to the cruise
+  // ceiling the profile states (40,000 ft), airspeed to the cruise
+  // 485 kt, bank to the 18° the weather deviation states as the
+  // profile's widest, vertical speed to the 1,900 fpm the takeoff
+  // states, fuel never planned below the 63% the profile lands with.
+  // An excursion is the live state outside that envelope — or, while
+  // Despina flies and a phase transition has had ten seconds to
+  // settle, the state held away from the phase's stated target.
+  // Checked on the flight tick, throttled to one pass every 2.5 s;
+  // each excursion is written once, and again only after the state
+  // comes back inside (the latch re-arms, and the return is written
+  // too).
+  function oversightGaugeWatch(ck){
+    try{
+      if(!ck || current!=='cockpit') return;
+      var now=performance.now();
+      if(now-oversightFlight.lastCheck<2500) return;
+      oversightFlight.lastCheck=now;
+      var s=ck.state, tgt=ck.target||FLIGHT_PHASES[flightPhaseIdx].st;
+      var fmt=function(n){ return Math.round(n).toLocaleString('en-US'); };
+      var checks=[
+        {k:'altitude above the stated ceiling', bad:s.alt>40500, txt:'altitude '+fmt(s.alt)+' ft — above the 40,000 ft ceiling the profile states'},
+        {k:'altitude below the runway', bad:s.alt<-50, txt:'altitude '+fmt(s.alt)+' ft — below the runway the profile starts and ends on'},
+        {k:'airspeed beyond the stated cruise', bad:s.spd>520, txt:'airspeed '+fmt(s.spd)+' kt — beyond the 485 kt the cruise phase states'},
+        {k:'airspeed negative', bad:s.spd<-5, txt:'airspeed '+fmt(s.spd)+' kt — a negative speed, which the model never states'},
+        {k:'bank beyond the stated widest', bad:Math.abs(s.bank)>30, txt:'bank '+fmt(Math.abs(s.bank))+'° — beyond the 18° the weather deviation states as the profile’s widest'},
+        {k:'vertical speed beyond the stated climb', bad:Math.abs(s.vs)>3000, txt:'vertical speed '+fmt(Math.abs(s.vs))+' fpm — beyond the 1,900 fpm the takeoff states as the profile’s strongest climb'},
+        {k:'fuel below the planned landing state', bad:s.fuel<15, txt:'fuel '+fmt(s.fuel)+'% — below anything the six phases plan for (the profile lands at 63%)'}
+      ];
+      if(!flightYours && oversightFlight.phaseAt && now-oversightFlight.phaseAt>10000){
+        checks.push({k:'altitude off the phase’s stated number', bad:Math.abs(s.alt-tgt.alt)>750, txt:'altitude holding '+fmt(Math.abs(s.alt-tgt.alt))+' ft away from this phase’s stated '+fmt(tgt.alt)+' ft, ten seconds after the phase change'});
+        checks.push({k:'airspeed off the phase’s stated number', bad:Math.abs(s.spd-tgt.spd)>30, txt:'airspeed holding '+fmt(Math.abs(s.spd-tgt.spd))+' kt away from this phase’s stated '+fmt(tgt.spd)+' kt, ten seconds after the phase change'});
+      }
+      checks.forEach(function(c){
+        if(c.bad && !oversightFlight.latched[c.k]){
+          oversightFlight.latched[c.k]=true;
+          oversightNote('gauge','Gauge excursion — '+c.txt+'.', 'The panel was showing numbers outside the flight’s own stated plan while his eyes were on the world outside the canopy.', 'Measured from the page’s own flight state — the numbers are the model’s and exact; that he missed it is her reading.');
+        } else if(!c.bad && oversightFlight.latched[c.k]){
+          oversightFlight.latched[c.k]=false;
+          oversightNote('gauge','Gauge back inside — '+c.k+' returned within the stated numbers.', '', 'Measured from the page’s own flight state.');
+        }
+      });
+    }catch(e){}
+  }
   // ----- (c) speech synthesis unavailable: the graceful fallback -----
   var speechCtorMissing=false; // the degradation is logged once per visit, not once per line
   function speechAvailable(){
@@ -7466,13 +7612,15 @@
       var li=document.createElement('li');
       var lt=document.createElement('span'); lt.className='lt'; lt.textContent=en.stamp;
       var lk=document.createElement('span'); lk.className='lk '+en.kind;
-      lk.textContent = en.kind==='visited'? '✓' : en.kind==='mend'? '✓' : en.kind==='test'? '🎙' : en.kind==='convo'? '💬' : en.kind==='noted'? '✎' : en.kind==='missed'? '?' : en.kind==='fault'? '⚠' : '›';
+      lk.textContent = en.kind==='visited'? '✓' : en.kind==='mend'? '✓' : en.kind==='test'? '🎙' : en.kind==='convo'? '💬' : en.kind==='noted'? '✎' : en.kind==='missed'? '?' : en.kind==='fault'? '⚠' : en.kind==='oversight'? '👁' : '›';
       var tx=document.createElement('span');
-      tx.textContent = en.kind==='fault'? 'Fault noticed: '+en.text : (en.kind==='mend' || en.kind==='test' || en.kind==='convo')? en.text : (en.kind==='heard'? 'You said: “' : en.kind==='visited'? 'Went to: ' : en.kind==='noted'? 'Remembered: “' : 'Not understood: “') + en.text + (en.kind==='visited'? '' : '”');
+      tx.textContent = en.kind==='oversight'? 'Oversight — '+en.text : en.kind==='fault'? 'Fault noticed: '+en.text : (en.kind==='mend' || en.kind==='test' || en.kind==='convo')? en.text : (en.kind==='heard'? 'You said: “' : en.kind==='visited'? 'Went to: ' : en.kind==='noted'? 'Remembered: “' : 'Not understood: “') + en.text + (en.kind==='visited'? '' : '”');
       li.appendChild(lt); li.appendChild(lk); li.appendChild(tx); ul.appendChild(li);
     });
   }
   function refreshResidentState(){
+    var osCount=(typeof oversightLog!=='undefined' && oversightLog)? oversightLog.length : 0;
+    var osLast=osCount? oversightLog[oversightLog.length-1] : null;
     var heard=residentNotes.filter(function(n){ return n.kind==='heard'; }).length;
     var visited=residentNotes.filter(function(n){ return n.kind==='visited'; }).length;
     var noted=residentNotes.filter(function(n){ return n.kind==='noted'; }).length;
@@ -7482,6 +7630,7 @@
       +' · notebook: '+residentNotes.length+' entr'+(residentNotes.length===1?'y':'ies')+' captured this visit ('+heard+' heard, '+visited+' places visited, '+noted+' dictated notes, '+missed+' not understood — open loops for Amazing)'
       +' · faults noticed (smart reactions): '+residentFaults.length+(residentFaults.length? ' ('+residentFaults.map(function(f){ return f.label.split(' — ')[0]; }).join(' · ')+') — each kind named aloud once, all of them in the debrief under Faults Noticed' : ' — none yet')
       +' · conversation attempts (v63): '+residentConvoAttempts.length+(residentConvoAttempts.length? ' (latest end state: '+(residentConvoAttempts[residentConvoAttempts.length-1].outcome||'still open')+')' : '')+' · microphone tests (v63): '+residentNotes.filter(function(n){ return n.kind==='test'; }).length+' · self-mends (v62): '+residentMends.length+' attempted ('+residentMends.filter(function(m){ return m.ok; }).length+' mended, '+residentMends.filter(function(m){ return !m.ok; }).length+' could not mend) — all of them in the debrief under What the Resident Mended'
+      +' · oversight log (v73): '+osCount+' entr'+(osCount===1?'y':'ies')+' — what she watched for him (preflight state changes, her misses and guesses, flight events, gauge excursions, flights ended early, scenes entered and left), each with what he might have missed and her certainty labeled her reading; all of them in the debrief under Oversight Log — For Amazing'
       +' · standing at '+((INFO[current]||{}).name||current)+' · the debrief on the Resident panel carries all of it back to Amazing.';
     var rs=document.getElementById('residentState');
     if(rs) rs.innerHTML = residentConvo
@@ -7491,6 +7640,8 @@
     if(tb){ tb.setAttribute('aria-pressed', residentConvo?'true':'false'); tb.textContent = residentConvo? '⏹ Stop conversation' : '💬 Start a conversation'; } // v64: one tap starts — the armed “I understand” middle state is gone with the door
     var fl=document.getElementById('residentFaultLine');
     if(fl) fl.textContent = residentFaults.length? 'Faults noticed this visit: '+residentFaults.length+' — '+residentFaults.map(function(f){ return f.label.split(' — ')[0]+' ['+f.stamp+', '+f.scene+']'; }).join(' · ')+'. Each kind was named aloud once; every occurrence is in the notebook and rides home in the Debrief under Faults Noticed.' : 'Faults noticed this visit: none yet — she watches for a voice fallback, a streak of missed taps, a silent microphone test, pictures or panels that fail to load, a page error, a scene rendering too dark, a scene not rendering at all (pure black across the whole frame, no star-dust), a sound engine running but producing silence, and a sound test the visitor did not hear, and names each kind once, out loud; every occurrence is written in the notebook below and rides home in the Debrief under Faults Noticed.';
+    var ol=document.getElementById('residentOversightLine');
+    if(ol) ol.textContent = osCount? 'Oversight log (v73) — her second pair of eyes: '+osCount+' entr'+(osCount===1?'y':'ies')+' so far. Latest ['+osLast.stamp+']: '+osLast.what+' Every entry stands in her notebook below and rides home in the Debrief under Oversight Log — For Amazing. She records; Amazing judges; you rule.' : 'Oversight log (v73) — her second pair of eyes: while you are in the room she writes down what you might be missing — a preflight row changing state, a word she had to guess at, a flight event, a gauge reading outside the flight’s stated numbers, a flight ended early, a scene entered or left — each as what happened, what you might have missed, and how sure she is, labeled her reading and never fact. Every entry stands in her notebook below and rides home in the Debrief under Oversight Log — For Amazing. She records; Amazing judges; you rule.';
     var ml=document.getElementById('residentMendLine');
     if(ml) ml.textContent = residentMends.length? 'What the Resident mended this visit: '+residentMends.map(function(m){ return m.label.split(' — ')[0]+' — '+(m.ok? 'mended' : 'could not mend')+' ['+m.stamp+', '+m.scene+']'; }).join(' · ')+'. Every attempt and its result is in the notebook and rides home in the Debrief under What the Resident Mended.' : 'What the Resident mended this visit: nothing yet — when she detects one of the four mendable fault kinds (a scene rendering too dark, a footage plate held by the browser, speech synthesis unavailable, a streak of missed taps) she now attempts one safe mend in the moment, and every attempt and its result is written here, in her notebook, and in the Debrief under What the Resident Mended. Faults she cannot mend still surface under Faults Noticed, unchanged.';
     updateAgentReport();
@@ -7572,6 +7723,17 @@
     if(typeof pwCalcIdx!=='undefined' && pwCalcIdx>0 && typeof PW_CALC_STEPS!=='undefined') lines.push('LOAD CALCULATION (teaching example, standard figures): built to step '+pwCalcIdx+' of '+PW_CALC_STEPS.length+(pwCalcIdx>=PW_CALC_STEPS.length? ' — complete: demand load 4,785 VA, about 20 A at 240 V, general load of a 1,200 sq ft home' : '')+'.');
     lines.push('HOW TEACHING RAN: her spoken set lines plus tap answers in the scene and typed commands — her hearing in the Quest browser is unproven, so no live-thinking line and no free conversation were used. Every figure shown was a standard teaching example, labeled as one.');
     lines.push('');
+    // v73 — OVERSIGHT LOG: her second pair of eyes, addressed to
+    // Amazing. Every entry in the shape the channel was designed
+    // with: what happened · what he might have missed · her
+    // certainty, labeled her reading of the page's own record —
+    // never a fact about him, his intent, or his reasons. This
+    // section is the delivery the design note specified: the log
+    // rides the chamber's existing export (this debrief, copied or
+    // downloaded by his hand) — the page sends nothing anywhere.
+    lines.push('OVERSIGHT LOG — FOR AMAZING (v73): what the Resident watched for him while he was in the room — preflight board state changes, her recognition misses and the guesses she made about them, flight start / phase changes / end, gauge excursions beyond the flight engine’s stated numbers, flights ended early (recorded as possible comfort aborts under the brain-pack doctrine), and scenes entered and left. Each entry: what happened · what he might have missed · her certainty, labeled her reading of the page’s own record — never a fact about him or his reasons. She records; Amazing judges; Godfrey rules.');
+    if(typeof oversightLog!=='undefined' && oversightLog.length) oversightLog.forEach(function(n){ lines.push('  ['+n.stamp+'] ('+n.kind+') '+n.what+(n.missed? ' · What he might have missed: '+n.missed : '')+' · Her certainty: '+n.certainty); }); else lines.push('  (no oversight entries this visit)');
+    lines.push('');
     lines.push('WHERE HE LEFT OFF: '+((INFO[current]||{}).name||current)+' · '+currentModeText()+' · looking at: '+agentViewTargetText);
     lines.push('HEARING — measured this visit, not guessed: '+hearingSummary());
     lines.push('Honest note: this notebook lived in the chamber page for this visit only. Nothing was saved or sent anywhere by itself — Godfrey copied or downloaded this debrief and carried it back, which is the return pipe working as designed.');
@@ -7588,6 +7750,7 @@
     t+= missed? 'And '+missed+' thing'+(missed===1?'':'s')+' I didn’t understand — saved as open loops for Amazing to teach me.' : 'Everything you said, I understood.';
     if(typeof residentFaults!=='undefined' && residentFaults.length) t+=' I also noticed '+residentFaults.length+' fault'+(residentFaults.length===1?'':'s')+' myself — they’re written in my notebook and ride home in the debrief under Faults Noticed, for Amazing to fix.';
     if(typeof residentMends!=='undefined' && residentMends.length){ var rmOk=residentMends.filter(function(m){ return m.ok; }).length; t+=' And I mended '+rmOk+' thing'+(rmOk===1?'':'s')+' myself as they happened'+(residentMends.length-rmOk? ', and '+(residentMends.length-rmOk)+' I could not mend' : '')+' — every attempt is in the debrief under What the Resident Mended.'; }
+    if(typeof oversightLog!=='undefined' && oversightLog.length) t+=' And my oversight log holds '+oversightLog.length+' entr'+(oversightLog.length===1?'y':'ies')+' — what I watched for you in here: preflight changes, my misses and guesses, the flight, the gauges, and where we went — each with what you might have missed and how sure I am, labeled my reading. All of it is in the debrief under Oversight Log, for Amazing.';
     if(typeof pwTeachResults!=='undefined' && pwTeachResults.length){
       var rbRight=pwTeachResults.filter(function(r){ return r.outcome==='right'; }).length;
       var rbShown=pwTeachResults.filter(function(r){ return r.outcome==='shown-right'; }).length;
@@ -8672,7 +8835,12 @@
     stopAmbient();
     aboveView=false;
     copilotSeated=false; // v58: a scene change stands you up out of the co-pilot seat
+    var oversightPrevKey=current;
     holograms[current].visible=false; current=key; agentSceneKey=key; holograms[current].visible=true; if(typeof applySceneExposure==='function') applySceneExposure(); updateAgentReport(); // v62: entering a scene applies that scene's own self-mend exposure lift (base exposure for scenes she never had to mend)
+    if(oversightPrevKey!==key && typeof oversightNote==='function'){
+      if(typeof oversightFlightLeft==='function') oversightFlightLeft(oversightPrevKey, 'he stepped to '+INFO[key].name);
+      oversightNote('scene','He left '+INFO[oversightPrevKey].name+' and entered '+INFO[key].name+'.', '', 'A fact of the page — the scene change is the chamber’s own record.');
+    }
     if(typeof refreshGuideDestButtons==='function') refreshGuideDestButtons(); // the guide's destination buttons and state line follow EVERY scene change, whoever pressed it
     if(typeof refreshGuideState==='function') refreshGuideState();
     if(key!=='campfire') fireLabelPinned=false; var cfS=holograms.campfire; if(cfS && cfS.userData.fireLabels) cfS.userData.fireLabels.forEach(function(m){ m.visible = controlsSummoned || fireLabelPinned; });
@@ -11065,7 +11233,7 @@
       else if(typeof residentTapMiss==='function') residentTapMiss();
     });
     session.addEventListener('squeezestart', function(){ kickAudio('the controller squeeze'); logEvent('tap','Controller squeeze pressed inside VR — taking you home.'); returnToPedestal('controller squeeze'); });
-    session.addEventListener('end', function(){ xrSessionLive=false; currentXRFrame=null; cancelJobArrival('the VR session ended'); xrSession=null; vrBaseSpace=null; vrYaw=0; vrPitch=0; vrLift=0; vrResetLocomotion(); scene.position.set(0,0,0); vrMoreOpen=false; try{ applyControlsVisibility(); }catch(e){} lastModeBadge=''; updateModeBadge(); vrMsg('VR session ended — welcome back to the flat view.'); logEvent('ok','VR session ended — back to the flat view. The mode badge is back to the flat mode.'); showToast('Welcome back','The VR session ended. The chamber is in the flat view again.', true); });
+    session.addEventListener('end', function(){ xrSessionLive=false; currentXRFrame=null; cancelJobArrival('the VR session ended'); xrSession=null; vrBaseSpace=null; vrYaw=0; vrPitch=0; vrLift=0; vrResetLocomotion(); scene.position.set(0,0,0); vrMoreOpen=false; try{ applyControlsVisibility(); }catch(e){} lastModeBadge=''; updateModeBadge(); vrMsg('VR session ended — welcome back to the flat view.'); try{ if(typeof oversightFlightLeft==='function') oversightFlightLeft(current, 'the VR session ended'); }catch(e){} logEvent('ok','VR session ended — back to the flat view. The mode badge is back to the flat mode.'); showToast('Welcome back','The VR session ended. The chamber is in the flat view again.', true); });
     // v55: the XR frame path stops HERE, at session end — the live flag
     // drops and the held frame is released before anything else runs, so
     // no pose is ever requested from this session again. The shared
@@ -11865,6 +12033,7 @@
       var errs=logHistory.filter(function(en){ return en.kind==='bad' && /page error/i.test(en.msg); }).length;
       rows.push(errs? pfRow('warn','Page errors this visit',''+errs+' page error'+(errs===1?'':'s')+' recorded so far — each stands in the chamber log and in the Resident’s notebook under Faults Noticed.') : pfRow('pass','Page errors this visit','None recorded since this page opened.'));
     }catch(e){}
+    if(typeof oversightPreflightDiff==='function') oversightPreflightDiff(rows, source);
     // render + verdict
     list.innerHTML='';
     var nPass=0, nWarn=0, nFail=0;
@@ -11941,6 +12110,7 @@
   // if the browser holds it, the log says so and one tap takes over.
   if(scenePlates[current]) tryScenePlate(current, 'the chamber opened on this scene');
   runMediaPreflight();
+  if(typeof oversightNote==='function') oversightNote('session','Session opened — she began watching from inside the room, standing at '+INFO[current].name+'. This log is her second pair of eyes; everything in it rides home in the Debrief under Oversight Log — For Amazing.', '', 'A fact of the page — the log opened when the chamber loaded.');
   runPreflight('load');
   setTimeout(function(){ runPreflight('load + 3s — late voices & media metadata'); }, 3000);
   setTimeout(function(){ runPreflight('load + 9s — settled'); }, 9000);
